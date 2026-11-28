@@ -57,6 +57,8 @@
 .hm-floor { fill: #14120e; stroke: var(--hm-line); stroke-width: 1.5; }
 .hm-venue rect { fill: #1b1813; stroke: #2c281f; stroke-width: 1; }
 .hm-venue text { fill: #6a614f; font: 600 11px var(--hm-font); text-anchor: middle; }
+.hm-venue.is-on rect { fill: var(--hm-room); stroke: transparent; }
+.hm-venue.is-on text { fill: var(--hm-room-ink); font: 700 14px var(--hm-display); }
 .hm-foyer { fill: #6f6552; font: italic 600 11px var(--hm-font); text-anchor: middle; letter-spacing: .03em; }
 .hm-esc { stroke: #57503f; stroke-width: 1; }
 .hm-esc-bg { fill: #2a261d; } .hm-esc-line { fill: #6b624f; }
