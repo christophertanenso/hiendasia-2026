@@ -12,9 +12,10 @@
         /so/<campaign>/c?w=<signature>.<base64url JSON {"u": "<the real link>", ...}>
       Wix used to answer those when the domain pointed at the Wix site. It now points here, so we read the real
       link out of the address and go there. Only links to hiendasia.com and wix.com are followed (no open redirect).
-   2. Anything else that is not found goes to ticket registration, keeping any utm_ tags. */
+   2. Anything else that is not found goes to the home page, keeping any utm_ tags.
+   The page shows nothing while it forwards. */
 (function () {
-  var HOME = 'https://www.hiendasia.com/', REGISTER = '/register.html';
+  var HOME = '/';
   function emailTarget() {
     try {
       if (!/^\/so\//.test(location.pathname)) return '';
@@ -39,18 +40,13 @@
       return s ? '?' + s : '';
     } catch (e) { return ''; }
   }
-  var to = emailTarget() || (REGISTER + utm());
+  var to = emailTarget() || (HOME + utm());
   window.HEA_404_TARGET = to;
   if (!/[?&]stay=1\b/.test(location.search)) location.replace(to);
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/register.html"></noscript>
-<style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #000; color: #e9e4d8; font: 16px/1.6 Arial, Helvetica, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
-a { color: #c6a661; }
-</style>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+<style>html, body { margin: 0; background: #000; }</style>
 </head>
-<body>
-<p>Taking you to HiEnd Asia 2026 ticket registration.<br><a href="/register.html">Continue to registration</a> · <a href="/">Home page</a></p>
-</body>
+<body></body>
 </html>
