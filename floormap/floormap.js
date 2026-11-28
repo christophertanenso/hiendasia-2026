@@ -65,7 +65,7 @@
   };
   var ZONE = { west: 'west', top: 'east', east: 'east', farEast: 'east', centre: 'centre', concourse: 'centre' };
   var ORDER = { east: ['312', '311', '310', '309', '308'], farEast: ['300', '301', '302', '303', '304'], top: ['307', '306', '305'], west: ['336', '335', '334', '333', '332'] };
-  var SHORT = { C23: 'Art Exhibition Zone · C1–C4', 'F5-7': 'F5-7/8' };
+  var SHORT = { C23: 'Art Exhibition Zone', 'F5-7': 'F5-7/8' };
   // Spots outside the numbered rooms get their own directions
   var SPOT_DIR = { 'L4-1': 'Link 4 is at the front left of the floor, past the left escalators. Look for the art walls.',
     'F5-7': 'From {from}, walk left along Foyer 6, then up Foyer 5. Display tables F5-7 and F5-8 are along the foyer.' };
@@ -99,7 +99,7 @@
     { room: '334', type: 'listening', exhibitor: 'Prodigio Audio', brands: 'Prodigio Audio' },
     { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
     { room: '336', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 333', brands: 'Aries Cerat' },
-    { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries, C1–C4', note: 'Gallery bays C1 to C4 along the whole front, with more art walls along Links 2, 3 and 4. Sound rooms S-1 to S-3 beside Concourse 2 are to be confirmed.' },
+    { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries', note: 'Gallery bays along the whole front, with more art walls along Links 2, 3 and 4. Sound rooms S-1 to S-3 beside Concourse 2 are to be confirmed.' },
     { room: 'L4-1', type: 'hall', name: 'Link 4 · L4-1', exhibitor: 'Extra•Ordinary People', brands: 'Art gallery, charity', note: 'A Singapore charity: artists with autism sell their work here. Donate $50 to receive a bear.' },
     { room: 'F5-7', type: 'listening', name: 'Foyer 5 · F5-7 & F5-8', exhibitor: 'Simply Music', note: 'Display tables F5-7 and F5-8' }
   ];
@@ -323,7 +323,7 @@
             var main = r.exhibitor || r.name || (r.type === 'listening' ? STR.tba : STR.types[r.type]);
             var sub = [STR.types[r.type], r.brands].filter(Boolean).join(' · ');
             return '<li><button type="button" data-room="' + esc(r.room) + '" aria-pressed="' + (sel === r.room) + '">' +
-              '<span class="n t-' + r.type + '">' + esc(isNum(r.room) ? r.room : r.room === 'C23' ? 'C1–4' : r.room) + '</span>' +
+              '<span class="n t-' + r.type + '">' + esc(isNum(r.room) ? r.room : r.room === 'C23' ? 'Art' : r.room) + '</span>' +
               '<span class="b"><span class="m">' + esc(main) + '</span><span class="s">' + esc(sub) + '</span></span>' +
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></button></li>';
           }).join('') + '</ul></section>';
