@@ -88,8 +88,8 @@
     L3: 'From {from}, Link 3 is on your left, along the top of the left escalators.',
     L2: 'From {from}, Link 2 is just ahead and to your right: along the top of the right escalators and under Room 323.',
     'F5-7': 'From {from}, walk left past Link 3 and Link 4, then up Foyer 5. Display tables F5-7 and F5-8 are beside rooms 335 and 336.' };
-  var VENUE = [ // other Level 3 rooms, drawn faintly for orientation
-    { r: [112, 20, 182, 62], t: '327–330' }, { r: [100, 84, 192, 240], t: 'Summit 1 & 2|324–326' },
+  var VENUE = [ // other Level 3 rooms, drawn faintly for orientation (on: occupied, drawn in the occupied-room colour)
+    { r: [112, 20, 182, 62], t: '327–330', on: true }, { r: [100, 84, 192, 240], t: 'Summit 1 & 2|324–326' },
     { r: [208, 84, 282, 248], t: '308–311|Not in use' }
   ];
   var WC = [[100, 41], [194, 41], [106, 275], [192, 275]];
@@ -217,7 +217,7 @@
       var type = (o.type || 'listening').toLowerCase();
       if (!STR.types[type]) type = 'tbc';
       return { room: String(o.room || '').trim().toUpperCase(), name: o.name || '', type: type,
-        exhibitor: o.exhibitor || '', brands: o.brands || '', note: o.note || '',
+        exhibitor: o.exhibitor || '', brands: o.brands || '', note: o.note || '', taken: o.taken === true || /^(y|yes|true|1)$/i.test(o.taken || ''),
         show: !/^(n|no|false|0)$/i.test(o.show || '') };
     }).filter(function (o) { return ROOMS[o.room] && o.show; });
   }
@@ -282,7 +282,7 @@
       o += '<rect class="hm-floor" x="6" y="6" width="348" height="474" rx="14"/>';
       o += VENUE.map(function (v) {
         var r = v.r, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2, lines = v.t.split('|');
-        return '<g class="hm-venue"><rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (r[3] - r[1]) + '" rx="4"/>' +
+        return '<g class="hm-venue' + (v.on ? ' is-on' : '') + '"><rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (r[3] - r[1]) + '" rx="4"/>' +
           lines.map(function (w, i) { return '<text x="' + cx + '" y="' + (cy + 4 + (i - (lines.length - 1) / 2) * 15) + '">' + esc(w) + '</text>'; }).join('') + '</g>';
       }).join('');
       o += FOYER.map(function (f) {
