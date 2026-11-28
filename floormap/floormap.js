@@ -108,7 +108,8 @@
     { room: '300', type: 'listening', exhibitor: 'Welchen Music' },
     { room: '301', type: 'listening', exhibitor: 'Audio-Technica' },
     { room: '302', type: 'listening', exhibitor: 'Audio Line', brands: 'TAD, Accuphase, Acoustic Signature, Audio-Technica, Artesania Audio, Audiodesk Systeme, Cary Audio, Diapason, Ensemble, Finite Elemente, Graham Audio, Ikeda, Montaudio, Rogers High Fidelity, Signal Projects, Sutherland Engineering' },
-    { room: '303', type: 'listening' }, { room: '304', type: 'listening' },
+    { room: '303', type: 'listening', exhibitor: 'High End Research' },
+    { room: '304', type: 'listening', taken: true },   // taken: booked, exhibitor name not announced yet (drawn filled)
     { room: '305', type: 'listening', exhibitor: 'AOPT', note: 'Taiwan' },
     { room: '306', type: 'listening', exhibitor: 'OBIT & Audio Line' },
     { room: '307', type: 'listening', exhibitor: 'High End Research', brands: 'Wilson Audio, Pass Labs, Metronome, SME, Koetsu, Graham Engineering, Vimberg, Purist Audio Design, Magnum Dynalab, Clearaudio, Live Cables' },
@@ -116,7 +117,7 @@
     { room: '323', type: 'activity', name: 'Activities room', note: 'Keynote talks and activities.' },
     { room: '332', type: 'listening', exhibitor: 'Abbingdon Music Research', brands: 'AMR' },
     { room: '333', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 336', brands: 'Aries Cerat' },
-    { room: '334', type: 'listening' },
+    { room: '334', type: 'listening', taken: true },
     { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
     { room: '336', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 333', brands: 'Aries Cerat' },
     { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries, C1–C4', note: 'Gallery bays C1 to C4 at the centre front (Concourse 3 and 2), with more art walls along Links 2, 3 and 4.' },
@@ -297,7 +298,7 @@
         var big = isNum(r.room) ? r.room : (SHORT[r.room] || r.room);
         var small = r.type === 'vip' ? 'VIP' : r.type === 'tbc' ? STR.tbcShort : '';
         var cls = 'hm-room t-' + r.type + (sel === r.room ? ' is-sel' : '') + (matches(r) ? '' : ' is-dim') +
-          (r.exhibitor || r.name || r.type !== 'listening' ? '' : ' is-tba');
+          (r.exhibitor || r.name || r.taken || r.type !== 'listening' ? '' : ' is-tba');
         var exn = isNum(r.room) && r.exhibitor && w >= 40 ? r.exhibitor.split(' & ')[0] : '';
         if (exn.length > 11) exn = exn.slice(0, 10).trim() + '…';
         if (exn) cls += ' has-x';
