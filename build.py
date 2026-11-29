@@ -170,7 +170,7 @@ def talk_html(pid):
     if not mine:
         return ''
     topic = mine[0][5]
-    tag = f' <span class="sch-tag">{e(tr("sched.proposed"))}</span>' if topic == 'sched.mak' else ''
+    tag = ''  # set to the sch-tag span with tr("sched.proposed") to mark a talk topic as not yet confirmed
     days = []
     for d in ('d.thu', 'd.fri', 'd.sat'):
         rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{(t("sched.room") + " " + room) if room else t("prog.tbc")} · {e(where)}</span></li>'
