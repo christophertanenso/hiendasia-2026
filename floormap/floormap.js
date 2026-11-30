@@ -116,10 +116,10 @@
     { room: '312', type: 'listening', exhibitor: 'NuPrime' },
     { room: '323', type: 'activity', name: 'Activities room', note: 'Keynote talks and activities.' },
     { room: '332', type: 'listening', exhibitor: 'Abbingdon Music Research', brands: 'AMR' },
-    { room: '333', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 336', brands: 'Aries Cerat' },
+    { room: '333', type: 'listening', exhibitor: 'Aries Cerat', brands: 'Aries Cerat' },
     { room: '334', type: 'listening', exhibitor: 'Alexandria Audio & Westend', brands: 'Alexandria Audio, Westend Audio Systems' },
     { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
-    { room: '336', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 333', brands: 'Aries Cerat' },
+    { room: '336', type: 'listening' },   // not Aries Cerat (organiser, 30 Nov); exhibitor not announced
     { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries', note: 'Gallery bays along the whole front Concourse, with more art walls along Links 2, 3 and 4.' },
     { room: 'L4-1', type: 'hall', name: 'Link 4 · L4-1', exhibitor: 'Extra•Ordinary People', brands: 'Art gallery, charity', note: 'A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift.' },
     { room: 'F5-1', type: 'display', name: 'Foyer 5 · F5-1', exhibitor: 'Media area', note: 'Planned for display table F5-1.' },
