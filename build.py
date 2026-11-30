@@ -150,7 +150,7 @@ SCHEDULE = [
     ('d.sat', '2–3pm', 13, '307', 'High End Research', 'sched.mak'),
     ('d.sat', '3–4pm', 16, '335', 'San Yuan', 'sched.dan'),
 ]
-# Lucky draw: (day key, venue). Every draw is at 4pm (ld.hour).
+# Lucky draw: (day key, venue). Every draw is at 5pm (ld.hour).
 DRAWS = [('d.thu', 'The Link 2'), ('d.fri', 'Foyer 1'), ('d.sat', 'Foyer 5')]
 
 
