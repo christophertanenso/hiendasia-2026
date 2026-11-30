@@ -117,7 +117,7 @@
     { room: '323', type: 'activity', name: 'Activities room', note: 'Keynote talks and activities.' },
     { room: '332', type: 'listening', exhibitor: 'Abbingdon Music Research', brands: 'AMR' },
     { room: '333', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 336', brands: 'Aries Cerat' },
-    { room: '334', type: 'listening', taken: true },
+    { room: '334', type: 'listening', exhibitor: 'Alexandria Audio & Westend', brands: 'Alexandria Audio, Westend Audio Systems' },
     { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
     { room: '336', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 333', brands: 'Aries Cerat' },
     { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries, C1–C4', note: 'Gallery bays C1 to C4 at the centre front (Concourse 3 and 2), with more art walls along Links 2, 3 and 4.' },
