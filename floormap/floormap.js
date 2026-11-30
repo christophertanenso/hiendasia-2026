@@ -43,7 +43,7 @@
       top: 'From {from}, walk up Foyer 3 to the end and turn right into Foyer 2. Room {n} is on your left, the {ord} door.',
       west: 'From {from}, walk left past Link 3 and Link 4, then up Foyer 5. Room {n} is on your left, the {ord} door.',
       centre: 'From {from}, walk ahead. Room {n} is in front of you.',
-      concourse: 'Concourse 2 & 3 is at the front of the floor, between the escalators.',
+      concourse: 'The Concourse runs along the whole front of the floor, past the escalators.',
       follow: 'Follow the dashed line from {from}.',
       same: 'You are here.'
     }
@@ -60,8 +60,8 @@
     '304': [292, 84, 344, 122, 'farEast'], '303': [292, 126, 344, 164, 'farEast'], '302': [292, 168, 344, 206, 'farEast'],
     '301': [292, 210, 344, 248, 'farEast'], '300': [292, 256, 344, 294, 'farEast'],
     '323': [124, 256, 176, 294, 'centre'],
-    // Art bays C1–C4 at the centre front (Concourse 3 and half of 2); Concourse 4 (left) and 1 (right) are empty
-    'C23': [88, 438, 214, 470, 'concourse'],
+    // The art zone fills the whole front Concourse
+    'C23': [16, 438, 344, 470, 'concourse'],
     // The sound rooms S-1 to S-3 at Concourse 2 were dropped (2026-11-28)
     // Links 2–4: the booths along the top of the escalator wells (Suntec plan 2026-11-17: L2-1 to L2-10, L3-1 to L3-6,
     // L4-1 to L4-3). What they hold is set in the rows below, so a link can change from art to anything else there.
@@ -77,7 +77,7 @@
   };
   var ZONE = { west: 'west', top: 'east', east: 'east', farEast: 'east', centre: 'centre', concourse: 'centre', link: 'centre' };
   var ORDER = { east: ['312'], farEast: ['300', '301', '302', '303', '304'], top: ['307', '306', '305'], west: ['336', '335', '334', '333', '332'] };
-  var SHORT = { C23: 'Art Zone', 'F5-7': 'F5-7/8', L2: 'Link 2', L3: 'Link 3', 'L4-2': 'L4-2/3' };
+  var SHORT = { C23: 'Art Zone · Concourse', 'F5-7': 'F5-7/8', L2: 'Link 2', L3: 'Link 3', 'L4-2': 'L4-2/3' };
   // Spots outside the numbered rooms get their own directions
   var SPOT_DIR = { 'L4-1': 'From {from}, walk left past Link 3. Link 4 is the next row of art walls; L4-1 is the first booth.',
     'L4-2': 'From {from}, walk left past Link 3. Link 4 is the next row of art walls; L4-2 and L4-3 are next to L4-1.',
@@ -120,7 +120,7 @@
     { room: '334', type: 'listening', exhibitor: 'Alexandria Audio & Westend', brands: 'Alexandria Audio, Westend Audio Systems' },
     { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
     { room: '336', type: 'listening', exhibitor: 'Aries Cerat', note: 'With room 333', brands: 'Aries Cerat' },
-    { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries', note: 'Gallery bays at the centre front (Concourse 3 and 2), with more art walls along Links 2, 3 and 4.' },
+    { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries', note: 'Gallery bays along the whole front Concourse, with more art walls along Links 2, 3 and 4.' },
     { room: 'L4-1', type: 'hall', name: 'Link 4 · L4-1', exhibitor: 'Extra•Ordinary People', brands: 'Art gallery, charity', note: 'A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift.' },
     { room: 'F5-1', type: 'display', name: 'Foyer 5 · F5-1', exhibitor: 'Media area', note: 'Planned for display table F5-1.' },
     { room: 'F5', type: 'display', name: 'Foyer 5 · display tables F5-2 to F5-10', exhibitor: 'CDs & vinyl zone', note: 'Display tables along Foyer 5. F5-7 and F5-8 are Simply Music; the media area is at F5-1.' },
