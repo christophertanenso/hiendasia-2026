@@ -77,14 +77,18 @@ EXTRA_REPS = [('Stavros Danos', 'rep.stavros.role', 'Aries Cerat', 'img/rep-stav
 
 # Dealer logos 82-106, brand logos 107-242 (alt text = brand name on the live site)
 # 2026 exhibitors and brands only. 300+ are logos added for 2026 (names in NEW_LOGOS, files img/3xx.jpg).
-DEALER_IDX = [312, 85, 101, 92, 237]  # Analog Playground, AudioLine, High End Research, MU6, Welchen Music (shown in the brand wall)
+DEALER_IDX = [312, 85, 101, 92, 237, 318]  # Analog Playground, AudioLine, High End Research, MU6, Welchen Music, Cornerstone Audio (shown in the brand wall)
 SHOW_REPS = False  # brand representatives section: hidden for 2026 (too sparse); set True to bring it back
 NEW_LOGOS = {300: 'AMR', 301: 'San Yuan', 302: 'Ronnie', 303: 'SME', 304: 'Koetsu', 305: 'Graham Engineering',
              306: 'Vimberg', 307: 'Magnum Dynalab', 308: 'Clearaudio', 309: 'Purist Audio Design', 310: 'Aries Cerat',
-             311: 'Westend Audio Systems', 312: 'Analog Playground', 313: 'Sharkwire', 314: 'Medien', 315: 'JYC Audio', 316: 'Zeromax', 317: 'Alexandria Audio'}
+             311: 'Westend Audio Systems', 312: 'Analog Playground', 313: 'Sharkwire', 314: 'Medien', 315: 'JYC Audio', 316: 'Zeromax', 317: 'Alexandria Audio',
+             318: 'Cornerstone Audio', 319: 'Computer Audio Design', 320: 'KR Audio', 321: 'Linnenberg', 322: 'Metrum Acoustics',
+             323: 'Music First Audio', 324: 'QLN', 325: 'Sonnet Audio', 326: 'Soundkaos', 327: 'Bibacord'}
 BRAND_IDX = [109, 110, 300, 310, 107, 117, 121, 134, 308, 139, 147, 151, 305, 159, 163, 304,
+             126, 129, 146, 165, 172, 196, 200, 202, 225,  # Cornerstone Audio brands (Room 301), 2025 logos
              176, 307, 184, 188, 198, 309, 207, 302, 301, 313, 213, 303, 220, 222, 306, 311, 238]
 NAME_FIX = {'Opera Loudpseakers': 'Opera Loudspeakers', 'Quadspire': 'Quadraspire', 'Tinglon': 'Tiglon',
+            'B.Audio': 'B.audio', 'LAB 12': 'LAB12', 'PliXir': 'Plixir', 'Black Cat': 'Black Cat Cable',
             'Tw Acoustics': 'TW Acustic', 'Syntec Audio': 'Synastec Audio', 'Peak': 'Peak Audio',
             'audioexotics.com': 'Audio Exotics', 'VPI made in USA': 'VPI', 'Kinki': 'Kinki Studio', 'Weichen Music': 'Welchen Music'}
 
@@ -365,7 +369,7 @@ def render(lang, base, auto, page_url):
         '{{GCAL}}': e(GCAL), '{{WA}}': e(wa), '{{WA_MICHELLE}}': e(WA_MICHELLE), '{{ICON_WA}}': ICON_WA,
         '{{KEYNOTES}}': '\n'.join(person_card(i, b, talk_html(i)) for i, b in KEYNOTES),
         '{{GUESTS}}': '\n'.join(person_card(i, b) for i, b in GUESTS),
-        '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317], key=lambda i: logo_name(i).lower())),
+        '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317] + list(range(319, 328)), key=lambda i: logo_name(i).lower())),
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
         '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{HOTELS}}': sponsor_cards(HOTELS),
         '{{DRAWS}}': '\n'.join(f'<li>{t(d)}<span>{e(tr("ld.hour"))}</span><b>{e(v)}</b></li>' for d, v in DRAWS),

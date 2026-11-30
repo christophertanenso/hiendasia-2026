@@ -106,8 +106,8 @@
   // 2026 rooms (used unless a published sheet is set on the mount). Columns as in rooms-template.csv.
   var DEFAULT_ROWS = [
     { room: '300', type: 'listening', exhibitor: 'Welchen Music' },
-    { room: '301', type: 'listening', exhibitor: 'Audio-Technica' },
-    { room: '302', type: 'listening', exhibitor: 'Audio Line', brands: 'TAD, Accuphase, Acoustic Signature, Audio-Technica, Artesania Audio, Audiodesk Systeme, Cary Audio, Diapason, Ensemble, Finite Elemente, Graham Audio, Ikeda, Montaudio, Rogers High Fidelity, Signal Projects, Sutherland Engineering' },
+    { room: '301', type: 'listening', exhibitor: 'Audio-Technica & Cornerstone Audio', brands: 'Audio-Technica, TAD, B.audio, Bibacord, Black Cat & Graceline Cables, Computer Audio Design, Enleum, Innuos, KR Audio, LAB12, Linnenberg, Metrum Acoustics, Music First Audio, Origin Live, Plixir, QLN, Quadraspire, Sonnet Audio, Soundkaos, Tiglon' },
+    { room: '302', type: 'listening', exhibitor: 'Audio Line', brands: 'Accuphase, Acoustic Signature, Artesania Audio, Audiodesk Systeme, Cary Audio, Diapason, Ensemble, Finite Elemente, Graham Audio, Ikeda, Montaudio, Rogers High Fidelity, Signal Projects, Sutherland Engineering' },
     { room: '303', type: 'listening', exhibitor: 'High End Research' },
     { room: '304', type: 'listening', taken: true },   // taken: booked, exhibitor name not announced yet (drawn filled)
     { room: '305', type: 'listening', exhibitor: 'AOPT', note: 'Taiwan' },
