@@ -144,7 +144,7 @@ HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapo
 SCHEDULE = [
     ('d.thu', '1–2pm', 16, '323', 'MU6', 'sched.dan'),
     ('d.thu', '4–5pm', 16, '323', 'Activities Room', 'sched.dan'),
-    ('d.fri', '11am–12pm', 16, '301', 'Audioline', 'sched.dan'),
+    ('d.fri', '11am–12pm', 16, '301', 'Audio-Technica & Cornerstone Audio', 'sched.dan'),
     ('d.fri', '1–2pm', 13, '333', 'Aries Cerat', 'sched.mak'),
     ('d.fri', '3–4pm', 16, '307', 'High End Research', 'sched.dan'),
     ('d.fri', '4–5pm', 13, '332', 'AMR', 'sched.mak'),
