@@ -242,7 +242,7 @@
   "reg.err.email": "Masukkan alamat email yang valid.",
   "reg.err.phone": "Masukkan nomor ponsel yang valid.",
   "reg.err.interest": "Pilih Anda hadir sebagai apa.",
-  "reg.err.server": "Tiket tidak dapat diterbitkan. Coba lagi.",
+  "reg.err.server": "Tiket tidak dapat diterbitkan. Coba lagi. Jika masih gagal, daftar lewat ponsel atau jaringan lain: beberapa jaringan kantor memblokir sistem tiket kami.",
   "reg.err.closed": "Pendaftaran belum dibuka.",
   "reg.done.eyebrow": "Terdaftar",
   "reg.done.h": "Tiket Anda",

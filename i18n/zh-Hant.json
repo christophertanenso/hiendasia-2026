@@ -247,7 +247,7 @@
   "reg.err.email": "請輸入有效的電郵地址。",
   "reg.err.phone": "請輸入有效的手機號碼。",
   "reg.err.interest": "請選擇參觀身份。",
-  "reg.err.server": "未能出票，請再試一次。",
+  "reg.err.server": "未能出票，請再試一次。如果仍然失敗，請改用手機或其他網路登記：部分公司網路會攔截我們的票務系統。",
   "reg.err.closed": "登記尚未開放。",
   "reg.done.eyebrow": "已登記",
   "reg.done.h": "您的門票",

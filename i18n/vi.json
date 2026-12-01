@@ -242,7 +242,7 @@
   "reg.err.email": "Nhập địa chỉ email hợp lệ.",
   "reg.err.phone": "Nhập số điện thoại di động hợp lệ.",
   "reg.err.interest": "Chọn tư cách tham dự.",
-  "reg.err.server": "Không thể xuất vé. Vui lòng thử lại.",
+  "reg.err.server": "Không thể xuất vé. Vui lòng thử lại. Nếu vẫn không được, hãy đăng ký bằng điện thoại hoặc mạng khác: một số mạng văn phòng chặn hệ thống vé của chúng tôi.",
   "reg.err.closed": "Chưa mở đăng ký.",
   "reg.done.eyebrow": "Đã đăng ký",
   "reg.done.h": "Vé của bạn",
