@@ -14,7 +14,7 @@
 
   // ---------- Text (translate here) ----------
   var STR = {
-    search: 'Search brand, exhibitor or room',
+    search: 'Search room or area',
     clear: 'Clear search',
     all: 'All',
     zones: { east: 'East wing', west: 'West wing', centre: 'Front' },
@@ -22,7 +22,7 @@
     room: 'Room',
     tba: 'Exhibitor to be announced',
     none: 'No rooms match your search.',
-    pick: 'Pick a room on the map to see who is there and how to get there.',
+    pick: 'Pick a room on the map to see where it is and how to get there.',
     close: 'Close',
     youAreHere: 'You are here',
     infoCounter: 'Info counter',
@@ -89,7 +89,7 @@
     L2: 'From {from}, Link 2 is just ahead and to your right: along the top of the right escalators and under Room 323.',
     'F5-7': 'From {from}, walk left past Link 3 and Link 4, then up Foyer 5. Display tables F5-7 and F5-8 are beside rooms 335 and 336.' };
   var VENUE = [ // other Level 3 rooms, drawn faintly for orientation (on: occupied, drawn in the occupied-room colour)
-    { r: [112, 20, 182, 62], t: '327–330', on: true }, { r: [100, 84, 192, 240], t: 'Summit 1 & 2|324–326' },
+    { r: [100, 84, 192, 240], t: 'Summit 1 & 2|324–326' },
     { r: [208, 84, 282, 248], t: '308–311|Not in use' }
   ];
   var WC = [[100, 41], [194, 41], [106, 275], [192, 275]];
@@ -104,22 +104,23 @@
   var SEG = [['Wtop', 'Wt'], ['Wt', 'Wf'], ['Wt', 'Et'], ['Et', 'Ft'], ['Ft', 'Tr'], ['Et', 'Ef'], ['Ft', 'Ff'], ['Wf', 'Ef'], ['Ef', 'Ff']];
 
   // 2026 rooms (used unless a published sheet is set on the mount). Columns as in rooms-template.csv.
+  // Listening rooms carry no exhibitor or brands (organiser, 1 Dec: show the floor plan only); taken: booked, drawn filled.
   var DEFAULT_ROWS = [
-    { room: '300', type: 'listening', exhibitor: 'Welchen Music' },
-    { room: '301', type: 'listening', exhibitor: 'Audio-Technica & Cornerstone Audio', brands: 'Audio-Technica, TAD, B.audio, Bibacord, Black Cat & Graceline Cables, Computer Audio Design, Enleum, Innuos, KR Audio, LAB12, Linnenberg, Metrum Acoustics, Music First Audio, Origin Live, Plixir, QLN, Quadraspire, Sonnet Audio, Soundkaos, Tiglon' },
-    { room: '302', type: 'listening', exhibitor: 'Audio Line', brands: 'Accuphase, Acoustic Signature, Artesania Audio, Audiodesk Systeme, Cary Audio, Diapason, Ensemble, Finite Elemente, Graham Audio, Ikeda, Montaudio, Rogers High Fidelity, Signal Projects, Sutherland Engineering' },
-    { room: '303', type: 'listening', exhibitor: 'High End Research' },
-    { room: '304', type: 'listening', taken: true },   // taken: booked, exhibitor name not announced yet (drawn filled)
-    { room: '305', type: 'listening', exhibitor: 'AOPT', note: 'Taiwan' },
-    { room: '306', type: 'listening', exhibitor: 'OBIT & Audio Line' },
-    { room: '307', type: 'listening', exhibitor: 'High End Research', brands: 'Wilson Audio, Pass Labs, Metronome, SME, Koetsu, Graham Engineering, Vimberg, Purist Audio Design, Magnum Dynalab, Clearaudio, Live Cables' },
-    { room: '312', type: 'listening', exhibitor: 'NuPrime' },
-    { room: '323', type: 'activity', name: 'Activities room', note: 'Keynote talks and activities.' },
-    { room: '332', type: 'listening', exhibitor: 'Abbingdon Music Research', brands: 'AMR' },
-    { room: '333', type: 'listening', exhibitor: 'Aries Cerat', brands: 'Aries Cerat' },
-    { room: '334', type: 'listening', exhibitor: 'Alexandria Audio & Westend', brands: 'Alexandria Audio, Westend Audio Systems' },
-    { room: '335', type: 'listening', exhibitor: 'San Yuan', note: 'Taiwan', brands: 'San Yuan, Ronnie' },
-    { room: '336', type: 'listening' },   // not Aries Cerat (organiser, 30 Nov); exhibitor not announced
+    { room: '300', type: 'listening', taken: true },
+    { room: '301', type: 'listening', taken: true },
+    { room: '302', type: 'listening', taken: true },
+    { room: '303', type: 'listening', taken: true },
+    { room: '304', type: 'listening', taken: true },
+    { room: '305', type: 'listening', taken: true },
+    { room: '306', type: 'listening', taken: true },
+    { room: '307', type: 'listening', taken: true },
+    { room: '312', type: 'listening', taken: true },
+    { room: '323', type: 'activity', name: 'Activities room', note: 'Activities.' },
+    { room: '332', type: 'listening', taken: true },
+    { room: '333', type: 'listening', taken: true },
+    { room: '334', type: 'listening', taken: true },
+    { room: '335', type: 'listening', taken: true },
+    { room: '336', type: 'listening', taken: true },
     { room: 'C23', type: 'hall', name: 'Art Exhibition Zone', exhibitor: 'NOWASIA art galleries', brands: 'Art galleries', note: 'Gallery bays along the whole front Concourse, with more art walls along Links 2, 3 and 4.' },
     { room: 'L4-1', type: 'hall', name: 'Link 4 · L4-1', exhibitor: 'Extra•Ordinary People', brands: 'Art gallery, charity', note: 'A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift.' },
     { room: 'F5-1', type: 'display', name: 'Foyer 5 · F5-1', exhibitor: 'Media area', note: 'Planned for display table F5-1.' },
@@ -355,7 +356,7 @@
         '<button type="button" class="hm-x" aria-label="' + esc(STR.close) + '">×</button>' +
         '<p class="k"><i class="sw t-' + r.type + '"></i>' + esc(STR.types[r.type]) + ' · ' + esc(STR.zones[zoneOf(r)]) + '</p>' +
         '<h3>' + esc(title(r)) + (r.name && isNum(r.room) ? ' <span>' + esc(STR.room + ' ' + r.room) + '</span>' : '') + '</h3>' +
-        '<p class="ex">' + esc(r.exhibitor || (r.type === 'listening' ? STR.tba : '')) + '</p>' +
+        '<p class="ex">' + esc(r.exhibitor || (r.type === 'listening' && !r.taken ? STR.tba : '')) + '</p>' +
         (r.brands ? '<p class="br">' + esc(r.brands) + '</p>' : '') +
         (r.note ? '<p class="br">' + esc(r.note) + '</p>' : '') +
         '<p class="dir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v5M7 12l3-4 4 1 3 4M12 15l-1-6"/></svg><span>' + esc(directions(r)) + '</span></p>';
