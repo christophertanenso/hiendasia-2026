@@ -250,7 +250,7 @@
   "reg.err.email": "Enter a valid email address.",
   "reg.err.phone": "Enter a valid mobile number.",
   "reg.err.interest": "Select how you are attending.",
-  "reg.err.server": "The ticket could not be issued. Try again.",
+  "reg.err.server": "The ticket could not be issued. Try again. If it still fails, register on your phone or another network: some office networks block our ticket system.",
   "reg.err.closed": "Registration is not open yet.",
   "reg.done.eyebrow": "Registered",
   "reg.done.h": "Your ticket",

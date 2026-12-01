@@ -242,7 +242,7 @@
   "reg.err.email": "Maglagay ng wastong email address.",
   "reg.err.phone": "Maglagay ng wastong numero ng mobile.",
   "reg.err.interest": "Piliin kung paano ka dadalo.",
-  "reg.err.server": "Hindi nailabas ang tiket. Subukan muli.",
+  "reg.err.server": "Hindi nailabas ang tiket. Subukan muli. Kung hindi pa rin gumana, magparehistro gamit ang iyong telepono o ibang network: may mga office network na humaharang sa aming ticket system.",
   "reg.err.closed": "Hindi pa bukas ang rehistrasyon.",
   "reg.done.eyebrow": "Rehistrado",
   "reg.done.h": "Ang iyong tiket",

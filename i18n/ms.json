@@ -242,7 +242,7 @@
   "reg.err.email": "Masukkan alamat e-mel yang sah.",
   "reg.err.phone": "Masukkan nombor telefon bimbit yang sah.",
   "reg.err.interest": "Pilih anda hadir sebagai apa.",
-  "reg.err.server": "Tiket tidak dapat dikeluarkan. Cuba lagi.",
+  "reg.err.server": "Tiket tidak dapat dikeluarkan. Cuba lagi. Jika masih gagal, daftar melalui telefon atau rangkaian lain: sesetengah rangkaian pejabat menyekat sistem tiket kami.",
   "reg.err.closed": "Pendaftaran belum dibuka.",
   "reg.done.eyebrow": "Berdaftar",
   "reg.done.h": "Tiket anda",
