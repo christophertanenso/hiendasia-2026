@@ -140,20 +140,18 @@ SPONSORS = [
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
 
-# Keynote talk schedule (organiser's programme, 2026-11-23): (day key, time, speaker photo id, room, exhibitor, topic key)
+# Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
+# Rooms only: the site does not say which exhibitor is in which room.
 SCHEDULE = [
-    ('d.thu', '1–2pm', 16, '323', 'MU6', 'sched.dan'),
-    ('d.thu', '4–5pm', 16, '323', 'Activities Room', 'sched.dan'),
-    ('d.fri', '11am–12pm', 16, '301', 'Audio-Technica & Cornerstone Audio', 'sched.dan'),
-    ('d.fri', '1–2pm', 13, '333', 'Aries Cerat', 'sched.mak'),
-    ('d.fri', '3–4pm', 16, '307', 'High End Research', 'sched.dan'),
-    ('d.fri', '4–5pm', 13, '332', 'AMR', 'sched.mak'),
-    ('d.sat', '10–11am', 16, '312', 'Sharkwire', 'sched.dan'),
-    ('d.sat', '11am–12pm', 13, None, 'OBIT', 'sched.mak'),  # venue to be confirmed (sound room S-3 dropped)
-    ('d.sat', '1–2pm', 16, '333', 'Aries Cerat', 'sched.dan'),
-    ('d.sat', '2–3pm', 13, '307', 'High End Research', 'sched.mak'),
-    ('d.sat', '3–4pm', 16, '335', 'San Yuan', 'sched.dan'),
+    ('d.thu', '2–3:30pm', 16, '312', 'sched.dan'),
+    ('d.fri', '2–3:30pm', 16, '312', 'sched.dan'),
+    ('d.fri', '4–5pm', 13, '332', 'sched.mak'),
+    ('d.sat', '11am–12pm', 13, '306', 'sched.mak'),
+    ('d.sat', '1–2pm', 13, None, 'sched.mak'),  # room to be confirmed
+    ('d.sat', '2–3:30pm', 16, '312', 'sched.dan'),
+    ('d.sat', '4–5pm', 13, '334', 'sched.mak'),
 ]
+TALK_MINUTES = {13: 60, 16: 90}  # session length per speaker
 # Lucky draw: (day key, venue). Every draw is at 5pm (ld.hour).
 DRAWS = [('d.thu', 'The Link 2'), ('d.fri', 'Foyer 1'), ('d.sat', 'Foyer 5')]
 
@@ -173,15 +171,15 @@ def talk_html(pid):
     mine = [x for x in SCHEDULE if x[2] == pid]
     if not mine:
         return ''
-    topic = mine[0][5]
+    topic = mine[0][4]
     tag = ''  # set to the sch-tag span with tr("sched.proposed") to mark a talk topic as not yet confirmed
     days = []
     for d in ('d.thu', 'd.fri', 'd.sat'):
-        rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{(t("sched.room") + " " + room) if room else t("prog.tbc")} · {e(where)}</span></li>'
-                       for dd, time, _, room, where, _x in mine if dd == d)
+        rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{(t("sched.room") + " " + room) if room else t("prog.tbc")}</span></li>'
+                       for dd, time, _, room, _x in mine if dd == d)
         if rows:
             days.append(f'<div class="talk-day">{t(d, "h4")}<ul>{rows}</ul></div>')
-    count = e(tr('kn.sessions').replace('{n}', str(len(mine))))
+    count = e(tr('kn.sessions').replace('{n}', str(len(mine))).replace('{m}', str(TALK_MINUTES[pid])))
     return (f'<div class="talk"><p class="talk-k">{e(tr("kn.talk"))}</p><p class="talk-t">{e(tr(topic))}{tag}</p>'
             f'<p class="talk-n">{count}</p>' + ''.join(days) + '</div>\n')
 
