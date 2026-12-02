@@ -523,7 +523,7 @@ open(os.path.join(HERE, 'in.html'), 'w', encoding='utf-8', newline='\n').write(D
 
 # ---------- Privacy notice ----------
 CUR = EN
-PRIVACY_UPDATED = '23 November 2026'
+PRIVACY_UPDATED = '2 December 2026'
 DPO_EMAIL = 'michelle@hiendasia.com'  # data protection contact; replace with a dedicated dpo@ address when one exists
 COOKIES = [
     ('hea-lang', 'This site (browser storage)', 'Necessary', 'Remembers the language you picked.', 'Until you clear it'),
@@ -532,6 +532,10 @@ COOKIES = [
      'Keeps the ticket you registered for on this device, so you can show it again at the entrance.', 'Until you clear it'),
     ('hea-utm', 'This site (browser storage)', 'Necessary',
      'Notes which link, ad or sign brought you here, and is saved with your registration if you register.', 'This tab'),
+    ('hea-touches', 'This site (browser storage)', 'Analytics',
+     'Lists your visits to this site: the date and which link, ad or search brought each one. Saved with your registration if you register. '
+     'Deleted when you turn analytics off.', 'Up to 90 days'),
+    ('hea-touched', 'This site (browser storage)', 'Analytics', 'Marks that this visit is already on that list, so it is counted once.', 'This tab'),
     ('hea-checkin-&lt;date&gt;, hea-onsite', 'This site (browser storage)', 'Necessary',
      'Set only when you open the page from a QR sign at the show, so a visit is counted once per day.', 'One day / this tab'),
     ('_ga, _ga_&lt;id&gt;', 'Google Analytics', 'Analytics', 'Counts visits and tells apart returning browsers.', '2 years'),
@@ -608,7 +612,8 @@ Write to us for any question, access or correction request, or complaint about y
 <p>To issue your free ticket we ask for your <strong>full name</strong>, <strong>email address</strong>, <strong>mobile number</strong> and whether you
 attend as a <strong>visitor, trade or media</strong>. With each registration we also record the date and time, the language of the page, the country
 of your mobile number, the country your internet connection is in, your time zone, phone or desktop, the link, ad or QR sign that brought you
-to the form, and the consent wording you agreed to.</p>
+to the form, the consent wording you agreed to and, if you allowed analytics, the list of your visits described under
+"What the website collects".</p>
 <p><strong>What we use it for.</strong></p>
 <ul>
 <li>To issue a ticket in your name, email it to you, and admit you at the entrance.</li>
@@ -633,7 +638,9 @@ no longer hear from us.</p>
 <li><strong>Messages.</strong> If you email, phone or message us, we use what you send only to reply.</li>
 <li><strong>Analytics, only if you allow it.</strong> Google Analytics records which pages and sections are viewed, which buttons are used (for example
 "Add to calendar", "Get directions", "Share"), the language, device and browser type, approximate location (city level) and how you arrived (for example
-a WhatsApp share or an ad).</li>
+a WhatsApp share or an ad). This site also keeps, in your browser, a short list of your visits: the date and which link, ad or search
+brought you each time. If you register, that list is saved with your registration, so we can see which of our notices bring visitors.
+The list holds at most 20 visits, none older than 90 days, and is deleted when you turn analytics off.</li>
 <li><strong>Marketing, only if you allow it.</strong> The Meta Pixel and Google Ads tags record that you visited and the same actions, so we can measure
 our ads on Facebook, Instagram and Google and show HiEnd Asia ads to people who have visited. Meta and Google may link this to your account with them under their own policies.</li>
 <li><strong>QR signs at the show.</strong> If you open the site from a sign at the venue, the page notes which sign, so we can count visits on site.</li>

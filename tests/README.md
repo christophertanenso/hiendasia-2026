@@ -12,7 +12,7 @@ npm test
 | --- | --- | --- |
 | `npm test` | Everything below | about 10 seconds |
 | `npm run test:fast` | Backend, validation and QR code only (no browser, no build) | under a second |
-| `npm run test:mutation` | Breaks the code 43 ways and checks the tests notice each one | about 5 minutes |
+| `npm run test:mutation` | Breaks the code 56 ways and checks the tests notice each one | about 5 minutes |
 
 The same `npm test` runs on GitHub for every pull request and every push to `main` (`.github/workflows/test.yml`).
 
@@ -21,10 +21,10 @@ The same `npm test` runs on GitHub for every pull request and every push to `mai
 | File | Cases | What it protects |
 | --- | --- | --- |
 | `validate.test.js` | 45 | The rules for name, email, mobile number and attendance type. One function, used by both the form and the backend. |
-| `backend.test.js` | 101 | What the backend does with a submission: the Sheet row, the ticket email, duplicates, the resend limit, the daily sending limit, unsubscribe, the daily count email, and safety against spreadsheet formulas and HTML in names. |
-| `qr.test.js` | 30 | The ticket QR code reads back as the ticket number (checked by an independent reader and against the segno library), and the PNG in the email is a valid image of it. |
-| `build.test.js` | 262 | Every language has a complete register page; consent wording on the page is word for word what the backend records; the old "no tickets needed" copy is gone everywhere; the privacy notice keeps its promises; the form asks for nothing beyond the agreed fields. |
-| `browser.test.js` | 89 | The real page in headless Chrome talking to the real backend code: errors, the ticket screen, coming back to a saved ticket, campaign tags, the door QR sign, languages, 320px phones. |
+| `backend.test.js` | 142 | What the backend does with a submission: the Sheet row, the touchpoint columns, the ticket email, duplicates, the resend limit, the daily sending limit, unsubscribe, the daily count email, and safety against spreadsheet formulas and HTML in names. |
+| `qr.test.js` | 42 | The ticket QR code reads back as the ticket number (checked by an independent reader and against the segno library), and the PNG in the email is a valid image of it. |
+| `build.test.js` | 324 | Every language has a complete register page; consent wording on the page is word for word what the backend records; the old "no tickets needed" copy is gone everywhere; the privacy notice keeps its promises; the form asks for nothing beyond the agreed fields. |
+| `browser.test.js` | 173 | The real page in headless Chrome talking to the real backend code: errors, the ticket screen, coming back to a saved ticket, campaign tags, the visit log (kept only with analytics consent), the door QR sign, languages, 320px phones. |
 
 The backend runs for real in these tests. Only Google's own services (Sheet, Gmail, timers) are replaced, by
 `helpers/gas-mock.js`. What they cannot cover is Google itself: the deployed script's permissions, and how the
@@ -53,6 +53,10 @@ Things that must change together, and which test tells you if they did not:
   Apps Script and deploy a new version. `build.test.js` fails if the pages carry an older copy.
 - **A new field.** `build.test.js` lists the agreed fields and fails on any other; update that list, the privacy
   notice and the Sheet columns together.
+- **The visit log (touchpoints).** `consent.js` keeps it in the browser, only while analytics is allowed, and
+  `register.tpl.html` sends it; `Code.gs` writes `Touchpoints`, `First touch` and `Path`. A change to what is kept or
+  when must also change the cookie table and the privacy notice in `build.py`, and `consent.analytics.d` in all eight
+  languages. Chrome in these tests cannot reach Google or Meta, so allowing analytics in a scenario loads nothing.
 - **Generated pages.** `build.test.js` fails if the committed pages are older than their sources. It runs
   `build.py` to find out, so after that failure the pages are fresh: review and commit them.
 

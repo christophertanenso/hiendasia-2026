@@ -2,6 +2,8 @@
    Categories: necessary (language, this choice: always on), analytics (GA4), marketing (Google Ads via the GA4
    link, Meta Pixel). Nothing optional loads until the visitor chooses. The choice is kept in localStorage
    ('hea-consent') with a version and date, and can be changed or withdrawn any time from "Cookie settings".
+   With analytics allowed, the page also keeps a short list of the visitor's visits in localStorage ('hea-touches'):
+   what brought each one. register.html sends that list with a registration. Withdrawing analytics deletes it.
    Page config: window.HEA_CONSENT = { t: {translated strings}, privacy: 'privacy.html' }. */
 (function () {
   var VERSION = 1, KEY = 'hea-consent', GA = 'G-NED2Z7D1C5', PIXEL = '9829555510477872';
@@ -40,6 +42,61 @@
       window.fbq('track', 'PageView');
     });
   }
+  // ---------- Touchpoints ----------
+  // One entry per visit: { t: when, ch: channel, s: source, c: campaign }. Kept only while analytics is allowed.
+  var TKEY = 'hea-touches', TFLAG = 'hea-touched', TMAX = 20, TDAYS = 90;
+  var PAID = /^(paid_social|cpc|ppc|display|paid)$/, ONSITE = /^(signage|qr)$/;
+  var SEARCH = [[/^(www\.)?google\.(com|[a-z]{2,3}|com?\.[a-z]{2})$/, 'google'], [/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'],
+    [/(^|\.)search\.yahoo\.(com|co\.jp)$/, 'yahoo'], [/(^|\.)baidu\.com$/, 'baidu']];
+  var SOCIAL = [[/(^|\.)(facebook|fb)\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)threads\.(net|com)$/, 'threads'],
+    [/^t\.co$|(^|\.)(twitter|x)\.com$/, 'twitter'], [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'], [/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'],
+    [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(xiaohongshu|xhslink)\.com$/, 'xiaohongshu'], [/(^|\.)(weixin\.qq\.com|wechat\.com)$/, 'wechat']];
+  function tidy(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 60); }
+  function named(list, host) { for (var i = 0; i < list.length; i++) if (list[i][0].test(host)) return list[i][1]; return ''; }
+  // What brought a visit, from the page's query string and its referrer. Campaign tags win, then ad click ids, then the referrer.
+  function classify(search, referrer) {
+    var q = new URLSearchParams(search || ''), src = tidy(q.get('utm_source')), med = tidy(q.get('utm_medium'));
+    if (src) return { ch: PAID.test(med) ? 'ads' : ONSITE.test(med) ? 'onsite' : med || 'other', s: src, c: tidy(q.get('utm_campaign')) };
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return { ch: 'ads', s: 'google', c: '' };
+    if (q.get('fbclid')) return { ch: 'ads', s: 'meta', c: '' };
+    var host = '';
+    try { host = new URL(referrer).hostname.toLowerCase(); } catch (e) {}
+    if (!host || host === location.hostname || /(^|\.)hiendasia\.com$/.test(host)) return { ch: 'direct', s: '', c: '' };
+    var n = named(SEARCH, host);
+    if (n) return { ch: 'organic_search', s: n, c: '' };
+    n = named(SOCIAL, host);
+    if (n) return { ch: 'organic_social', s: n, c: '' };
+    return { ch: 'referral', s: tidy(host.replace(/^www\./, '')), c: '' };
+  }
+  function touches() {
+    var list = [], min = Date.now() - TDAYS * 864e5;
+    try { list = JSON.parse(localStorage.getItem(TKEY) || '[]'); } catch (e) {}
+    list = (Array.isArray(list) ? list : []).filter(function (x) {
+      return x && typeof x.ch === 'string' && x.ch && typeof x.s === 'string' && Date.parse(x.t) >= min;
+    });
+    return list.length > TMAX ? [list[0]].concat(list.slice(1 - TMAX)) : list;   // the first touch is always kept
+  }
+  // One touch per visit (a sessionStorage flag holds the campaign source it was logged with). A second touch in the
+  // same visit only when a link with a different utm_source arrives.
+  function logTouch() {
+    try {
+      var search = location.search, src = tidy(new URLSearchParams(search).get('utm_source')), flag = sessionStorage.getItem(TFLAG);
+      if (flag !== null && (!src || src === flag)) return;
+      if (flag === null && !src) {
+        // The visitor chose on a later page: the tags the landing page kept for this tab ('hea-utm') still say what brought them.
+        var saved = JSON.parse(sessionStorage.getItem('hea-utm') || 'null');
+        if (saved && saved.source) search = '?' + new URLSearchParams({ utm_source: saved.source, utm_medium: saved.medium || '', utm_campaign: saved.campaign || '' });
+      }
+      var t = classify(search, document.referrer), list = touches();
+      list.push({ t: new Date().toISOString(), ch: t.ch, s: t.s, c: t.c });
+      if (list.length > TMAX) list = [list[0]].concat(list.slice(1 - TMAX));
+      localStorage.setItem(TKEY, JSON.stringify(list));
+      sessionStorage.setItem(TFLAG, src);
+    } catch (e) { /* the log must never affect the page */ }
+  }
+  function clearTouches() { try { localStorage.removeItem(TKEY); sessionStorage.removeItem(TFLAG); } catch (e) {} }
+  window.HEA_TOUCH = { classify: classify, list: function () { return choice && choice.a ? touches() : []; } };
+
   // Withdrawal: tell the vendors, then remove the first-party cookies they set on this site.
   function clearCookies(pattern) {
     var host = location.hostname, parts = host.split('.'), domains = [''];
@@ -59,6 +116,7 @@
     gtag('consent', 'update', { analytics_storage: g(c.a), ad_storage: g(c.m), ad_user_data: g(c.m), ad_personalization: g(c.m) });
     if (c.a || c.m) loadGa();
     if (c.m) loadMeta();
+    if (c.a) logTouch(); else clearTouches();
     if (before) {
       if (before.a && !c.a) clearCookies(/^_ga/);
       if (before.m && !c.m) {

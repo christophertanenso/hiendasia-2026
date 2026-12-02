@@ -33,7 +33,8 @@ var CONSENT_TEXT = {
 
 var COLS = ['Registered at', 'Ticket', 'Name', 'Email', 'Mobile', 'Attending as', 'Country (phone)', 'Country (IP)',
   'Timezone', 'Language', 'Source', 'Medium', 'Campaign', 'On site', 'Device', 'Consent version', 'Consent wording',
-  'Ticket emailed at', 'Resends', 'Unsubscribed at', 'Token', 'Check-ins', 'First check-in', 'Last check-in'];
+  'Ticket emailed at', 'Resends', 'Unsubscribed at', 'Token', 'Check-ins', 'First check-in', 'Last check-in',
+  'Touchpoints', 'First touch', 'Path'];   // new columns go at the end, so existing rows stay lined up
 var C = {};
 COLS.forEach(function (name, i) { C[name] = i + 1; });
 
@@ -86,6 +87,22 @@ function clean_(v, max) {
   // Trimmed single-line text. A leading = + - @ is dropped so a value can never run as a spreadsheet formula.
   return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
     .replace(/^[=+\-@\s]+/, '').slice(0, max);
+}
+
+var MAX_TOUCHES = 20;
+
+// The visits before a sign-up, as the site logged them in the visitor's browser (consent.js): [{ ch: channel, s: source }, …].
+// Returns each as "channel:source" ("direct" has no source). Sent only by visitors who allowed analytics.
+function touchLabels_(list) {
+  if (!Array.isArray(list)) return [];
+  var out = [];
+  for (var i = 0; i < list.length && out.length < MAX_TOUCHES; i++) {
+    var t = list[i];
+    if (!t || typeof t !== 'object') continue;
+    var ch = clean_(t.ch, 30), s = clean_(t.s, 60);
+    if (ch) out.push(s ? ch + ':' + s : ch);
+  }
+  return out;
 }
 
 function register_(d) {
@@ -145,6 +162,11 @@ function register_(d) {
       r[C['Resends'] - 1] = 0;
       r[C['Unsubscribed at'] - 1] = '';
       r[C['Token'] - 1] = token;
+      // Blank, not 0, when no touches came: "declined analytics" must not read as "no visits".
+      var touches = touchLabels_(d.touches);
+      r[C['Touchpoints'] - 1] = touches.length || '';
+      r[C['First touch'] - 1] = touches[0] || '';
+      r[C['Path'] - 1] = touches.join(' > ');
       sheet.appendRow(r);
     }
   } finally {
@@ -213,7 +235,14 @@ function logSheet_() {
 function regSheet_() {
   var s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_REG);
   if (!s) throw new Error('Run setup() first: no "' + CONFIG.SHEET_REG + '" tab.');
-  return s;
+  return wide_(s);
+}
+
+// A new tab is 26 columns wide and COLS is longer: reading or writing past the last column is an error in Sheets.
+function wide_(sheet) {
+  var have = sheet.getMaxColumns();
+  if (have < COLS.length) sheet.insertColumnsAfter(have, COLS.length - have);
+  return sheet;
 }
 
 function findRow_(sheet, col, value) {
@@ -418,7 +447,7 @@ function dailyReport() {
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.setSpreadsheetTimeZone(CONFIG.TIMEZONE);
-  var reg = ss.getSheetByName(CONFIG.SHEET_REG) || ss.insertSheet(CONFIG.SHEET_REG, 0);
+  var reg = wide_(ss.getSheetByName(CONFIG.SHEET_REG) || ss.insertSheet(CONFIG.SHEET_REG, 0));
   reg.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
   reg.setFrozenRows(1);
   reg.getRange(2, 2, reg.getMaxRows() - 1, COLS.length - 1).setNumberFormat('@');   // text, so +65… and ticket numbers stay as typed
@@ -432,6 +461,7 @@ function setup() {
   [C['First check-in'], C['Last check-in']].forEach(function (c) {
     reg.getRange(2, c, reg.getMaxRows() - 1, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
   });
+  reg.getRange(2, C['Touchpoints'], reg.getMaxRows() - 1, 1).setNumberFormat('0');
   logSheet_();
 
   var rec = ss.getSheetByName(CONFIG.SHEET_RECIPIENTS) || ss.insertSheet(CONFIG.SHEET_RECIPIENTS);

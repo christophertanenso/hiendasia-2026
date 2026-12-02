@@ -449,6 +449,8 @@ form { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
     return { name: v.name, email: v.email, iso: dial.value, dial: v.dial, phone: v.phone, interest: v.interest,
       website: $('f-website').value, lang: document.documentElement.lang || 'en', tz: tz, ipCountry: ipCountry,
       source: a.source, medium: a.medium, campaign: a.campaign, here: window.HEA_HERE || '',
+      // The visits before this sign-up (consent.js). Empty unless the visitor allowed analytics.
+      touches: window.HEA_TOUCH ? window.HEA_TOUCH.list() : [],
       device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'desktop' };
   }
 
