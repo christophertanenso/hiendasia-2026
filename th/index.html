@@ -680,6 +680,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Logo wall */
 .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--space-s); }
 .wall.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+/* Desktop: five logos a row, so each one is large enough to read. */
+@media (min-width: 900px) { .wall { grid-template-columns: repeat(5, 1fr); } }
 .tile { aspect-ratio: 3 / 2; background: var(--tile); border-radius: var(--radius-card); display: flex; align-items: center; justify-content: center; padding: 10px; }
 .tile img { max-width: 86%; max-height: 78%; width: auto; height: auto; object-fit: contain; }
 .wall-box { position: relative; }
@@ -1037,7 +1039,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
         <ul class="art-points">
           <li><b data-i18n="art.p1.h">Art Exhibition Zone, Concourse</b><span data-i18n="art.p1">Art galleries from NOWASIA along the whole front Concourse.</span></li>
           <li><b data-i18n="art.p2.h">Art walls, Links 2–4</b><span data-i18n="art.p2">More gallery walls along the links between the listening rooms.</span></li>
-          <li><b data-i18n="art.pb.h">Patrick Bezalel</b><span data-i18n="art.pb">Art gallery. Booth to be announced.</span></li>
+          <li><b data-i18n="art.pb.h">Patrick Bezalel</b><span data-i18n="art.pb">แกลเลอรีศิลปะ บูธขนาด 5 × 5 เมตร จะประกาศตำแหน่งภายหลัง</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="../img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">Find the art on the floor plan</a></div>
@@ -1058,7 +1060,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="bh">
       <h2 class="bh-en" data-i18n="kn.h">วิทยากรและแขกรับเชิญ</h2>
       <div class="rule"></div>
-      <p class="intro" data-i18n="kn.intro">วิทยากรสองท่าน เจ็ดรอบตลอดสามวัน แต่ละรอบจัดในห้องฟังของผู้ร่วมแสดงสินค้า Richard H. Mak พูดเรื่องการปรับแต่งลำโพงและห้องฟัง Daniel Hsu พูดเรื่องระบบภาพและเสียงไฮไฟแบบอิมเมอร์ซีฟ แขกผู้มีเกียรติของเรา Billy Ho นักกีตาร์ จะมาแสดงสด</p>
+      <p class="intro" data-i18n="kn.intro">วิทยากรสองท่าน เจ็ดรอบตลอดสามวัน แต่ละรอบจัดในห้องฟังของผู้ร่วมแสดงสินค้า Richard H. Mak พูดเรื่องการปรับแต่งลำโพงและห้องฟัง Daniel Hsu พูดเรื่องระบบภาพและเสียงไฮไฟแบบอิมเมอร์ซีฟ แขกผู้มีเกียรติของเรา Billy Ho นักกีตาร์ และ Lucina Yue นักดีดคงโหว จะมาแสดงสด</p>
       <p class="kn-open" data-i18n="kn.opening">พิธีเปิด: วันพฤหัสบดีที่ 17 ธันวาคม เวลา 10.00 น.</p>
     </div>
     <div class="people duo">
@@ -1085,7 +1087,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
   <span class="badge" data-i18n="badge.guest">แขกผู้มีเกียรติ · การแสดงสด</span>
   <h3 class="p-name" data-i18n="p.17.name">Billy Ho</h3>
   <span class="p-role" data-i18n="p.17.role">มือกีตาร์และโปรดิวเซอร์ EB Duet · มาเลเซีย</span>
-  <p class="p-bio" data-i18n="p.17.bio">หนึ่งในดูโอแจ๊ส EB Duet ร่วมกับนักร้อง Eve Wong มีอัลบั้มสิบชุดตั้งแต่ปี 2015 ในภาษาอังกฤษ จีนกลาง กวางตุ้ง และมาเลย์ ในงานนี้เขาจะเล่นกีตาร์เดี่ยว รวมถึงเพลงใหม่หนึ่งเพลง</p>
+  <p class="p-bio" data-i18n="p.17.bio">หนึ่งในดูโอแจ๊ส EB Duet มีอัลบั้มสิบชุดตั้งแต่ปี 2015 ในภาษาอังกฤษ จีนกลาง กวางตุ้ง และมาเลย์ ในงานนี้เขาจะเล่นกีตาร์เดี่ยว รวมถึงเพลงใหม่หนึ่งเพลง</p>
+</article>
+<article class="person">
+  <img class="p-photo" src="../img/018.jpg" alt="Lucina Yue (月亮)" loading="lazy" width="640" height="800">
+  <span class="badge" data-i18n="badge.guest">แขกผู้มีเกียรติ · การแสดงสด</span>
+  <h3 class="p-name" data-i18n="p.18.name">Lucina Yue (月亮)</h3>
+  <span class="p-role" data-i18n="p.18.role">นักดนตรีคงโหวและกู่เจิง · นิวยอร์ก</span>
+  <p class="p-bio" data-i18n="p.18.bio">เกิดที่ซินเจียงและพำนักอยู่ที่นิวยอร์ก เธอเรียนกับ Cui Junzhi ผู้บุกเบิกการเล่นคงโหว (พิณจีน) สมัยใหม่ เคยแสดงที่ Carnegie Hall และ Lincoln Center อัลบั้มเด่นของเธอคือ Swan · Secret Realm of Konghou ในงานนี้เธอจะเล่นคงโหว และนำซีดี Transcendent Phoenix มาด้วย</p>
 </article>
     </div>
     <p class="figcap talk-note" data-i18n="sched.note">หัวข้ออาจแตกต่างกันในแต่ละห้อง</p>
@@ -1095,7 +1104,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block" id="brands">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="brands.h">แบรนด์อื่น ๆ</h2>
+      <h2 class="bh-en" data-i18n="brands.h">แบรนด์</h2>
       <div class="rule"></div>
       <p class="intro" data-i18n="brands.intro">แบรนด์เครื่องเสียงชั้นนำของโลกในที่เดียว ตั้งแต่ผู้บุกเบิกในตำนานจนถึงชื่อที่ถูกพูดถึงมากที่สุดในวันนี้ นำมาโดยตัวแทนจำหน่ายและผู้จัดจำหน่ายในสิงคโปร์</p>
     </div>
@@ -1141,6 +1150,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <li class="tile"><img src="../img/188.jpg" alt="MontAudio" loading="lazy" title="MontAudio"></li>
 <li class="tile"><img src="../img/092.jpg" alt="MU6" loading="lazy" title="MU6"></li>
 <li class="tile"><img src="../img/323.jpg" alt="Music First Audio" loading="lazy" title="Music First Audio"></li>
+<li class="tile"><img src="../img/091.jpg" alt="Optivox" loading="lazy" title="Optivox"></li>
 <li class="tile"><img src="../img/196.jpg" alt="Origin Live" loading="lazy" title="Origin Live"></li>
 <li class="tile"><img src="../img/198.jpg" alt="Pass Labs" loading="lazy" title="Pass Labs"></li>
 <li class="tile"><img src="../img/200.jpg" alt="Plixir" loading="lazy" title="Plixir"></li>

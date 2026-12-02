@@ -418,6 +418,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Logo wall */
 .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--space-s); }
 .wall.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+/* Desktop: five logos a row, so each one is large enough to read. */
+@media (min-width: 900px) { .wall { grid-template-columns: repeat(5, 1fr); } }
 .tile { aspect-ratio: 3 / 2; background: var(--tile); border-radius: var(--radius-card); display: flex; align-items: center; justify-content: center; padding: 10px; }
 .tile img { max-width: 86%; max-height: 78%; width: auto; height: auto; object-fit: contain; }
 .wall-box { position: relative; }

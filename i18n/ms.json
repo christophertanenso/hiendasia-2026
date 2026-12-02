@@ -69,7 +69,7 @@
   "floor.alt": "Pelan lantai pameran Aras 3 Suntec: bilik dengar 300–336, ruang seni, kawasan fon kepala dan aksesori, serta zon pameran seni dan gerai di sepanjang Concourse",
   "floor.cap": "Susun atur Aras 3 daripada penganjur. Peruntukan bilik mungkin berubah sebelum pameran.",
   "kn.h": "Penceramah & Tetamu",
-  "kn.intro": "Dua penceramah, tujuh sesi sepanjang tiga hari, setiap satu di bilik dengar pempamer. Richard H. Mak tentang pengoptimuman pembesar suara dan bilik, Daniel Hsu tentang sistem audio-video hi-fi imersif. Tetamu terhormat kami, pemain gitar Billy Ho, membuat persembahan secara langsung.",
+  "kn.intro": "Dua penceramah, tujuh sesi sepanjang tiga hari, setiap satu di bilik dengar pempamer. Richard H. Mak tentang pengoptimuman pembesar suara dan bilik, Daniel Hsu tentang sistem audio-video hi-fi imersif. Tetamu terhormat kami, pemain gitar Billy Ho dan pemain konghou Lucina Yue, membuat persembahan secara langsung.",
   "kn.opening": "Majlis perasmian: Khamis, 17 Disember, 10 pagi",
   "kn.talk": "Topik",
   "kn.sessions": "{n} sesi · {m} minit setiap satu",
@@ -166,7 +166,7 @@
   "rep.36.role": "Pembangun",
   "rep.37.role": "Pengarah Jualan APAC",
   "rep.38.role": "Pengasas & Ketua Pereka",
-  "brands.h": "Lebih Banyak Jenama",
+  "brands.h": "Jenama",
   "brands.intro": "Jenama-jenama audio terkemuka dunia di bawah satu bumbung, daripada perintis legenda hingga nama-nama yang paling diperkatakan hari ini, dibawakan oleh peniaga dan pengedar Singapura.",
   "brands.dealers": "Peniaga & pengedar",
   "brands.exhibiting": "Jenama yang mempamer",
@@ -260,7 +260,10 @@
   "p.16.bio": "Penentukur Pakar bertauliah StormAudio dengan lebih 20 tahun mereka bentuk dan menentukur sistem rumah berbilang saluran, serta lebih 50 pemasangan StormAudio di Asia.",
   "p.17.name": "Billy Ho",
   "p.17.role": "Pemain gitar dan penerbit, EB Duet · Malaysia",
-  "p.17.bio": "Separuh daripada duo jaz EB Duet bersama penyanyi Eve Wong, dengan sepuluh album sejak 2015 dalam bahasa Inggeris, Mandarin, Kantonis dan Melayu. Di pameran beliau bermain gitar solo, termasuk sebuah lagu baharu.",
+  "p.17.bio": "Separuh daripada duo jaz EB Duet, dengan sepuluh album sejak 2015 dalam bahasa Inggeris, Mandarin, Kantonis dan Melayu. Di pameran beliau bermain gitar solo, termasuk sebuah lagu baharu.",
+  "p.18.name": "Lucina Yue (月亮)",
+  "p.18.role": "Virtuoso konghou dan guzheng · New York",
+  "p.18.bio": "Lahir di Xinjiang dan menetap di New York, beliau berguru dengan Cui Junzhi, pengasas permainan konghou (harpa Cina) moden. Beliau pernah membuat persembahan di Carnegie Hall dan Lincoln Center. Album utamanya ialah Swan · Secret Realm of Konghou. Di pameran beliau bermain konghou dan membawa CD Transcendent Phoenix.",
   "bb.eyebrow": "Untuk pengunjung berdaftar",
   "bb.h": "Kotak misteri",
   "bb.lead": "Kotak bermeterai berisi satu CD atau piring hitam peringatan HiEnd Asia. Isinya kekal rahsia sehingga anda membukanya. Tiga pemenang dicabut setiap hari di pameran, untuk pengunjung berdaftar sahaja.",
@@ -298,5 +301,6 @@
   "ld.t2": "Peserta mesti pengunjung berdaftar.",
   "ld.t3": "Pemenang mesti hadir sendiri dengan dokumen pengenalan yang sah untuk pengesahan.",
   "ld.t4": "Hadiah tertakluk kepada ketersediaan.",
-  "ld.cta": "Daftar sebelum 5 Disember"
+  "ld.cta": "Daftar sebelum 5 Disember",
+  "art.pb": "Galeri seni, dengan gerai 5 × 5 m. Lokasi akan diumumkan."
 }

@@ -40,7 +40,7 @@ def img(i):
 # People: (photo id, badge key). Names, roles and bios live in i18n/<lang>.json as p.<id>.name/.role/.bio
 # 2026: two keynote speakers and one guest.
 KEYNOTES = [(13, 'keynote'), (16, 'keynote')]
-GUESTS = [(17, 'guest')]  # shown under the keynote speakers, in the same section
+GUESTS = [(17, 'guest'), (18, 'guest')]  # shown under the keynote speakers, in the same section (18: Lucina Yue, photo from the organiser's WhatsApp, 415x518; swap in the HD one when it arrives)
 
 # Brand representatives: (name, English role for reference, brand). Displayed roles come from rep.<n>.role
 REPS = [
@@ -86,7 +86,8 @@ NEW_LOGOS = {300: 'AMR', 301: 'San Yuan', 302: 'Ronnie', 303: 'SME', 304: 'Koets
              323: 'Music First Audio', 324: 'QLN', 325: 'Sonnet Audio', 326: 'Soundkaos', 327: 'Bibacord'}
 BRAND_IDX = [109, 110, 300, 310, 107, 117, 121, 134, 308, 139, 147, 151, 305, 159, 163, 304,
              126, 129, 146, 165, 172, 196, 200, 202, 225,  # Cornerstone Audio brands (Room 301), 2025 logos
-             176, 307, 184, 188, 198, 309, 207, 302, 301, 313, 213, 303, 220, 222, 306, 311, 238]
+             176, 307, 184, 188, 198, 309, 207, 302, 301, 313, 213, 303, 220, 222, 306, 311, 238,
+             91]  # Optivox (Room 305, logo from the organiser, 1 Dec)
 NAME_FIX = {'Opera Loudpseakers': 'Opera Loudspeakers', 'Quadspire': 'Quadraspire', 'Tinglon': 'Tiglon',
             'B.Audio': 'B.audio', 'LAB 12': 'LAB12', 'PliXir': 'Plixir', 'Black Cat': 'Black Cat Cable',
             'Tw Acoustics': 'TW Acustic', 'Syntec Audio': 'Synastec Audio', 'Peak': 'Peak Audio',

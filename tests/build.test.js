@@ -194,6 +194,19 @@ describe('lucky draw and mystery blind box', () => {
   }
 });
 
+describe('brands section on the show page', () => {
+  it('is headed "Brands" in English, not "More Brands"', () => { assert.equal(i18n.en['brands.h'], 'Brands'); });
+  for (const l of LANGS) {
+    it(`${l}: the heading is the same word as the menu link`, () => {
+      assert.equal(i18n[l]['brands.h'], i18n[l]['nav.brands']);
+      assert.ok(read(dir(l) + 'index.html').includes(`<h2 class="bh-en" data-i18n="brands.h">${i18n[l]['brands.h']}</h2>`));
+    });
+  }
+  it('shows five logos a row on desktop', () => {
+    assert.match(read('index.html'), /@media \(min-width: 900px\) \{ \.wall \{ grid-template-columns: repeat\(5, 1fr\); \} \}/);
+  });
+});
+
 describe('privacy notice', () => {
   const html = read('privacy.html'), t = text(html);
   it('has the section the form links to', () => { assert.ok(html.includes('id="registration"')); });

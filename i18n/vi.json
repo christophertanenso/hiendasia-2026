@@ -69,7 +69,7 @@
   "floor.alt": "Sơ đồ triển lãm Tầng 3 Suntec: các phòng nghe 300–336, không gian nghệ thuật, khu tai nghe và phụ kiện, cùng khu triển lãm nghệ thuật và các gian hàng dọc Concourse",
   "floor.cap": "Bố trí Tầng 3 do ban tổ chức cung cấp. Việc phân bổ phòng có thể thay đổi trước triển lãm.",
   "kn.h": "Diễn giả & Khách mời",
-  "kn.intro": "Hai diễn giả, bảy buổi trong ba ngày, mỗi buổi tại một phòng nghe của nhà triển lãm. Richard H. Mak nói về tối ưu loa và phòng nghe, Daniel Hsu nói về hệ thống nghe nhìn hi-fi nhập vai. Khách mời danh dự của chúng tôi, nghệ sĩ guitar Billy Ho, sẽ biểu diễn trực tiếp.",
+  "kn.intro": "Hai diễn giả, bảy buổi trong ba ngày, mỗi buổi tại một phòng nghe của nhà triển lãm. Richard H. Mak nói về tối ưu loa và phòng nghe, Daniel Hsu nói về hệ thống nghe nhìn hi-fi nhập vai. Các khách mời danh dự của chúng tôi, nghệ sĩ guitar Billy Ho và nghệ sĩ đàn không hầu Lucina Yue, sẽ biểu diễn trực tiếp.",
   "kn.opening": "Lễ khai mạc: 10:00, thứ Năm 17/12",
   "kn.talk": "Chủ đề",
   "kn.sessions": "{n} buổi · mỗi buổi {m} phút",
@@ -166,7 +166,7 @@
   "rep.36.role": "Nhà phát triển",
   "rep.37.role": "Giám đốc Kinh doanh khu vực APAC",
   "rep.38.role": "Nhà sáng lập kiêm Thiết kế trưởng",
-  "brands.h": "Thêm thương hiệu",
+  "brands.h": "Thương hiệu",
   "brands.intro": "Những thương hiệu âm thanh hàng đầu thế giới dưới cùng một mái nhà, từ những tên tuổi tiên phong huyền thoại đến các thương hiệu được nhắc đến nhiều nhất hôm nay, do các đại lý và nhà phân phối tại Singapore mang đến.",
   "brands.dealers": "Đại lý & nhà phân phối",
   "brands.exhibiting": "Thương hiệu triển lãm",
@@ -260,7 +260,10 @@
   "p.16.bio": "Chuyên gia hiệu chỉnh được StormAudio chứng nhận, hơn 20 năm thiết kế và hiệu chỉnh hệ thống đa kênh gia đình, cùng hơn 50 hệ thống StormAudio đã lắp đặt khắp châu Á.",
   "p.17.name": "Billy Ho",
   "p.17.role": "Nghệ sĩ guitar và nhà sản xuất, EB Duet · Malaysia",
-  "p.17.bio": "Một nửa của bộ đôi jazz EB Duet cùng ca sĩ Eve Wong, với mười album từ năm 2015 bằng tiếng Anh, Quan Thoại, Quảng Đông và Mã Lai. Tại triển lãm anh chơi guitar độc tấu, gồm một ca khúc mới.",
+  "p.17.bio": "Một nửa của bộ đôi jazz EB Duet, với mười album từ năm 2015 bằng tiếng Anh, Quan Thoại, Quảng Đông và Mã Lai. Tại triển lãm anh chơi guitar độc tấu, gồm một ca khúc mới.",
+  "p.18.name": "Lucina Yue (月亮)",
+  "p.18.role": "Nghệ sĩ đàn không hầu và đàn tranh · New York",
+  "p.18.bio": "Sinh ra ở Tân Cương và sống tại New York, cô học với Cui Junzhi, người đặt nền móng cho nghệ thuật đàn không hầu (đàn hạc Trung Hoa) hiện đại. Cô đã biểu diễn tại Carnegie Hall và Lincoln Center. Album tiêu biểu của cô là Swan · Secret Realm of Konghou. Tại triển lãm cô chơi đàn không hầu và mang theo các CD Transcendent Phoenix.",
   "bb.eyebrow": "Dành cho khách đã đăng ký",
   "bb.h": "Hộp bí ẩn",
   "bb.lead": "Hộp niêm phong chứa một CD hoặc đĩa than kỷ niệm của HiEnd Asia. Là CD hay đĩa than thì chỉ biết khi mở hộp. Mỗi ngày bốc thăm ba người trúng thưởng tại triển lãm, chỉ dành cho khách đã đăng ký.",
@@ -298,5 +301,6 @@
   "ld.t2": "Người tham gia phải là khách đã đăng ký.",
   "ld.t3": "Người trúng thưởng phải có mặt trực tiếp, mang giấy tờ tùy thân hợp lệ để xác minh.",
   "ld.t4": "Giải thưởng tùy theo số lượng có sẵn.",
-  "ld.cta": "Đăng ký trước 5/12"
+  "ld.cta": "Đăng ký trước 5/12",
+  "art.pb": "Phòng tranh, với gian 5 × 5 m. Vị trí sẽ được thông báo."
 }
