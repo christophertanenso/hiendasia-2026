@@ -12,15 +12,21 @@ const CODE_PATH = process.env.CODE_GS || path.join(__dirname, '..', '..', 'apps-
 const sheetValue = v => (v === undefined ? '' : typeof v !== 'string' ? v : v.startsWith("'") ? v.slice(1)
   : /^[+-]?\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
+// Like Google Sheets: a new tab is 26 columns wide (A to Z), and a range that reaches past the last column is an error.
+// appendRow widens the tab by itself; nothing else does.
 function makeSheet() {
   const rows = [];
+  let maxCols = 26;
   const cell = (r, c) => { const v = (rows[r - 1] || [])[c - 1]; return v === undefined ? '' : v; };
   const sheet = {
     rows,
     getLastRow: () => rows.length,
     getMaxRows: () => 1000,
-    appendRow(r) { rows.push(Array.from(r, sheetValue)); },
+    getMaxColumns: () => maxCols,
+    insertColumnsAfter(after, n) { if (after !== maxCols) throw new Error('gas-mock: columns are only added at the end'); maxCols += n; },
+    appendRow(r) { rows.push(Array.from(r, sheetValue)); maxCols = Math.max(maxCols, r.length); },
     getRange(r, c, nr = 1, nc = 1) {
+      if (c + nc - 1 > maxCols) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
       const range = {
         getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => cell(r + i, c + j))),
         getValue: () => cell(r, c),

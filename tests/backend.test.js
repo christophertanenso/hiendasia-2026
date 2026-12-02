@@ -10,7 +10,10 @@ beforeEach(() => { b = loadBackend(); });
 describe('setup', () => {
   it('creates the Registrations tab with its header row', () => {
     assert.equal(b.reg.rows[0][0], 'Registered at');
-    assert.equal(b.reg.rows[0].length, 24);
+    assert.equal(b.reg.rows[0].length, 27);
+  });
+  it('adds the touchpoint columns at the end, so existing rows stay lined up', () => {
+    assert.deepEqual(b.reg.rows[0].slice(21), ['Check-ins', 'First check-in', 'Last check-in', 'Touchpoints', 'First touch', 'Path']);
   });
   it('lists the Sheet owner as the first daily-email recipient', () => {
     assert.equal(b.recipients.rows[1][0], 'owner@example.com');
@@ -156,6 +159,120 @@ describe('rejected submissions', () => {
   });
   it('gives a bot no ticket', () => {
     assert.equal(b.post({ ...VISITOR, website: 'x' }).ticket, undefined);
+  });
+});
+
+describe('touchpoints before the sign-up', () => {
+  const TOUCHES = [
+    { t: '2026-11-20T02:00:00.000Z', ch: 'ads', s: 'meta', c: 'dec-launch' },
+    { t: '2026-11-24T09:30:00.000Z', ch: 'organic_search', s: 'google', c: '' },
+    { t: '2026-12-01T11:00:00.000Z', ch: 'direct', s: '', c: '' },
+  ];
+  const touch = r => [r.Touchpoints, r['First touch'], r.Path];
+  it('stores how many visits came before the sign-up', () => {
+    b.post({ ...VISITOR, touches: TOUCHES });
+    assert.equal(b.row(1).Touchpoints, 3);
+  });
+  it('stores the first touch as channel:source', () => {
+    b.post({ ...VISITOR, touches: TOUCHES });
+    assert.equal(b.row(1)['First touch'], 'ads:meta');
+  });
+  it('stores the path in order, a channel with no source on its own', () => {
+    b.post({ ...VISITOR, touches: TOUCHES });
+    assert.equal(b.row(1).Path, 'ads:meta > organic_search:google > direct');
+  });
+  it('leaves all three blank, not zero, when no touches are sent', () => {
+    b.post(VISITOR);
+    assert.deepEqual(touch(b.row(1)), ['', '', '']);
+  });
+  it('leaves all three blank for an empty list', () => {
+    b.post({ ...VISITOR, touches: [] });
+    assert.deepEqual(touch(b.row(1)), ['', '', '']);
+  });
+  it('leaves all three blank when touches is not a list', () => {
+    b.post({ ...VISITOR, touches: 'ads:meta' });
+    assert.deepEqual(touch(b.row(1)), ['', '', '']);
+  });
+  it('skips entries that are not touches', () => {
+    b.post({ ...VISITOR, touches: [null, 7, { s: 'google' }, { ch: 'email', s: 'newsletter' }] });
+    assert.deepEqual(touch(b.row(1)), [1, 'email:newsletter', 'email:newsletter']);
+  });
+  it('counts at most 20 touches', () => {
+    b.post({ ...VISITOR, touches: Array.from({ length: 50 }, () => ({ ch: 'direct', s: '' })) });
+    assert.equal(b.row(1).Touchpoints, 20);
+    assert.equal(b.row(1).Path.split(' > ').length, 20);
+  });
+  it('keeps the campaign columns exactly as before', () => {
+    b.post({ ...VISITOR, source: 'facebook', medium: 'paid', campaign: 'dec-launch', touches: TOUCHES });
+    const r = b.row(1);
+    assert.deepEqual([r.Source, r.Medium, r.Campaign], ['facebook', 'paid', 'dec-launch']);
+  });
+  it('strips a leading formula sign from each touch', () => {
+    b.post({ ...VISITOR, touches: [{ ch: '=HYPERLINK("http://x","y")', s: '+cmd' }, { ch: '@SUM(A1)', s: '-1' }] });
+    const r = b.row(1);
+    assert.doesNotMatch(r['First touch'], /^[=+\-@]/);
+    assert.doesNotMatch(r.Path, /^[=+\-@]|[:>] ?[=+\-@]/);
+  });
+  it('cuts over-long channel and source names', () => {
+    b.post({ ...VISITOR, touches: [{ ch: 'c'.repeat(200), s: 's'.repeat(200) }] });
+    assert.ok(b.row(1)['First touch'].length <= 91);
+  });
+  it('removes line breaks from a touch', () => {
+    b.post({ ...VISITOR, touches: [{ ch: 'ads\nmeta', s: 'a\tb' }] });
+    assert.equal(b.row(1).Path, 'ads meta:a b');
+  });
+  it('writes nothing new when the same email registers again', () => {
+    b.post(VISITOR);
+    b.post({ ...VISITOR, touches: TOUCHES });
+    assert.deepEqual(touch(b.row(1)), ['', '', '']);
+  });
+  it('still records a door check-in on a row that has touchpoints', () => {
+    b.state.props.DOOR_PIN = '482916';
+    const { ticket } = b.post({ ...VISITOR, touches: TOUCHES });
+    b.post({ action: 'checkin', ticket, pin: '482916' });
+    assert.equal(b.row(1)['Check-ins'], 1);
+    assert.equal(b.row(1).Path, 'ads:meta > organic_search:google > direct');
+  });
+});
+
+describe('a Sheet made before the touchpoint columns (26 columns wide, 24 headings)', () => {
+  // The live Sheet when this version is first deployed, before setup is run again.
+  const OLD = ['Registered at', 'Ticket', 'Name', 'Email', 'Mobile', 'Attending as', 'Country (phone)', 'Country (IP)',
+    'Timezone', 'Language', 'Source', 'Medium', 'Campaign', 'On site', 'Device', 'Consent version', 'Consent wording',
+    'Ticket emailed at', 'Resends', 'Unsubscribed at', 'Token', 'Check-ins', 'First check-in', 'Last check-in'];
+  const TOUCHES = [{ ch: 'ads', s: 'meta' }, { ch: 'direct', s: '' }];
+  let old;
+  beforeEach(() => {
+    old = loadBackend({ setup: false });
+    const sheet = old.gs.SpreadsheetApp.getActiveSpreadsheet().insertSheet('Registrations');
+    sheet.getRange(1, 1, 1, OLD.length).setValues([OLD]);
+    const r = Array(OLD.length).fill('');
+    r[0] = new Date('2026-11-25T03:00:00Z'); r[1] = 'HEA26-7K3M9Q'; r[2] = 'Tan Wei Ming'; r[3] = 'weiming@example.com';
+    r[4] = "'+6591234567"; r[5] = 'Visitor'; r[9] = 'en'; r[18] = 0; r[20] = 'token-1';
+    sheet.appendRow(r);
+    old.gs.SpreadsheetApp.getActiveSpreadsheet().insertSheet('Recipients');
+    old.state.props.DOOR_PIN = '482916';
+    assert.equal(sheet.getMaxColumns(), 26);
+  });
+  it('still returns the ticket of someone already registered', () => {
+    assert.equal(old.post(VISITOR).ticket, 'HEA26-7K3M9Q');
+  });
+  it('still checks a ticket in at the door', () => {
+    assert.equal(old.post({ action: 'checkin', ticket: 'HEA26-7K3M9Q', pin: '482916' }).ok, true);
+  });
+  it('still takes a new registration, with its touchpoints', () => {
+    assert.equal(old.post({ ...VISITOR, email: 'new@example.com', phone: '81234567', touches: TOUCHES }).ok, true);
+    assert.equal(old.reg.rows[2][26], 'ads:meta > direct');
+  });
+  it('still sends the daily count', () => {
+    old.gs.dailyReport();
+    assert.deepEqual(old.state.errors, []);
+  });
+  it('setup adds the three headings and keeps the existing row', () => {
+    old.gs.setup();
+    assert.deepEqual(old.reg.rows[0].slice(24), ['Touchpoints', 'First touch', 'Path']);
+    assert.equal(old.row(1).Ticket, 'HEA26-7K3M9Q');
+    assert.equal(old.reg.getRange(2, 27).getValue(), '');   // existing sign-ups stay blank
   });
 });
 

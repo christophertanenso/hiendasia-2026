@@ -209,6 +209,30 @@ describe('privacy notice', () => {
   says('states the retention period', /review the list every two years/);
   says('names the data protection contact', /michelle@hiendasia\.com/);
   says('lists the ticket kept on the device', /hea-ticket/);
+  says('says the visit list is saved with the registration', /list of your visits[^.]*\. If you register, that list is saved with your registration/);
+  says('says the registration holds the visit list only if analytics was allowed', /if you allowed analytics, the list of your visits/);
+  it('lists the visit log as analytics storage kept up to 90 days', () => {
+    assert.ok(html.includes('<tr><td><code>hea-touches</code></td><td>This site (browser storage)</td><td>Analytics</td>'));
+    assert.match(html.slice(html.indexOf('<code>hea-touches</code>')).split('</tr>')[0], /Up to 90 days/);
+  });
+});
+
+describe('cookie banner', () => {
+  it('keeps its version, so visitors who already chose are not asked again', () => {
+    assert.match(read('consent.js'), /var VERSION = 1,/);
+  });
+  it('says in English that analytics also notes what brought the visitor, saved with a registration', () => {
+    assert.match(i18n.en['consent.analytics.d'], /which link, ad or search brought you.*saved with your registration/);
+  });
+  for (const l of LANGS) {
+    it(`${l}: the analytics line has the added sentence, and the page carries it`, () => {
+      const d = i18n[l]['consent.analytics.d'];
+      assert.ok(d.startsWith('Google Analytics'), d);
+      assert.ok(d.split(/[.。]/).filter(x => x.trim()).length >= 2 || (l === 'th' && d.length > 80), d);
+      assert.ok(read(dir(l) + 'index.html').includes(JSON.stringify(d).slice(1, -1)), 'index page');
+      assert.ok(read(dir(l) + 'register.html').includes(JSON.stringify(d).slice(1, -1)), 'register page');
+    });
+  }
 });
 
 describe('entrance sign', () => {

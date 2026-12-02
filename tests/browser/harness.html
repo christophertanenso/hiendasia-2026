@@ -253,8 +253,127 @@ var SCENARIOS = {
     out.interest = Math.round(c.d.querySelector('label[for="i-trade"]').getBoundingClientRect().height);
     out.inputFont = c.w.getComputedStyle(c.$('f-name')).fontSize;
     return out;
+  },
+
+  // ---------- Touchpoints: the visit log kept in the browser when analytics is allowed ----------
+  touchNoChoice: async function () { await open(AD); return { stored: localStorage.getItem('hea-touches'), flag: sessionStorage.getItem('hea-touched') }; },
+  touchRejected: async function () { await open(AD, { storage: { 'hea-consent': CONSENT_OFF } }); return { stored: localStorage.getItem('hea-touches'), flag: sessionStorage.getItem('hea-touched') }; },
+  touchLogged: async function () { await open(AD, { storage: { 'hea-consent': CONSENT_ON } }); return { touches: touches() }; },
+  touchOncePerVisit: async function () {
+    await open(AD, { storage: { 'hea-consent': CONSENT_ON } });
+    await open('/index.html?lang=en', { keep: true });
+    await open('/index.html?lang=en', { keep: true });
+    await open('/__e/register.html', { keep: true });
+    return { touches: touches() };
+  },
+  touchNewSource: async function () {
+    await open(AD, { storage: { 'hea-consent': CONSENT_ON } });
+    await open(MAIL, { keep: true });
+    await open(MAIL, { keep: true });
+    return { touches: touches() };
+  },
+  touchNewVisit: async function () {
+    await open(AD, { storage: { 'hea-consent': CONSENT_ON } });
+    sessionStorage.clear();
+    await open('/index.html?lang=en', { keep: true });
+    return { touches: touches() };
+  },
+  touchOnAccept: async function () {
+    var c = await open(AD);
+    var before = localStorage.getItem('hea-touches');
+    c.d.querySelector('[data-cc="all"]').click();
+    return { before: before, touches: touches() };
+  },
+  touchAcceptLater: async function () {
+    await open(AD);
+    var c = await open('/__e/register.html', { keep: true });
+    c.d.querySelector('[data-cc="all"]').click();
+    return { touches: touches() };
+  },
+  touchWithdrawn: async function () {
+    var c = await open(AD, { storage: { 'hea-consent': CONSENT_ON } });
+    var before = touches();
+    c.w.HEA_CONSENT_OPEN();
+    c.d.querySelector('[data-cc="none"]').click();
+    return { before: before, stored: localStorage.getItem('hea-touches'), flag: sessionStorage.getItem('hea-touched') };
+  },
+  touchLeftBehind: async function () {
+    // A list from before the visitor turned analytics off must not survive the next page.
+    await open('/index.html?lang=en', { storage: { 'hea-consent': CONSENT_OFF, 'hea-touches': JSON.stringify([ago(1, 'ads', 'meta')]) } });
+    return { stored: localStorage.getItem('hea-touches') };
+  },
+  touchPruned: async function () {
+    await open('/index.html?lang=en', { storage: { 'hea-consent': CONSENT_ON,
+      'hea-touches': JSON.stringify([ago(100, 'ads', 'meta'), 'junk', { ch: 'email' }, ago(10, 'email', 'newsletter')]) } });
+    return { touches: touches() };
+  },
+  touchCapped: async function () {
+    var list = [ago(30, 'email', 'first')];
+    for (var i = 0; i < 24; i++) list.push(ago(20, 'referral', 'site' + i));
+    await open('/index.html?lang=en', { storage: { 'hea-consent': CONSENT_ON, 'hea-touches': JSON.stringify(list) } });
+    return { touches: touches() };
+  },
+  touchBrokenStore: async function () {
+    var c = await open(AD, { storage: { 'hea-consent': CONSENT_ON, 'hea-touches': '{not json' } });
+    return { touches: touches(), banner: !!c.d.querySelector('.cc') };
+  },
+  touchOtherPages: async function () {
+    var out = {};
+    await open('/zh-Hans/index.html?utm_source=meta&utm_medium=paid_social', { storage: { 'hea-consent': CONSENT_ON } }); out.zh = touches();
+    await open('/privacy.html?utm_source=meta&utm_medium=paid_social', { storage: { 'hea-consent': CONSENT_ON } }); out.privacy = touches();
+    await open('/__e/th/register.html?utm_source=meta&utm_medium=paid_social', { storage: { 'hea-consent': CONSENT_ON } }); out.th = touches();
+    return out;
+  },
+  touchSignup: async function () {
+    var c = await open('/__e/register.html?utm_source=meta&utm_medium=paid_social&utm_campaign=dec-launch', { storage: { 'hea-consent': CONSENT_ON,
+      'hea-touches': JSON.stringify([ago(12, 'organic_search', 'google'), ago(5, 'direct', '')]) } });
+    c.fill(); c.submit(); await c.settled();
+    return { post: c.posts[0], state: await api('/__state') };
+  },
+  touchSignupNoConsent: async function () {
+    var c = await open('/__e/register.html?utm_source=meta&utm_medium=paid_social&utm_campaign=dec-launch', { storage: { 'hea-consent': CONSENT_OFF,
+      'hea-touches': JSON.stringify([ago(12, 'organic_search', 'google')]) } });
+    c.fill(); c.submit(); await c.settled();
+    return { post: c.posts[0], state: await api('/__state') };
+  },
+  touchSignupNoChoice: async function () {
+    // The banner is still up: a list left in the browser (say, from before the choice was cleared) must not be sent.
+    var c = await open('/__e/register.html', { storage: { 'hea-touches': JSON.stringify([ago(12, 'organic_search', 'google')]) } });
+    c.fill(); c.submit(); await c.settled();
+    return { post: c.posts[0], state: await api('/__state') };
+  },
+  touchChannels: async function () {
+    var c = await open('/index.html?lang=en'), out = {};
+    CHANNEL_CASES.forEach(function (k) {
+      var r = c.w.HEA_TOUCH.classify(k[0], k[1]);
+      out[k[0] + ' | ' + k[1]] = r.s ? r.ch + ':' + r.s : r.ch;
+    });
+    out.campaign = c.w.HEA_TOUCH.classify('?utm_source=meta&utm_medium=paid_social&utm_campaign=Dec-Launch', '').c;
+    return out;
   }
 };
+var AD = '/index.html?utm_source=meta&utm_medium=paid_social&utm_campaign=dec-launch&lang=en';
+var MAIL = '/index.html?utm_source=newsletter&utm_medium=email&utm_campaign=dec&lang=en';
+var CONSENT_ON = JSON.stringify({ v: 1, a: true, m: false, at: '2026-12-01T00:00:00.000Z' });
+var CONSENT_OFF = JSON.stringify({ v: 1, a: false, m: false, at: '2026-12-01T00:00:00.000Z' });
+function touches() { return JSON.parse(localStorage.getItem('hea-touches') || 'null'); }
+function ago(days, ch, s) { return { t: new Date(Date.now() - days * 864e5).toISOString(), ch: ch, s: s, c: '' }; }
+// [query string, referrer]: tests/browser.test.js holds the channel each must give.
+var CHANNEL_CASES = [
+  ['?utm_source=meta&utm_medium=paid_social', ''], ['?utm_source=google&utm_medium=cpc', ''], ['?utm_source=bing&utm_medium=ppc', ''],
+  ['?utm_source=gdn&utm_medium=display', ''], ['?utm_source=facebook&utm_medium=paid', ''], ['?utm_source=Google&utm_medium=CPC', ''],
+  ['?utm_source=newsletter&utm_medium=email', ''], ['?utm_source=qr&utm_medium=signage', ''], ['?utm_source=poster&utm_medium=qr', ''],
+  ['?utm_source=whatsapp&utm_medium=social', ''], ['?utm_source=calendar&utm_medium=referral', ''], ['?utm_source=flyer', ''],
+  ['?utm_source=meta&utm_medium=paid_social', 'https://www.google.com/'],
+  ['?gclid=abc', ''], ['?gbraid=abc', ''], ['?wbraid=abc', ''], ['?fbclid=abc', ''], ['?gclid=abc', 'https://www.google.com/'],
+  ['', 'https://www.google.com/'], ['', 'https://www.google.com.sg/'], ['', 'https://www.bing.com/'], ['', 'https://duckduckgo.com/'],
+  ['', 'https://sg.search.yahoo.com/'], ['', 'https://www.baidu.com/link?url=x'],
+  ['', 'https://l.facebook.com/'], ['', 'https://m.facebook.com/'], ['', 'https://l.instagram.com/'], ['', 'https://www.threads.net/'],
+  ['', 'https://t.co/abc'], ['', 'https://www.linkedin.com/'], ['', 'https://www.youtube.com/'], ['', 'https://www.tiktok.com/'],
+  ['', 'https://www.xiaohongshu.com/'], ['', 'https://mp.weixin.qq.com/'],
+  ['', 'https://www.hifipig.com/?p=1'], ['', 'https://mail.google.com/'], ['', 'https://google.com.evil.example/'], ['', 'https://notfacebook.com/'],
+  ['', ''], ['', 'https://www.hiendasia.com/'], ['', 'https://hiendasia.com/zh-Hans/'], ['', 'not a url']
+];
 
 (async function () {
   var names = Object.keys(SCENARIOS).filter(function (n) { return !ONLY || n === ONLY; });

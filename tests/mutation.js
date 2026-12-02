@@ -8,7 +8,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
-const GS = 'apps-script/Code.gs', PAGE = 'register.tpl.html', SHOW = 'page.tpl.html', BUILD = 'build.py';
+const CONSENT = 'consent.js', GS = 'apps-script/Code.gs', PAGE = 'register.tpl.html', SHOW = 'page.tpl.html', BUILD = 'build.py';
 const MUTATIONS = [
   ['door accepts any PIN', GS, "if (String(d.pin == null ? '' : d.pin).trim() !== String(pin).trim()) {", 'if (false) {'],
   ['door counts a double scan', GS, 'if (visits && last && now - new Date(last) < DOOR_REPEAT_MS) { out.repeat = true; return out; }', ''],
@@ -57,6 +57,14 @@ const MUTATIONS = [
   ['privacy notice drops the no-calls promise', BUILD, 'We do not telephone you. ', ''],
   ['privacy notice drops the IP lookup disclosure', BUILD, 'country.is, a lookup service', 'a lookup service'],
   ['Thai button left in English', 'i18n/th.json', '"reg.submit": "รับบัตร"', '"reg.submit": "Get my ticket"'],
+  ['touch log written when analytics is declined', CONSENT, 'if (c.a) logTouch(); else clearTouches();', 'logTouch();'],
+  ['touch log kept after analytics is turned off', CONSENT, 'if (c.a) logTouch(); else clearTouches();', 'if (c.a) logTouch();'],
+  ['touch list sent without an analytics choice', CONSENT, 'return choice && choice.a ? touches() : [];', 'return touches();'],
+  ['touch added on every page of a visit', CONSENT, 'if (flag !== null && (!src || src === flag)) return;', ''],
+  ['touch log never forgets old visits', CONSENT, '&& Date.parse(x.t) >= min;', ';'],
+  ['touch columns show 0 when analytics was declined', GS, "touches.length || '';", 'touches.length;'],
+  ['touch columns written past 20 visits', GS, 'i < list.length && out.length < MAX_TOUCHES;', 'i < list.length;'],
+  ['touch columns placed before the old columns', GS, "var COLS = ['Registered at',", "var COLS = ['Touchpoints', 'First touch', 'Path', 'Registered at',"],
   ['Vietnamese consent drops NOWASIA', 'i18n/vi.json', 'HiEnd Asia và NOWASIA qua email', 'HiEnd Asia qua email'],
 ];
 

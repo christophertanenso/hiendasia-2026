@@ -75,7 +75,8 @@ describe('register page in the browser', { skip }, () => {
     scenario('stores the time zone', r => assert.ok(ok(r, 'success').state.rows[0].Timezone.length > 2));
     scenario('stores phone or desktop', r => assert.match(ok(r, 'success').state.rows[0].Device, /^(phone|desktop)$/));
     scenario('sends only the agreed fields', r => assert.deepEqual(Object.keys(ok(r, 'success').post).sort(),
-      ['campaign', 'device', 'dial', 'email', 'here', 'interest', 'ipCountry', 'iso', 'lang', 'medium', 'name', 'phone', 'source', 'tz', 'website']));
+      ['campaign', 'device', 'dial', 'email', 'here', 'interest', 'ipCountry', 'iso', 'lang', 'medium', 'name', 'phone', 'source', 'touches', 'tz', 'website']));
+    scenario('sends no touchpoints from a visitor who has not chosen analytics', r => assert.deepEqual(ok(r, 'success').post.touches, []));
     scenario('keeps the ticket on the device', r => assert.equal(JSON.parse(ok(r, 'success').view.stored).ticket, r.success.view.ticket));
     scenario('reports a sign_up conversion with the attendance type', r => {
       const e = ok(r, 'success').view.events.filter(x => x.name === 'sign_up');
@@ -104,6 +105,104 @@ describe('register page in the browser', { skip }, () => {
     scenario('the show page saves campaign tags for later', r => {
       assert.deepEqual(JSON.parse(ok(r, 'showPageKeepsTags').saved), { source: 'google', medium: 'cpc', campaign: 'brand' });
     });
+  });
+
+  describe('touchpoints: the visit log', () => {
+    const label = t => (t.s ? t.ch + ':' + t.s : t.ch);
+    const path = list => list.map(label);
+    scenario('stores nothing before the visitor chooses', r => assert.deepEqual(ok(r, 'touchNoChoice'), { stored: null, flag: null }));
+    scenario('stores nothing when analytics is declined', r => assert.deepEqual(ok(r, 'touchRejected'), { stored: null, flag: null }));
+    scenario('logs one touch when analytics is allowed', r => assert.deepEqual(path(ok(r, 'touchLogged').touches), ['ads:meta']));
+    scenario('keeps the campaign and the time of the touch', r => {
+      const t = ok(r, 'touchLogged').touches[0];
+      assert.equal(t.c, 'dec-launch'); assert.ok(Math.abs(Date.now() - Date.parse(t.t)) < 5 * 60 * 1000, t.t);
+      assert.deepEqual(Object.keys(t).sort(), ['c', 'ch', 's', 't']);
+    });
+    scenario('reloads and other pages in the same visit add no touch', r => assert.deepEqual(path(ok(r, 'touchOncePerVisit').touches), ['ads:meta']));
+    scenario('a new campaign link in the same visit adds one touch, once', r => {
+      assert.deepEqual(path(ok(r, 'touchNewSource').touches), ['ads:meta', 'email:newsletter']);
+    });
+    scenario('a later visit adds a touch', r => assert.deepEqual(path(ok(r, 'touchNewVisit').touches), ['ads:meta', 'direct']));
+    scenario('accepting analytics on the landing page logs that visit', r => {
+      assert.equal(ok(r, 'touchOnAccept').before, null); assert.deepEqual(path(r.touchOnAccept.touches), ['ads:meta']);
+    });
+    scenario('accepting on a later page still credits the link that brought the visitor', r => {
+      assert.deepEqual(path(ok(r, 'touchAcceptLater').touches), ['ads:meta']);
+    });
+    scenario('turning analytics off deletes the log', r => {
+      assert.equal(ok(r, 'touchWithdrawn').before.length, 1); assert.equal(r.touchWithdrawn.stored, null); assert.equal(r.touchWithdrawn.flag, null);
+    });
+    scenario('a log left from before analytics was turned off is deleted', r => assert.equal(ok(r, 'touchLeftBehind').stored, null));
+    scenario('drops touches older than 90 days and anything malformed', r => {
+      assert.deepEqual(path(ok(r, 'touchPruned').touches), ['email:newsletter', 'direct']);
+    });
+    scenario('keeps at most 20 touches, the first one among them', r => {
+      const list = ok(r, 'touchCapped').touches;
+      assert.equal(list.length, 20); assert.equal(label(list[0]), 'email:first'); assert.equal(label(list[19]), 'direct');
+      assert.equal(label(list[18]), 'referral:site23');
+    });
+    scenario('a damaged log is replaced, and the page still works', r => {
+      assert.deepEqual(path(ok(r, 'touchBrokenStore').touches), ['ads:meta']); assert.equal(r.touchBrokenStore.banner, false);
+    });
+    scenario('logs on other languages, the privacy notice and the register page', r => {
+      const o = ok(r, 'touchOtherPages');
+      for (const k of ['zh', 'privacy', 'th']) assert.deepEqual(path(o[k]), ['ads:meta'], k);
+    });
+  });
+
+  describe('touchpoints: the channel of a visit', () => {
+    const want = {
+      '?utm_source=meta&utm_medium=paid_social | ': 'ads:meta', '?utm_source=google&utm_medium=cpc | ': 'ads:google',
+      '?utm_source=bing&utm_medium=ppc | ': 'ads:bing', '?utm_source=gdn&utm_medium=display | ': 'ads:gdn',
+      '?utm_source=facebook&utm_medium=paid | ': 'ads:facebook', '?utm_source=Google&utm_medium=CPC | ': 'ads:google',
+      '?utm_source=newsletter&utm_medium=email | ': 'email:newsletter', '?utm_source=qr&utm_medium=signage | ': 'onsite:qr',
+      '?utm_source=poster&utm_medium=qr | ': 'onsite:poster', '?utm_source=whatsapp&utm_medium=social | ': 'social:whatsapp',
+      '?utm_source=calendar&utm_medium=referral | ': 'referral:calendar', '?utm_source=flyer | ': 'other:flyer',
+      '?utm_source=meta&utm_medium=paid_social | https://www.google.com/': 'ads:meta',
+      '?gclid=abc | ': 'ads:google', '?gbraid=abc | ': 'ads:google', '?wbraid=abc | ': 'ads:google', '?fbclid=abc | ': 'ads:meta',
+      '?gclid=abc | https://www.google.com/': 'ads:google',
+      ' | https://www.google.com/': 'organic_search:google', ' | https://www.google.com.sg/': 'organic_search:google',
+      ' | https://www.bing.com/': 'organic_search:bing', ' | https://duckduckgo.com/': 'organic_search:duckduckgo',
+      ' | https://sg.search.yahoo.com/': 'organic_search:yahoo', ' | https://www.baidu.com/link?url=x': 'organic_search:baidu',
+      ' | https://l.facebook.com/': 'organic_social:facebook', ' | https://m.facebook.com/': 'organic_social:facebook',
+      ' | https://l.instagram.com/': 'organic_social:instagram', ' | https://www.threads.net/': 'organic_social:threads',
+      ' | https://t.co/abc': 'organic_social:twitter', ' | https://www.linkedin.com/': 'organic_social:linkedin',
+      ' | https://www.youtube.com/': 'organic_social:youtube', ' | https://www.tiktok.com/': 'organic_social:tiktok',
+      ' | https://www.xiaohongshu.com/': 'organic_social:xiaohongshu', ' | https://mp.weixin.qq.com/': 'organic_social:wechat',
+      ' | https://www.hifipig.com/?p=1': 'referral:hifipig.com', ' | https://mail.google.com/': 'referral:mail.google.com',
+      ' | https://google.com.evil.example/': 'referral:google.com.evil.example', ' | https://notfacebook.com/': 'referral:notfacebook.com',
+      ' | ': 'direct', ' | https://www.hiendasia.com/': 'direct', ' | https://hiendasia.com/zh-Hans/': 'direct', ' | not a url': 'direct',
+    };
+    for (const k of Object.keys(want)) scenario(`${k.trim() || '(nothing)'} is ${want[k]}`, r => assert.equal(ok(r, 'touchChannels')[k], want[k]));
+    scenario('covers every case the harness ran', r => assert.equal(Object.keys(ok(r, 'touchChannels')).length, Object.keys(want).length + 1));
+    scenario('keeps the campaign name in lower case', r => assert.equal(ok(r, 'touchChannels').campaign, 'dec-launch'));
+  });
+
+  describe('touchpoints: saved with the registration', () => {
+    scenario('sends the whole list, this visit last', r => {
+      assert.deepEqual(ok(r, 'touchSignup').post.touches.map(t => (t.s ? t.ch + ':' + t.s : t.ch)), ['organic_search:google', 'direct', 'ads:meta']);
+    });
+    scenario('the Sheet row holds the count, the first touch and the path', r => {
+      const row = ok(r, 'touchSignup').state.rows[0];
+      assert.deepEqual([row.Touchpoints, row['First touch'], row.Path], [3, 'organic_search:google', 'organic_search:google > direct > ads:meta']);
+    });
+    scenario('the campaign columns still hold the last link clicked', r => {
+      const row = ok(r, 'touchSignup').state.rows[0]; assert.deepEqual([row.Source, row.Medium, row.Campaign], ['meta', 'paid_social', 'dec-launch']);
+    });
+    scenario('sends no touchpoints when analytics is off', r => assert.deepEqual(ok(r, 'touchSignupNoConsent').post.touches, []));
+    scenario('leaves the three columns blank when analytics is off', r => {
+      const row = ok(r, 'touchSignupNoConsent').state.rows[0]; assert.deepEqual([row.Touchpoints, row['First touch'], row.Path], ['', '', '']);
+    });
+    scenario('sends no touchpoints while the visitor has not chosen, even if a list is in the browser', r => {
+      assert.deepEqual(ok(r, 'touchSignupNoChoice').post.touches, []);
+      assert.equal(r.touchSignupNoChoice.state.rows[0].Path, '');
+    });
+    scenario('still records the campaign tags when analytics is off', r => {
+      assert.equal(ok(r, 'touchSignupNoConsent').state.rows[0].Source, 'meta');
+    });
+  });
+
+  describe('where the visitor came from (continued)', () => {
     scenario('does not look up the country until the visitor starts the form', r => assert.deepEqual(ok(r, 'countryLookup').atLoad, []));
     scenario('looks up the country once, and only from country.is', r => assert.deepEqual(ok(r, 'countryLookup').afterTyping, ['api.country.is']));
     scenario('stores the IP country', r => assert.equal(ok(r, 'countryLookup').state.rows[0]['Country (IP)'], 'MY'));

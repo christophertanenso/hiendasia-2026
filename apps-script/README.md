@@ -34,6 +34,11 @@ Do this signed in to the Google account that should own the data and send the ti
   is reached, people still register and still see their ticket on screen; their email goes out when the limit
   resets, and the daily email says how many are waiting.
 - **Same email twice.** The same ticket is sent again (at most five times). No second row is added.
+- **Touchpoints.** `Touchpoints`, `First touch` and `Path` at the end of the `Registrations` tab show the website
+  visits before a sign-up, for example `3`, `ads:meta` and `ads:meta > organic_search:google > direct`. They are filled
+  only for visitors who allowed analytics in the cookie banner, and only for visits in the same browser. Blank means
+  not known, not zero. **After updating to this version**, run **setup** once more to add the three headings; existing
+  rows are kept and stay blank.
 
 ## At the door (check-in)
 
@@ -52,7 +57,7 @@ camera can scan it; there is no app.
 edit the property; staff phones then ask again. After 10 wrong PINs the door accepts none for 15 minutes.
 The PIN never goes in `Code.gs`: this repo is public.
 
-**After updating to this version**, run **setup** once more: it adds the three columns' headings and the `Check-in log` tab.
+**After updating to the check-in version**, run **setup** once more: it adds the three columns' headings and the `Check-in log` tab.
 Existing rows are kept.
 
 **Staff phone tips.** Scan with the normal camera app, tap the link. "Turn off door mode on this phone" at the bottom

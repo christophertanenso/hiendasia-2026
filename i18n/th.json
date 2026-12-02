@@ -212,7 +212,7 @@
   "consent.necessary": "จำเป็นอย่างยิ่ง",
   "consent.necessary.d": "จดจำภาษาของคุณและตัวเลือกนี้ เปิดใช้งานเสมอ",
   "consent.analytics": "การวิเคราะห์",
-  "consent.analytics.d": "Google Analytics: ส่วนใดถูกเปิดดูและปุ่มใดถูกใช้งาน",
+  "consent.analytics.d": "Google Analytics: ส่วนใดถูกเปิดดูและปุ่มใดถูกใช้งาน เว็บไซต์นี้ยังบันทึกว่าลิงก์ โฆษณา หรือการค้นหาใดพาคุณเข้ามาในแต่ละครั้ง และจะบันทึกไว้พร้อมการลงทะเบียนของคุณหากคุณลงทะเบียน",
   "consent.marketing": "การตลาด",
   "consent.marketing.d": "Google Ads และ Meta Pixel: วัดผลโฆษณาและแสดงโฆษณา HiEnd Asia แก่ผู้ที่เคยเข้าชม",
   "consent.policy": "ประกาศความเป็นส่วนตัว",

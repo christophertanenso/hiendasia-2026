@@ -15,11 +15,13 @@ gtag('js', new Date());
 var HEA_TEST = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$|\.localhost$|\.test$/.test(location.hostname) && !/[?&]track=live\b/.test(location.search);
 gtag('config', 'G-NED2Z7D1C5', HEA_TEST ? { debug_mode: true } : {});
 window.fbq = function () {};
-window.HEA_CONSENT = {"privacy": "privacy.html", "t": {"title": "Your privacy", "text": "We'd like to use analytics cookies to see how this page is used, and marketing cookies from Google and Meta to measure our ads. Nothing is set until you choose, and you can change your mind any time.", "accept": "Accept all", "reject": "Reject all", "settings": "Choose", "save": "Save choices", "necessary": "Strictly necessary", "necessaryD": "Remembers your language and this choice. Always on.", "analytics": "Analytics", "analyticsD": "Google Analytics: which sections are viewed and which buttons are used.", "marketing": "Marketing", "marketingD": "Google Ads and Meta Pixel: measure our ads and show HiEnd Asia ads to past visitors.", "policy": "Privacy notice"}};
+window.HEA_CONSENT = {"privacy": "privacy.html", "t": {"title": "Your privacy", "text": "We'd like to use analytics cookies to see how this page is used, and marketing cookies from Google and Meta to measure our ads. Nothing is set until you choose, and you can change your mind any time.", "accept": "Accept all", "reject": "Reject all", "settings": "Choose", "save": "Save choices", "necessary": "Strictly necessary", "necessaryD": "Remembers your language and this choice. Always on.", "analytics": "Analytics", "analyticsD": "Google Analytics: which sections are viewed and which buttons are used. This site also notes which link, ad or search brought you on each visit, saved with your registration if you register.", "marketing": "Marketing", "marketingD": "Google Ads and Meta Pixel: measure our ads and show HiEnd Asia ads to past visitors.", "policy": "Privacy notice"}};
 /* HiEnd Asia 2026 – cookie consent (PDPA). build.py inlines this file into every page, after the gtag/fbq stubs.
    Categories: necessary (language, this choice: always on), analytics (GA4), marketing (Google Ads via the GA4
    link, Meta Pixel). Nothing optional loads until the visitor chooses. The choice is kept in localStorage
    ('hea-consent') with a version and date, and can be changed or withdrawn any time from "Cookie settings".
+   With analytics allowed, the page also keeps a short list of the visitor's visits in localStorage ('hea-touches'):
+   what brought each one. register.html sends that list with a registration. Withdrawing analytics deletes it.
    Page config: window.HEA_CONSENT = { t: {translated strings}, privacy: 'privacy.html' }. */
 (function () {
   var VERSION = 1, KEY = 'hea-consent', GA = 'G-NED2Z7D1C5', PIXEL = '9829555510477872';
@@ -58,6 +60,61 @@ window.HEA_CONSENT = {"privacy": "privacy.html", "t": {"title": "Your privacy", 
       window.fbq('track', 'PageView');
     });
   }
+  // ---------- Touchpoints ----------
+  // One entry per visit: { t: when, ch: channel, s: source, c: campaign }. Kept only while analytics is allowed.
+  var TKEY = 'hea-touches', TFLAG = 'hea-touched', TMAX = 20, TDAYS = 90;
+  var PAID = /^(paid_social|cpc|ppc|display|paid)$/, ONSITE = /^(signage|qr)$/;
+  var SEARCH = [[/^(www\.)?google\.(com|[a-z]{2,3}|com?\.[a-z]{2})$/, 'google'], [/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'],
+    [/(^|\.)search\.yahoo\.(com|co\.jp)$/, 'yahoo'], [/(^|\.)baidu\.com$/, 'baidu']];
+  var SOCIAL = [[/(^|\.)(facebook|fb)\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)threads\.(net|com)$/, 'threads'],
+    [/^t\.co$|(^|\.)(twitter|x)\.com$/, 'twitter'], [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'linkedin'], [/(^|\.)youtube\.com$|^youtu\.be$/, 'youtube'],
+    [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(xiaohongshu|xhslink)\.com$/, 'xiaohongshu'], [/(^|\.)(weixin\.qq\.com|wechat\.com)$/, 'wechat']];
+  function tidy(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 60); }
+  function named(list, host) { for (var i = 0; i < list.length; i++) if (list[i][0].test(host)) return list[i][1]; return ''; }
+  // What brought a visit, from the page's query string and its referrer. Campaign tags win, then ad click ids, then the referrer.
+  function classify(search, referrer) {
+    var q = new URLSearchParams(search || ''), src = tidy(q.get('utm_source')), med = tidy(q.get('utm_medium'));
+    if (src) return { ch: PAID.test(med) ? 'ads' : ONSITE.test(med) ? 'onsite' : med || 'other', s: src, c: tidy(q.get('utm_campaign')) };
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return { ch: 'ads', s: 'google', c: '' };
+    if (q.get('fbclid')) return { ch: 'ads', s: 'meta', c: '' };
+    var host = '';
+    try { host = new URL(referrer).hostname.toLowerCase(); } catch (e) {}
+    if (!host || host === location.hostname || /(^|\.)hiendasia\.com$/.test(host)) return { ch: 'direct', s: '', c: '' };
+    var n = named(SEARCH, host);
+    if (n) return { ch: 'organic_search', s: n, c: '' };
+    n = named(SOCIAL, host);
+    if (n) return { ch: 'organic_social', s: n, c: '' };
+    return { ch: 'referral', s: tidy(host.replace(/^www\./, '')), c: '' };
+  }
+  function touches() {
+    var list = [], min = Date.now() - TDAYS * 864e5;
+    try { list = JSON.parse(localStorage.getItem(TKEY) || '[]'); } catch (e) {}
+    list = (Array.isArray(list) ? list : []).filter(function (x) {
+      return x && typeof x.ch === 'string' && x.ch && typeof x.s === 'string' && Date.parse(x.t) >= min;
+    });
+    return list.length > TMAX ? [list[0]].concat(list.slice(1 - TMAX)) : list;   // the first touch is always kept
+  }
+  // One touch per visit (a sessionStorage flag holds the campaign source it was logged with). A second touch in the
+  // same visit only when a link with a different utm_source arrives.
+  function logTouch() {
+    try {
+      var search = location.search, src = tidy(new URLSearchParams(search).get('utm_source')), flag = sessionStorage.getItem(TFLAG);
+      if (flag !== null && (!src || src === flag)) return;
+      if (flag === null && !src) {
+        // The visitor chose on a later page: the tags the landing page kept for this tab ('hea-utm') still say what brought them.
+        var saved = JSON.parse(sessionStorage.getItem('hea-utm') || 'null');
+        if (saved && saved.source) search = '?' + new URLSearchParams({ utm_source: saved.source, utm_medium: saved.medium || '', utm_campaign: saved.campaign || '' });
+      }
+      var t = classify(search, document.referrer), list = touches();
+      list.push({ t: new Date().toISOString(), ch: t.ch, s: t.s, c: t.c });
+      if (list.length > TMAX) list = [list[0]].concat(list.slice(1 - TMAX));
+      localStorage.setItem(TKEY, JSON.stringify(list));
+      sessionStorage.setItem(TFLAG, src);
+    } catch (e) { /* the log must never affect the page */ }
+  }
+  function clearTouches() { try { localStorage.removeItem(TKEY); sessionStorage.removeItem(TFLAG); } catch (e) {} }
+  window.HEA_TOUCH = { classify: classify, list: function () { return choice && choice.a ? touches() : []; } };
+
   // Withdrawal: tell the vendors, then remove the first-party cookies they set on this site.
   function clearCookies(pattern) {
     var host = location.hostname, parts = host.split('.'), domains = [''];
@@ -77,6 +134,7 @@ window.HEA_CONSENT = {"privacy": "privacy.html", "t": {"title": "Your privacy", 
     gtag('consent', 'update', { analytics_storage: g(c.a), ad_storage: g(c.m), ad_user_data: g(c.m), ad_personalization: g(c.m) });
     if (c.a || c.m) loadGa();
     if (c.m) loadMeta();
+    if (c.a) logTouch(); else clearTouches();
     if (before) {
       if (before.a && !c.a) clearCookies(/^_ga/);
       if (before.m && !c.m) {
@@ -225,7 +283,7 @@ code { color: var(--heading); font-size: 13px; }
 <header><div class="wrap"><a href="./"><img src="img/logo.svg" alt="HiEnd Asia 2026 home" width="155" height="40"></a><a class="back" href="./">← Back to the show page</a></div></header>
 <main class="wrap">
 <h1>Privacy notice</h1>
-<p class="meta">HiEnd Asia 2026 · Last updated 23 November 2026</p>
+<p class="meta">HiEnd Asia 2026 · Last updated 2 December 2026</p>
 <div class="rule"></div>
 <p>This notice explains what personal data HiEnd Asia 2026 collects through ticket registration and through this website, why, and the choices
 you have. It is written for the Personal Data Protection Act 2012 of Singapore (PDPA). Entry to the show is free. A registered ticket is required.</p>
@@ -240,7 +298,8 @@ Write to us for any question, access or correction request, or complaint about y
 <p>To issue your free ticket we ask for your <strong>full name</strong>, <strong>email address</strong>, <strong>mobile number</strong> and whether you
 attend as a <strong>visitor, trade or media</strong>. With each registration we also record the date and time, the language of the page, the country
 of your mobile number, the country your internet connection is in, your time zone, phone or desktop, the link, ad or QR sign that brought you
-to the form, and the consent wording you agreed to.</p>
+to the form, the consent wording you agreed to and, if you allowed analytics, the list of your visits described under
+"What the website collects".</p>
 <p><strong>What we use it for.</strong></p>
 <ul>
 <li>To issue a ticket in your name, email it to you, and admit you at the entrance.</li>
@@ -265,7 +324,9 @@ no longer hear from us.</p>
 <li><strong>Messages.</strong> If you email, phone or message us, we use what you send only to reply.</li>
 <li><strong>Analytics, only if you allow it.</strong> Google Analytics records which pages and sections are viewed, which buttons are used (for example
 "Add to calendar", "Get directions", "Share"), the language, device and browser type, approximate location (city level) and how you arrived (for example
-a WhatsApp share or an ad).</li>
+a WhatsApp share or an ad). This site also keeps, in your browser, a short list of your visits: the date and which link, ad or search
+brought you each time. If you register, that list is saved with your registration, so we can see which of our notices bring visitors.
+The list holds at most 20 visits, none older than 90 days, and is deleted when you turn analytics off.</li>
 <li><strong>Marketing, only if you allow it.</strong> The Meta Pixel and Google Ads tags record that you visited and the same actions, so we can measure
 our ads on Facebook, Instagram and Google and show HiEnd Asia ads to people who have visited. Meta and Google may link this to your account with them under their own policies.</li>
 <li><strong>QR signs at the show.</strong> If you open the site from a sign at the venue, the page notes which sign, so we can count visits on site.</li>
@@ -285,6 +346,8 @@ cookies this site set in your browser.</p>
 <tr><td><code>hea-consent</code></td><td>This site (browser storage)</td><td>Necessary</td><td>Remembers your cookie choice and when you made it.</td><td>Until you clear it</td></tr>
 <tr><td><code>hea-ticket</code></td><td>This site (browser storage)</td><td>Necessary</td><td>Keeps the ticket you registered for on this device, so you can show it again at the entrance.</td><td>Until you clear it</td></tr>
 <tr><td><code>hea-utm</code></td><td>This site (browser storage)</td><td>Necessary</td><td>Notes which link, ad or sign brought you here, and is saved with your registration if you register.</td><td>This tab</td></tr>
+<tr><td><code>hea-touches</code></td><td>This site (browser storage)</td><td>Analytics</td><td>Lists your visits to this site: the date and which link, ad or search brought each one. Saved with your registration if you register. Deleted when you turn analytics off.</td><td>Up to 90 days</td></tr>
+<tr><td><code>hea-touched</code></td><td>This site (browser storage)</td><td>Analytics</td><td>Marks that this visit is already on that list, so it is counted once.</td><td>This tab</td></tr>
 <tr><td><code>hea-checkin-&lt;date&gt;, hea-onsite</code></td><td>This site (browser storage)</td><td>Necessary</td><td>Set only when you open the page from a QR sign at the show, so a visit is counted once per day.</td><td>One day / this tab</td></tr>
 <tr><td><code>_ga, _ga_&lt;id&gt;</code></td><td>Google Analytics</td><td>Analytics</td><td>Counts visits and tells apart returning browsers.</td><td>2 years</td></tr>
 <tr><td><code>_gcl_au</code></td><td>Google Ads</td><td>Marketing</td><td>Links ad clicks to visits to measure our Google ads.</td><td>90 days</td></tr>

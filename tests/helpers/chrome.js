@@ -18,7 +18,9 @@ function findChrome() {
 async function evaluateWhen(chrome, url, { until, value, timeoutMs = 90000 }) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'hea-chrome-'));
   const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
-    '--user-data-dir=' + profile, '--window-size=900,1000', '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--user-data-dir=' + profile,
+    // The analytics and ad scripts are never fetched in a test, even where a scenario allows analytics.
+    '--host-resolver-rules=MAP www.googletagmanager.com ~NOTFOUND, MAP *.google-analytics.com ~NOTFOUND, MAP connect.facebook.net ~NOTFOUND', '--window-size=900,1000', '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   let ws;
   try {
     const wsUrl = await new Promise((resolve, reject) => {
