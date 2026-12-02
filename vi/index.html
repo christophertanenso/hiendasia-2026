@@ -620,6 +620,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Logo wall */
 .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--space-s); }
 .wall.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+/* Desktop: five logos a row, so each one is large enough to read. */
+@media (min-width: 900px) { .wall { grid-template-columns: repeat(5, 1fr); } }
 .tile { aspect-ratio: 3 / 2; background: var(--tile); border-radius: var(--radius-card); display: flex; align-items: center; justify-content: center; padding: 10px; }
 .tile img { max-width: 86%; max-height: 78%; width: auto; height: auto; object-fit: contain; }
 .wall-box { position: relative; }
@@ -1042,7 +1044,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block" id="brands">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="brands.h">Thêm thương hiệu</h2>
+      <h2 class="bh-en" data-i18n="brands.h">Thương hiệu</h2>
       <div class="rule"></div>
       <p class="intro" data-i18n="brands.intro">Những thương hiệu âm thanh hàng đầu thế giới dưới cùng một mái nhà, từ những tên tuổi tiên phong huyền thoại đến các thương hiệu được nhắc đến nhiều nhất hôm nay, do các đại lý và nhà phân phối tại Singapore mang đến.</p>
     </div>
