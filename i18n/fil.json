@@ -69,7 +69,7 @@
   "floor.alt": "Floorplan ng Level 3 ng Suntec: mga listening room 300–336, mga art space, ang headphone at accessory area, at ang art exhibition zone at mga booth sa Concourse",
   "floor.cap": "Layout ng Level 3 mula sa organizer. Maaaring magbago ang pagkakatalaga ng mga room bago ang palabas.",
   "kn.h": "Mga Speaker at Panauhin",
-  "kn.intro": "Dalawang tagapagsalita, pitong sesyon sa loob ng tatlong araw, bawat isa sa listening room ng isang exhibitor. Si Richard H. Mak tungkol sa speaker at room optimization, si Daniel Hsu tungkol sa immersive na hi-fi audio-video. Tutugtog nang live ang aming kagalang-galang na panauhin, ang gitaristang si Billy Ho.",
+  "kn.intro": "Dalawang tagapagsalita, pitong sesyon sa loob ng tatlong araw, bawat isa sa listening room ng isang exhibitor. Si Richard H. Mak tungkol sa speaker at room optimization, si Daniel Hsu tungkol sa immersive na hi-fi audio-video. Tutugtog nang live ang aming mga kagalang-galang na panauhin, ang gitaristang si Billy Ho at ang konghou player na si Lucina Yue.",
   "kn.opening": "Seremonya ng pagbubukas: Huwebes, 17 Disyembre, 10am",
   "kn.talk": "Paksa",
   "kn.sessions": "{n} sesyon · {m} minuto bawat isa",
@@ -260,7 +260,10 @@
   "p.16.bio": "StormAudio Certified Expert Calibrator na may mahigit 20 taon sa pagdisenyo at pag-calibrate ng multichannel na home system, at mahigit 50 StormAudio installation sa Asya.",
   "p.17.name": "Billy Ho",
   "p.17.role": "Gitarista at producer, EB Duet · Malaysia",
-  "p.17.bio": "Kalahati ng jazz duo na EB Duet kasama ang bokalistang si Eve Wong, may sampung album mula 2015 sa Ingles, Mandarin, Cantonese at Malay. Sa palabas, tutugtog siya ng solo guitar, kasama ang isang bagong kanta.",
+  "p.17.bio": "Kalahati ng jazz duo na EB Duet, may sampung album mula 2015 sa Ingles, Mandarin, Cantonese at Malay. Sa palabas, tutugtog siya ng solo guitar, kasama ang isang bagong kanta.",
+  "p.18.name": "Lucina Yue (月亮)",
+  "p.18.role": "Birtuwoso ng konghou at guzheng · New York",
+  "p.18.bio": "Ipinanganak sa Xinjiang at nakabase sa New York, nag-aral siya kay Cui Junzhi, ang nagtatag ng makabagong pagtugtog ng konghou (Chinese harp). Tumugtog na siya sa Carnegie Hall at Lincoln Center. Ang kanyang pangunahing album ay Swan · Secret Realm of Konghou. Sa palabas, tutugtog siya ng konghou at magdadala ng kanyang mga CD na Transcendent Phoenix.",
   "bb.eyebrow": "Para sa mga rehistradong bisita",
   "bb.h": "Misteryosong blind box",
   "bb.lead": "Isang selyadong kahon na may isang commemorative CD o vinyl record ng HiEnd Asia. Lihim kung alin hanggang buksan mo ito. Tatlong mananalo ang binubunot araw-araw sa show, para lamang sa mga rehistradong bisita.",
@@ -298,5 +301,6 @@
   "ld.t2": "Dapat rehistradong bisita ang mga kalahok.",
   "ld.t3": "Dapat personal na naroon ang mga nanalo, may dalang balidong ID para sa beripikasyon.",
   "ld.t4": "Depende sa availability ang mga premyo.",
-  "ld.cta": "Magrehistro bago 5 Disyembre"
+  "ld.cta": "Magrehistro bago 5 Disyembre",
+  "art.pb": "Art gallery, na may 5 × 5 m na booth. Iaanunsyo ang lokasyon."
 }

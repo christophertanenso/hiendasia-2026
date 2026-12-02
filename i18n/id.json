@@ -69,7 +69,7 @@
   "floor.alt": "Denah pameran Lantai 3 Suntec: ruang dengar 300–336, ruang seni, area headphone dan aksesori, serta zona pameran seni dan stan di sepanjang Concourse",
   "floor.cap": "Tata letak Lantai 3 dari penyelenggara. Pembagian ruang dapat berubah sebelum pameran.",
   "kn.h": "Pembicara & Tamu",
-  "kn.intro": "Dua pembicara, tujuh sesi selama tiga hari, masing-masing di ruang dengar peserta pameran. Richard H. Mak tentang optimasi speaker dan ruangan, Daniel Hsu tentang sistem audio-video hi-fi imersif. Tamu kehormatan kami, gitaris Billy Ho, tampil live.",
+  "kn.intro": "Dua pembicara, tujuh sesi selama tiga hari, masing-masing di ruang dengar peserta pameran. Richard H. Mak tentang optimasi speaker dan ruangan, Daniel Hsu tentang sistem audio-video hi-fi imersif. Tamu kehormatan kami, gitaris Billy Ho dan pemain konghou Lucina Yue, tampil live.",
   "kn.opening": "Upacara pembukaan: Kamis, 17 Desember, pukul 10.00",
   "kn.talk": "Topik",
   "kn.sessions": "{n} sesi · masing-masing {m} menit",
@@ -260,7 +260,10 @@
   "p.16.bio": "Kalibrator Ahli bersertifikat StormAudio dengan lebih dari 20 tahun merancang dan mengkalibrasi sistem multichannel rumah, serta lebih dari 50 instalasi StormAudio di Asia.",
   "p.17.name": "Billy Ho",
   "p.17.role": "Gitaris dan produser, EB Duet · Malaysia",
-  "p.17.bio": "Separuh dari duo jazz EB Duet bersama vokalis Eve Wong, dengan sepuluh album sejak 2015 dalam bahasa Inggris, Mandarin, Kanton, dan Melayu. Di pameran ia bermain gitar solo, termasuk sebuah lagu baru.",
+  "p.17.bio": "Separuh dari duo jazz EB Duet, dengan sepuluh album sejak 2015 dalam bahasa Inggris, Mandarin, Kanton, dan Melayu. Di pameran ia bermain gitar solo, termasuk sebuah lagu baru.",
+  "p.18.name": "Lucina Yue (月亮)",
+  "p.18.role": "Virtuoso konghou dan guzheng · New York",
+  "p.18.bio": "Lahir di Xinjiang dan tinggal di New York, ia belajar dari Cui Junzhi, pelopor permainan konghou (harpa Tiongkok) modern. Ia pernah tampil di Carnegie Hall dan Lincoln Center. Album andalannya adalah Swan · Secret Realm of Konghou. Di pameran ia memainkan konghou dan membawa CD Transcendent Phoenix.",
   "bb.eyebrow": "Untuk pengunjung terdaftar",
   "bb.h": "Kotak misteri",
   "bb.lead": "Kotak tersegel berisi satu CD atau piringan hitam peringatan HiEnd Asia. Isinya tetap rahasia sampai Anda membukanya. Tiga pemenang diundi setiap hari di pameran, khusus pengunjung terdaftar.",
@@ -298,5 +301,6 @@
   "ld.t2": "Peserta harus pengunjung terdaftar.",
   "ld.t3": "Pemenang harus hadir langsung dengan kartu identitas yang sah untuk verifikasi.",
   "ld.t4": "Hadiah tergantung ketersediaan.",
-  "ld.cta": "Daftar sebelum 5 Desember"
+  "ld.cta": "Daftar sebelum 5 Desember",
+  "art.pb": "Galeri seni, dengan stan 5 × 5 m. Lokasi akan diumumkan."
 }
