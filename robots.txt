@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /in.html
+Disallow: /signage/
+Disallow: /exhibitor-login.html
+
+Sitemap: https://www.hiendasia.com/sitemap.xml
