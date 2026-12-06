@@ -22,7 +22,7 @@ var CONFIG = {
   SHEET_RECIPIENTS: 'Recipients',
   SHEET_LOG: 'Check-in log',
   MAX_RESENDS: 5,                                                  // times one ticket can be emailed again
-  BLINDBOX_UNTIL: '2026-12-06T00:00:00+08:00'                      // registered before this: the ticket email mentions the blind box
+  BLINDBOX_UNTIL: '2026-12-15T00:00:00+08:00'                      // registered before this: the ticket email mentions the blind box
 };
 
 // The wording people agreed to, kept with the version so the Sheet shows exactly what each row consented to.

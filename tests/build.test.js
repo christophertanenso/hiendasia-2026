@@ -156,8 +156,20 @@ describe('lucky draw and mystery blind box', () => {
   const CDS = ['img/cd-2023.webp', 'img/cd-2024.webp', 'img/cd-2025.webp'];
   it('English gives the deadline, the daily draw time and what to bring', () => {
     const all = BB.map(k => i18n.en[k]).join(' ');
-    for (const s of ['5 December 2026', '5pm', 'ticket email', 'valid ID']) assert.ok(all.includes(s), s);
+    for (const s of ['14 December 2026', '11:59pm', 'Singapore time', '5pm', 'ticket email', 'valid ID']) assert.ok(all.includes(s), s);
   });
+  it('no language still gives the old 5 December deadline', () => {
+    const OLD = { en: '5 December', fil: '5 Disyembre', id: '5 Desember', ms: '5 Disember', th: '5 ธันวาคม', vi: '5/12', 'zh-Hans': '12月5日', 'zh-Hant': '12月5日' };
+    for (const l of LANGS) for (const k of ['bb.s1', 'ld.intro', 'ld.cta']) assert.ok(!i18n[l][k].includes(OLD[l]), `${l} ${k}: ${i18n[l][k]}`);
+  });
+  for (const l of LANGS) {
+    it(`${l}: gives 14 December as the deadline, with the time, in the draw section and the blind box steps`, () => {
+      const DAY = { en: '14 December', fil: '14 Disyembre', id: '14 Desember', ms: '14 Disember', th: '14 ธันวาคม', vi: '14/12', 'zh-Hans': '12月14日', 'zh-Hant': '12月14日' };
+      for (const k of ['bb.s1', 'ld.intro', 'ld.cta']) assert.ok(i18n[l][k].includes(DAY[l]), `${k}: ${i18n[l][k]}`);
+      for (const k of ['bb.s1', 'ld.intro']) assert.match(i18n[l][k], /11[:.]59|23[:.]59|11时59分|11時59分/, k);
+      assert.ok(read(dir(l) + 'index.html').includes(i18n[l]['ld.intro']), 'page is rebuilt');
+    });
+  }
   it('the CD images exist and are small enough for phones', () => {
     for (const f of CDS) { assert.ok(fs.existsSync(path.join(ROOT, f)), f); assert.ok(fs.statSync(path.join(ROOT, f)).size < 120000, f + ' too large'); }
   });
