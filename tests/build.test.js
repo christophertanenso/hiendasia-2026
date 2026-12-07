@@ -214,8 +214,29 @@ describe('brands section on the show page', () => {
       assert.ok(read(dir(l) + 'index.html').includes(`<h2 class="bh-en" data-i18n="brands.h">${i18n[l]['brands.h']}</h2>`));
     });
   }
+  it('shows the 432 EVO logo (Analog Playground, 7 Dec) in every language, in A–Z order', () => {
+    assert.ok(fs.existsSync(path.join(ROOT, 'img/331.jpg')), 'img/331.jpg');
+    for (const l of LANGS) {
+      const html = read(dir(l) + 'index.html');
+      assert.ok(html.includes('<img src="' + (l === 'en' ? '' : '../') + 'img/331.jpg" alt="432 EVO"'), l);
+      const alts = [...html.slice(html.indexOf('class="wall"')).matchAll(/alt="([^"]+)" loading="lazy" title=/g)].map(m => m[1]);
+      assert.equal(alts[0], '432 EVO', l + ': digits sort first');
+    }
+  });
   it('shows five logos a row on desktop', () => {
     assert.match(read('index.html'), /@media \(min-width: 900px\) \{ \.wall \{ grid-template-columns: repeat\(5, 1fr\); \} \}/);
+  });
+});
+
+describe('sponsors', () => {
+  it('lists KenntaRoast with its logo, after the earlier sponsors, in every language', () => {
+    assert.ok(fs.existsSync(path.join(ROOT, 'img/sponsors/kenntaroast.webp')));
+    for (const l of LANGS) {
+      const html = read(dir(l) + 'index.html');
+      const card = html.indexOf('alt="KenntaRoast"');
+      assert.ok(card > 0, l);
+      assert.ok(card > html.indexOf('alt="Creative District"'), l + ': after Creative District');
+    }
   });
 });
 
