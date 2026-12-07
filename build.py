@@ -142,7 +142,7 @@ SPONSORS = [
     ('MU6', 'mu6', 'sp.mu6'), ('Enso Consult', 'enso', 'sp.enso'), ('Stardust Pictures', 'stardust', 'sp.stardust'),
     ('Melodious Piano House', None, 'sp.piano'), ('Sharkwire', 'sharkwire', None),
     ('Tuan Yuan Pork Ribs Soup', 'tuanyuan', None), ('Creative District', 'creative-district', None),
-    ('KenntaRoast', 'kenntaroast', None),  # Drive folder "Sponsor Kenn", 7 Dec
+    ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
 
