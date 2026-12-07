@@ -40,7 +40,7 @@ def img(i):
 # People: (photo id, badge key). Names, roles and bios live in i18n/<lang>.json as p.<id>.name/.role/.bio
 # 2026: two keynote speakers and one guest.
 KEYNOTES = [(13, 'keynote'), (16, 'keynote')]
-GUESTS = [(17, 'guest'), (18, 'guest')]  # shown under the keynote speakers, in the same section (18: Lucina Yue, photo from the organiser's WhatsApp, 415x518; swap in the HD one when it arrives)
+GUESTS = [(17, 'guest'), (18, 'guest'), (41, 'esteemed')]  # 41: Brother Bok, added back 7 Dec (no live set, so no 'Live' in his badge); shown under the keynote speakers, in the same section (18: Lucina Yue, photo from the organiser's WhatsApp, 415x518; swap in the HD one when it arrives)
 
 # Brand representatives: (name, English role for reference, brand). Displayed roles come from rep.<n>.role
 REPS = [
