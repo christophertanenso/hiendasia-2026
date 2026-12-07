@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tickets · HiEnd Asia 2026</title>
+<link rel="canonical" href="https://www.hiendasia.com/register.html">
+<script>
+/* Hand-maintained (not built). The old Wix landing page /b2c-lp-jun25 is still linked from old ads and Google.
+   Send those visitors straight to the free ticket form, keeping any utm_ tags. */
+(function () {
+  var q = '';
+  try {
+    var out = new URLSearchParams();
+    new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) out.set(k, v); });
+    q = out.toString() ? '?' + out.toString() : '';
+  } catch (e) {}
+  location.replace('/register.html' + q);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/register.html"></noscript>
+<style>html, body { margin: 0; background: #000; color: #ddd; font: 16px sans-serif; } a { color: #e7c27d; }</style>
+</head>
+<body><p style="padding:24px">Taking you to the free ticket form&hellip; <a href="/register.html">Register here</a>.</p></body>
+</html>
