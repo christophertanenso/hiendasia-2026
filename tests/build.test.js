@@ -229,6 +229,14 @@ describe('brands section on the show page', () => {
 });
 
 describe('sponsors', () => {
+  for (const l of LANGS) {
+    it(`${l}: says under KenntaRoast that it gives coffee and tea tastings`, () => {
+      assert.ok(i18n[l]['sp.kennta'], 'sp.kennta');
+      if (l !== 'en') assert.notEqual(i18n[l]['sp.kennta'], i18n.en['sp.kennta'], 'translated');
+      const html = read(dir(l) + 'index.html'), card = html.slice(html.indexOf('alt="KenntaRoast"'));
+      assert.ok(card.slice(0, card.indexOf('</li>')).includes(`<small data-i18n="sp.kennta">${i18n[l]['sp.kennta']}</small>`));
+    });
+  }
   it('lists KenntaRoast with its logo, after the earlier sponsors, in every language', () => {
     assert.ok(fs.existsSync(path.join(ROOT, 'img/sponsors/kenntaroast.webp')));
     for (const l of LANGS) {
