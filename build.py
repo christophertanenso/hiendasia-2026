@@ -205,16 +205,16 @@ MAPS = 'https://maps.google.com/?q=Suntec+Singapore+Convention+%26+Exhibition+Ce
 # credits the visits they bring back to the right source.
 CAL_LINK = PAGES + '?utm_source=calendar&utm_medium=referral&utm_campaign=save_the_date'
 ABOUT = ('Free entry. A ticket is required: register at ' + PAGES + 'register.html. High-end audio brands, listening rooms, keynote talks and a live guest performance. '
-         'Open 10am - 7pm daily. ' + CAL_LINK)
-# Google repeats 10am-7pm SGT for three days; Outlook takes one span from the first opening to the last close.
+         'Open 10:30am - 7:30pm daily. ' + CAL_LINK)
+# Google repeats 10:30am-7:30pm SGT for three days; Outlook takes one span from the first opening to the last close.
 GCAL = 'https://calendar.google.com/calendar/render?' + urlencode({
-    'action': 'TEMPLATE', 'text': 'HiEnd Asia 2026', 'dates': '20261217T100000/20261217T190000',
+    'action': 'TEMPLATE', 'text': 'HiEnd Asia 2026', 'dates': '20261217T103000/20261217T193000',
     'ctz': 'Asia/Singapore', 'recur': 'RRULE:FREQ=DAILY;COUNT=3', 'location': VENUE, 'details': EVENT + '\n\n' + ABOUT})
 
 
 def outlook(host):
     return 'https://%s/calendar/0/action/compose?' % host + urlencode({
-        'subject': 'HiEnd Asia 2026', 'startdt': '2026-12-17T10:00:00+08:00', 'enddt': '2026-12-19T19:00:00+08:00',
+        'subject': 'HiEnd Asia 2026', 'startdt': '2026-12-17T10:30:00+08:00', 'enddt': '2026-12-19T19:30:00+08:00',
         'location': VENUE, 'body': EVENT + '\n\n' + ABOUT})
 
 
@@ -241,11 +241,11 @@ def ics_text(v):
 
 
 # .ics for Apple Calendar and anything else (works where Google is blocked, e.g. mainland China).
-# 10am-7pm SGT (UTC+8) on 17, 18 and 19 Dec, with a reminder the day before.
+# 10:30am-7:30pm SGT (UTC+8) on 17, 18 and 19 Dec, with a reminder the day before.
 ICS = '\r\n'.join(ics_fold(l) for l in [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HiEnd Asia//HiEnd Asia 2026//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', 'UID:hiendasia-2026@christophertanenso.github.io', 'DTSTAMP:20261104T000000Z',
-    'DTSTART:20261217T020000Z', 'DTEND:20261217T110000Z', 'RRULE:FREQ=DAILY;COUNT=3',
+    'DTSTART:20261217T023000Z', 'DTEND:20261217T113000Z', 'RRULE:FREQ=DAILY;COUNT=3',
     'SUMMARY:HiEnd Asia 2026', 'LOCATION:' + ics_text(VENUE), 'DESCRIPTION:' + ics_text(EVENT + '\n\n' + ABOUT),
     'URL:' + CAL_LINK,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:HiEnd Asia 2026 is tomorrow', 'TRIGGER:-P1D', 'END:VALARM',
@@ -406,7 +406,7 @@ def document(lang):
     alternates = '\n'.join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, PAGES, lang_path(l)) for l in LANGS)
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'Event', 'name': EVENT, 'inLanguage': lang, 'url': url,
-        'startDate': '2026-12-17T10:00:00+08:00', 'endDate': '2026-12-19T19:00:00+08:00',
+        'startDate': '2026-12-17T10:30:00+08:00', 'endDate': '2026-12-19T19:30:00+08:00',
         'eventStatus': 'https://schema.org/EventScheduled',
         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'location': {'@type': 'Place', 'name': 'Suntec Singapore Convention & Exhibition Centre, Level 3',

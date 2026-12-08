@@ -6,8 +6,8 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hiendasia-2026@christophertanenso.github.io
 DTSTAMP:20261104T000000Z
-DTSTART:20261217T020000Z
-DTEND:20261217T110000Z
+DTSTART:20261217T023000Z
+DTEND:20261217T113000Z
 RRULE:FREQ=DAILY;COUNT=3
 SUMMARY:HiEnd Asia 2026
 LOCATION:Level 3\, Suntec Singapore Convention & Exhibition Centre\, 1 Raff
@@ -15,8 +15,8 @@ LOCATION:Level 3\, Suntec Singapore Convention & Exhibition Centre\, 1 Raff
 DESCRIPTION:2026 Singapore Hi-End Asia International Audio Visual Show\n\nF
  ree entry. A ticket is required: register at https://www.hiendasia.com/reg
  ister.html. High-end audio brands\, listening rooms\, keynote talks and a 
- live guest performance. Open 10am - 7pm daily. https://www.hiendasia.com/?
- utm_source=calendar&utm_medium=referral&utm_campaign=save_the_date
+ live guest performance. Open 10:30am - 7:30pm daily. https://www.hiendasia
+ .com/?utm_source=calendar&utm_medium=referral&utm_campaign=save_the_date
 URL:https://www.hiendasia.com/?utm_source=calendar&utm_medium=referral&utm_
  campaign=save_the_date
 BEGIN:VALARM
