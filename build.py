@@ -85,13 +85,15 @@ NEW_LOGOS = {300: 'AMR', 301: 'San Yuan', 302: 'Ronnie', 303: 'SME', 304: 'Koets
              318: 'Cornerstone Audio', 319: 'Computer Audio Design', 320: 'KR Audio', 321: 'Linnenberg', 322: 'Metrum Acoustics',
              323: 'Music First Audio', 324: 'QLN', 325: 'Sonnet Audio', 326: 'Soundkaos', 327: 'Bibacord',
              328: 'J.C. Verdier', 329: 'Jadis', 330: 'Ubiq Audio Lab',  # High End Research brands (organiser, 3 Dec)
-             331: '432 EVO'}  # Analog Playground (7 Dec); logo from 432 EVO's own price list PDF
+             331: '432 EVO',  # Analog Playground (7 Dec); logo from 432 EVO's own price list PDF
+             332: 'NuPrime', 333: 'POINT'}  # organiser, 9 Dec
 BRAND_IDX = [109, 110, 300, 310, 107, 117, 121, 134, 308, 139, 147, 151, 305, 159, 163, 304,
              126, 129, 146, 165, 172, 196, 200, 202, 225,  # Cornerstone Audio brands (Room 301), 2025 logos
              176, 307, 184, 188, 198, 309, 207, 302, 301, 313, 213, 303, 220, 222, 306, 311, 238,
              328, 329, 330,  # J.C. Verdier, Jadis, Ubiq Audio Lab (High End Research, 3 Dec)
              331,  # 432 EVO (Analog Playground, 7 Dec)
-             91]  # Optivox (Room 305, logo from the organiser, 1 Dec)
+             332, 333,  # NuPrime, POINT (organiser, 9 Dec)
+             91]  # Optivox (Room 305, logo from the organiser, 1 Dec; sharper file 9 Dec)
 NAME_FIX = {'Opera Loudpseakers': 'Opera Loudspeakers', 'Quadspire': 'Quadraspire', 'Tinglon': 'Tiglon',
             'B.Audio': 'B.audio', 'LAB 12': 'LAB12', 'PliXir': 'Plixir', 'Black Cat': 'Black Cat Cable',
             'Tw Acoustics': 'TW Acustic', 'Syntec Audio': 'Synastec Audio', 'Peak': 'Peak Audio',
