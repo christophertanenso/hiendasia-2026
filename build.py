@@ -151,6 +151,7 @@ SPONSORS = [
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
+MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None)]  # media partner logos shown above the MEDIA names (organiser, 9 Dec; logo from the 2025 Wix site)
 
 # Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
 # Rooms only: the site does not say which exhibitor is in which room.
@@ -196,7 +197,7 @@ def talk_html(pid):
             f'<p class="talk-n">{count}</p>' + ''.join(days) + '</div>\n')
 
 
-MEDIA = ['HiFi PiG Magazine', 'AudioNet', 'Lee388', 'The AudiophileLance', 'Brother Bok', 'AudioArt', 'Mono & Stereo',
+MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'Brother Bok', 'AudioArt', 'Mono & Stereo',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
@@ -381,7 +382,7 @@ def render(lang, base, auto, page_url):
         '{{GUESTS}}': '\n'.join(person_card(i, b) for i, b in GUESTS),
         '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317] + list(range(319, 328)), key=lambda i: logo_name(i).lower())),
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
-        '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{HOTELS}}': sponsor_cards(HOTELS),
+        '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
         '{{DRAWS}}': '\n'.join(f'<li>{t(d)}<span>{e(tr("ld.hour"))}</span><b>{e(v)}</b></li>' for d, v in DRAWS),
         # The visit section has its own "Get your free tickets" button, so its button row leaves out "Register".
         '{{ACTIONS_VISIT}}': actions.replace(f'''        <a class="btn btn-primary" href="register.html">{ICON_TICKET}{t('reg.cta')}</a>\n''', '', 1),
