@@ -201,7 +201,7 @@ MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'Brother Bok', 'AudioArt',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
-         '51audio.com']
+         '51audio.com', 'Hi-AV.net']
 
 EVENT = '2026 Singapore Hi-End Asia International Audio Visual Show'
 VENUE = 'Level 3, Suntec Singapore Convention & Exhibition Centre, 1 Raffles Boulevard, Singapore 039593'
