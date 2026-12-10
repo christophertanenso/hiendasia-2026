@@ -151,7 +151,7 @@ SPONSORS = [
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
-MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None)]  # media partner logos shown above the MEDIA names (organiser, 9 Dec; logo from the 2025 Wix site)
+MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None)]  # media partner logos shown above the MEDIA names (organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok from his YouTube banner)
 
 # Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
 # Rooms only: the site does not say which exhibitor is in which room.
@@ -196,11 +196,11 @@ def talk_html(pid):
             f'<p class="talk-n">{count}</p>' + ''.join(days) + '</div>\n')
 
 
-MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'Brother Bok', 'AudioArt', 'Mono & Stereo',
+MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
-         '51audio.com', 'Hi-AV.net']
+         '51audio.com']
 
 EVENT = '2026 Singapore Hi-End Asia International Audio Visual Show'
 VENUE = 'Level 3, Suntec Singapore Convention & Exhibition Centre, 1 Raffles Boulevard, Singapore 039593'
