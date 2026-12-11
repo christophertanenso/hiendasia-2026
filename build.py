@@ -39,7 +39,7 @@ def img(i):
 
 # People: (photo id, badge key). Names, roles and bios live in i18n/<lang>.json as p.<id>.name/.role/.bio
 # 2026: two keynote speakers and one guest.
-KEYNOTES = [(13, 'keynote'), (16, 'keynote')]
+KEYNOTES = [(13, 'keynote'), (16, 'keynote'), (292, 'keynote')]  # 292: Patrick Bezalel, fine artist (organiser, 11 Dec)
 GUESTS = [(17, 'guest'), (18, 'guest'), (290, 'esteemed'), (41, 'media'), (291, 'media')]  # shown under the keynote speakers, in the same section (18: Lucina Yue, HD photo and fuller bio from the organiser, 9 Dec; 290: Liao Fei-Sen of Hi-AV.net, esteemed guest, per the organiser 10 Dec; 41: Brother Bok, media, per the organiser 10 Dec; 291: Gyula Weeber of HiFi PiG, media, photo from the organiser, 9 Dec)
 
 # Brand representatives: (name, English role for reference, brand). Displayed roles come from rep.<n>.role
@@ -157,13 +157,15 @@ MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', Non
 # Rooms only: the site does not say which exhibitor is in which room.
 SCHEDULE = [
     ('d.thu', '2–3:30pm', 16, '312', 'sched.dan'),
+    ('d.thu', '4–5pm', 292, 'booth:C3', 'sched.bez'),  # Patrick Bezalel talks at his own booth (organiser, 11 Dec)
     ('d.fri', '2–3:30pm', 16, '312', 'sched.dan'),
     ('d.fri', '3:30–4:30pm', 13, '333', 'sched.mak'),  # Richard's times updated by the organiser, 10 Dec
+    ('d.sat', '11am–12pm', 292, 'booth:C3', 'sched.bez'),
     ('d.sat', '1–2pm', 13, '302', 'sched.mak'),
     ('d.sat', '2–3:30pm', 16, '312', 'sched.dan'),
     ('d.sat', '4–5pm', 13, '334', 'sched.mak'),
 ]
-TALK_MINUTES = {13: 60, 16: 90}  # session length per speaker
+TALK_MINUTES = {13: 60, 16: 90, 292: 60}  # session length per speaker
 # Lucky draw: (day key, venue). Every draw is at 5pm (ld.hour).
 DRAWS = [('d.thu', 'The Link 2'), ('d.fri', 'Foyer 1'), ('d.sat', 'Foyer 5')]
 
@@ -178,6 +180,15 @@ def sponsor_cards(rows):
     return '\n'.join(out)
 
 
+def where(room):
+    """Where a session is: 'Room 312', or 'Booth C3' for a room given as 'booth:C3', or TBC."""
+    if not room:
+        return t('prog.tbc')
+    if room.startswith('booth:'):
+        return t('sched.booth') + ' ' + e(room[6:])
+    return t('sched.room') + ' ' + e(room)
+
+
 def talk_html(pid):
     """A keynote speaker's own talk: its title and every session, by day (from SCHEDULE)."""
     mine = [x for x in SCHEDULE if x[2] == pid]
@@ -187,13 +198,14 @@ def talk_html(pid):
     tag = ''  # set to the sch-tag span with tr("sched.proposed") to mark a talk topic as not yet confirmed
     days = []
     for d in ('d.thu', 'd.fri', 'd.sat'):
-        rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{(t("sched.room") + " " + room) if room else t("prog.tbc")}</span></li>'
+        rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{where(room)}</span></li>'
                        for dd, time, _, room, _x in mine if dd == d)
         if rows:
             days.append(f'<div class="talk-day">{t(d, "h4")}<ul>{rows}</ul></div>')
     count = e(tr('kn.sessions').replace('{n}', str(len(mine))).replace('{m}', str(TALK_MINUTES[pid])))
+    desc = t(topic + '.desc', 'p', 'talk-d') if (topic + '.desc') in EN else ''  # optional one-line talk description
     return (f'<div class="talk"><p class="talk-k">{e(tr("kn.talk"))}</p><p class="talk-t">{e(tr(topic))}{tag}</p>'
-            f'<p class="talk-n">{count}</p>' + ''.join(days) + '</div>\n')
+            f'<p class="talk-n">{count}</p>' + desc + ''.join(days) + '</div>\n')
 
 
 MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
