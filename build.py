@@ -97,8 +97,9 @@ BRAND_IDX = [109, 110, 300, 310, 107, 117, 121, 134, 308, 139, 147, 151, 305, 15
              332, 333,  # NuPrime, POINT (organiser, 9 Dec)
              334, 191,  # NuPrime X, Nagra (2025 logo) (organiser, 9 Dec)
              335,  # Piega (organiser, 9 Dec)
+             194,  # O-Bit Audio, new logo from the exhibitor (Louis Chew, 12 Dec)
              91]  # Optivox (Room 305, logo from the organiser, 1 Dec; sharper file 9 Dec)
-NAME_FIX = {'Opera Loudpseakers': 'Opera Loudspeakers', 'Quadspire': 'Quadraspire', 'Tinglon': 'Tiglon',
+NAME_FIX = {'Obit': 'O-Bit Audio', 'Opera Loudpseakers': 'Opera Loudspeakers', 'Quadspire': 'Quadraspire', 'Tinglon': 'Tiglon',
             'B.Audio': 'B.audio', 'LAB 12': 'LAB12', 'PliXir': 'Plixir', 'Black Cat': 'Black Cat Cable',
             'Tw Acoustics': 'TW Acustic', 'Syntec Audio': 'Synastec Audio', 'Peak': 'Peak Audio',
             'audioexotics.com': 'Audio Exotics', 'VPI made in USA': 'VPI', 'Kinki': 'Kinki Studio', 'Weichen Music': 'Welchen Music'}
