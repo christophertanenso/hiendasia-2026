@@ -794,6 +794,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .art-points b { font: 700 17px/1.3 var(--font-display); color: var(--heading); }
 .art-points span { color: var(--muted); }
 .art-points .art-img { display: block; width: 100%; max-width: 480px; height: auto; margin: 8px 0; border-radius: 8px; }
+.art-points .art-logo { display: block; align-self: flex-start; height: 40px; width: auto; max-width: 100%; margin: 6px 0 4px; border-radius: 4px; }
 .art-points .art-collab { display: block; margin-bottom: 4px; color: var(--accent); font-weight: 700; letter-spacing: .02em; }
 .art-points .art-link { align-self: flex-start; margin-top: 6px; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 .art-figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -1040,7 +1041,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
         <ul class="art-points">
           <li><b data-i18n="art.p1.h">Art Exhibition Zone, Concourse</b><span data-i18n="art.p1">Art galleries from NOWASIA along the whole front Concourse.</span></li>
           <li><b data-i18n="art.p2.h">Art walls, Links 2–4</b><span data-i18n="art.p2">More gallery walls along the links between the listening rooms.</span></li>
-          <li><b data-i18n="art.pb.h">Patrick Bezalel</b><span data-i18n="art.pb">艺术画廊，展位 5 × 5 米，位置待公布。</span></li>
+          <li><b data-i18n="art.pb.h">Patrick Bezalel</b><img class="art-logo" src="../img/art/patrick-bezalel.webp" alt="Patrick Bezalel" width="500" height="120" loading="lazy"><span data-i18n="art.pb">艺术画廊，展位 5 × 5 米，位置待公布。</span></li>
+          <li><b data-i18n="art.nm.h">Nanman Art</b><img class="art-logo" src="../img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">艺术画廊，位置待公布。</span></li>
+          <li><b data-i18n="art.zq.h">梁至青</b><img class="art-logo" src="../img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">画家。NOWASIA 艺术创作讲座：有关梁至青之绘画生命脉络陈述。时间待公布。</span></li>
           <li><b data-i18n="art.ss.h">Sunlit Stair Art Studio</b><span data-i18n="art.ss">艺术家 Chiayi 的艺术工作室，位置待公布。</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="../img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
@@ -1062,7 +1065,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="bh">
       <h2 class="bh-en" data-i18n="kn.h">演讲嘉宾与贵宾</h2>
       <div class="rule"></div>
-      <p class="intro" data-i18n="kn.intro">三位主讲嘉宾，三天共八场讲座。Richard H. Mak 讲音箱与房间优化，Daniel Hsu 讲沉浸式 Hi-Fi 影音系统，均在参展商的聆听室举行；艺术家 Patrick Bezalel 在其展位讲“活的艺术”。尊贵嘉宾吉他手 Billy Ho 与箜篌演奏家月亮（Lucina Yue）将现场演出。</p>
+      <p class="intro" data-i18n="kn.intro">四位主讲嘉宾，横跨三天。Richard H. Mak 讲音箱与房间优化，Daniel Hsu 讲沉浸式 Hi-Fi 影音系统，均在参展商的聆听室举行；艺术家 Patrick Bezalel 在其展位讲“活的艺术”；画家梁至青讲述他的绘画生命脉络。尊贵嘉宾吉他手 Billy Ho 与箜篌演奏家月亮（Lucina Yue）将现场演出。</p>
       <p class="kn-open" data-i18n="kn.opening">开幕仪式：12月17日 星期四 上午10时30分</p>
     </div>
     <div class="people duo">
@@ -1089,6 +1092,13 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
   <span class="p-role" data-i18n="p.292.role">艺术家 · Patrick Bezalel Gallery · 新加坡</span>
   <p class="p-bio" data-i18n="p.292.bio">新加坡艺术家，创作横跨摄影、绘画与虚拟现实，从艺逾二十年，售出作品超过一千件。他的 Wander 系列以油彩与丙烯在树脂上描绘云雾缭绕的山峦。借助 Living Art，每幅画都能在增强现实（AR）中“活”起来；他的 VR 作品更邀请观众走进画中。</p>
 <div class="talk"><p class="talk-k">讲题</p><p class="talk-t">Living Art：当画作开始呼吸</p><p class="talk-n">共 2 场 · 每场 60 分钟</p><p class="talk-d" data-i18n="sched.bez.desc">看一幅树脂山景画如何“活”起来。Patrick 将展示艺术与沉浸式科技的交汇，从摄影、绘画到 AR 与 VR。</p><div class="talk-day"><h4 data-i18n="d.thu">12月17日 星期四</h4><ul><li><span class="talk-time">4–5pm</span><span class="talk-where"><span data-i18n="sched.booth">展位</span> C3</span></li></ul></div><div class="talk-day"><h4 data-i18n="d.sat">12月19日 星期六</h4><ul><li><span class="talk-time">11am–12pm</span><span class="talk-where"><span data-i18n="sched.booth">展位</span> C3</span></li></ul></div></div>
+</article>
+<article class="person">
+  <img class="p-photo" src="../img/293.jpg" alt="梁至青" loading="lazy" width="640" height="800">
+  <span class="badge" data-i18n="badge.keynote">主题演讲</span>
+  <h3 class="p-name" data-i18n="p.293.name">梁至青</h3>
+  <span class="p-role" data-i18n="p.293.role">画家 · NOWASIA 艺术创作讲座</span>
+  <p class="p-bio" data-i18n="p.293.bio">画家，作品游走于写实与抽象之间，从《千年之华》的古树到《光变》的色彩。他将在艺术创作讲座中讲述自己的绘画生命脉络：从“写实”走进“超现实”；写实与抽象交织而成的绘画游戏的生命样貌；思考与思想停滞下的抽象形式呈现；以及绘画进行中沉浸式的忘我。讲座时间待公布。</p>
 </article>
     </div>
     <div class="people duo solo">

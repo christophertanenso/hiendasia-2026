@@ -39,7 +39,7 @@ def img(i):
 
 # People: (photo id, badge key). Names, roles and bios live in i18n/<lang>.json as p.<id>.name/.role/.bio
 # 2026: two keynote speakers and one guest.
-KEYNOTES = [(13, 'keynote'), (16, 'keynote'), (292, 'keynote')]  # 292: Patrick Bezalel, fine artist (organiser, 11 Dec)
+KEYNOTES = [(13, 'keynote'), (16, 'keynote'), (292, 'keynote'), (293, 'keynote')]  # 292: Patrick Bezalel, fine artist (organiser, 11 Dec); 293: Zhi-Qing Liang, NOWASIA artist talk, times TBA (12 Dec)
 GUESTS = [(17, 'guest'), (18, 'guest'), (290, 'esteemed'), (41, 'media'), (291, 'media')]  # shown under the keynote speakers, in the same section (18: Lucina Yue, HD photo and fuller bio from the organiser, 9 Dec; 290: Liao Fei-Sen of Hi-AV.net, esteemed guest, per the organiser 10 Dec; 41: Brother Bok, media, per the organiser 10 Dec; 291: Gyula Weeber of HiFi PiG, media, photo from the organiser, 9 Dec)
 
 # Brand representatives: (name, English role for reference, brand). Displayed roles come from rep.<n>.role
