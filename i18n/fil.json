@@ -69,7 +69,7 @@
   "floor.alt": "Floorplan ng Level 3 ng Suntec: mga listening room 300–336, mga art space, ang headphone at accessory area, at ang art exhibition zone at mga booth sa Concourse",
   "floor.cap": "Layout ng Level 3 mula sa organizer. Maaaring magbago ang pagkakatalaga ng mga room bago ang palabas.",
   "kn.h": "Mga Speaker at Panauhin",
-  "kn.intro": "Tatlong tagapagsalita, walong sesyon sa loob ng tatlong araw. Si Richard H. Mak tungkol sa speaker at room optimization at si Daniel Hsu tungkol sa immersive na hi-fi audio-video, bawat isa sa listening room ng isang exhibitor; ang fine artist na si Patrick Bezalel tungkol sa living art, sa kanyang booth. Tutugtog nang live ang aming mga kagalang-galang na panauhin, ang gitaristang si Billy Ho at ang konghou player na si Lucina Yue.",
+  "kn.intro": "Apat na tagapagsalita sa loob ng tatlong araw. Si Richard H. Mak tungkol sa speaker at room optimization at si Daniel Hsu tungkol sa immersive na hi-fi audio-video, bawat isa sa listening room ng isang exhibitor; ang fine artist na si Patrick Bezalel tungkol sa living art, sa kanyang booth; at ang pintor na si Zhi-Qing Liang tungkol sa kanyang buhay at paglalakbay sa pagpipinta. Tutugtog nang live ang aming mga kagalang-galang na panauhin, ang gitaristang si Billy Ho at ang konghou player na si Lucina Yue.",
   "kn.opening": "Seremonya ng pagbubukas: Huwebes, 17 Disyembre, 10:30am",
   "kn.talk": "Paksa",
   "kn.sessions": "{n} sesyon · {m} minuto bawat isa",
@@ -277,6 +277,9 @@
   "p.292.name": "Patrick Bezalel",
   "p.292.role": "Fine Artist · Patrick Bezalel Gallery · Singapore",
   "p.292.bio": "Isang fine artist mula Singapore na gumagawa sa photography, painting at virtual reality, may higit 20 taon ng karanasan at higit 1,000 likhang naibenta. Inilalarawan ng kanyang Wander series ang mga bundok na nababalot ng ulap gamit ang oil at acrylic sa resin. Sa Living Art, nabubuhay ang bawat painting sa augmented reality, at inaanyayahan ng kanyang mga VR work ang mga manonood na pumasok mismo sa sining.",
+  "p.293.name": "Zhi-Qing Liang (梁至青)",
+  "p.293.role": "Pintor · Artist talk ng NOWASIA",
+  "p.293.bio": "Isang pintor na ang mga likha ay nasa pagitan ng realismo at abstraksyon, mula sa matatandang puno ng Millennial Splendor hanggang sa mga kulay ng Light Transformation. Sa kanyang artist talk, babalikan niya ang kanyang buhay at paglalakbay sa pagpipinta: mula realismo tungo sa surrealismo, ang pagsasanib ng realismo at abstraksyon, mga abstraktong anyo kapag huminto ang pag-iisip, at ang ganap na paglimot sa sarili habang nagpipinta. Iaanunsyo ang oras ng talk.",
   "bb.eyebrow": "Para sa mga rehistradong bisita",
   "bb.h": "Misteryosong blind box",
   "bb.lead": "Isang selyadong kahon na may isang commemorative CD o vinyl record ng HiEnd Asia. Lihim kung alin hanggang buksan mo ito. Tatlong mananalo ang binubunot araw-araw sa show, para lamang sa mga rehistradong bisita.",
@@ -319,5 +322,9 @@
   "ld.t4": "Depende sa availability ang mga premyo.",
   "ld.cta": "Magrehistro hanggang 14 Disyembre",
   "art.pb": "Art gallery, na may 5 × 5 m na booth. Iaanunsyo ang lokasyon.",
+  "art.nm.h": "Nanman Art",
+  "art.nm": "Art gallery. Iaanunsyo ang lokasyon.",
+  "art.zq.h": "Zhi-Qing Liang",
+  "art.zq": "Pintor. Artist talk tungkol sa kanyang buhay at paglalakbay sa pagpipinta, ng NOWASIA. Iaanunsyo ang oras.",
   "art.ss": "Art studio ng artist na si Chiayi. Iaanunsyo ang lokasyon."
 }

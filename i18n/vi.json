@@ -69,7 +69,7 @@
   "floor.alt": "Sơ đồ triển lãm Tầng 3 Suntec: các phòng nghe 300–336, không gian nghệ thuật, khu tai nghe và phụ kiện, cùng khu triển lãm nghệ thuật và các gian hàng dọc Concourse",
   "floor.cap": "Bố trí Tầng 3 do ban tổ chức cung cấp. Việc phân bổ phòng có thể thay đổi trước triển lãm.",
   "kn.h": "Diễn giả & Khách mời",
-  "kn.intro": "Ba diễn giả, tám buổi trong ba ngày. Richard H. Mak nói về tối ưu loa và phòng nghe và Daniel Hsu nói về hệ thống nghe nhìn hi-fi nhập vai, tại phòng nghe của nhà triển lãm; nghệ sĩ Patrick Bezalel nói về living art tại gian hàng của mình. Các khách mời danh dự của chúng tôi, nghệ sĩ guitar Billy Ho và nghệ sĩ đàn không hầu Lucina Yue, sẽ biểu diễn trực tiếp.",
+  "kn.intro": "Bốn diễn giả trong ba ngày. Richard H. Mak nói về tối ưu loa và phòng nghe và Daniel Hsu nói về hệ thống nghe nhìn hi-fi nhập vai, tại phòng nghe của nhà triển lãm; nghệ sĩ Patrick Bezalel nói về living art tại gian hàng của mình; và họa sĩ Zhi-Qing Liang kể về cuộc đời và hành trình hội họa của ông. Các khách mời danh dự của chúng tôi, nghệ sĩ guitar Billy Ho và nghệ sĩ đàn không hầu Lucina Yue, sẽ biểu diễn trực tiếp.",
   "kn.opening": "Lễ khai mạc: 10:30, thứ Năm 17/12",
   "kn.talk": "Chủ đề",
   "kn.sessions": "{n} buổi · mỗi buổi {m} phút",
@@ -277,6 +277,9 @@
   "p.292.name": "Patrick Bezalel",
   "p.292.role": "Nghệ sĩ mỹ thuật · Patrick Bezalel Gallery · Singapore",
   "p.292.bio": "Nghệ sĩ mỹ thuật Singapore sáng tác với nhiếp ảnh, hội họa và thực tế ảo, hơn 20 năm hoạt động và đã bán hơn 1.000 tác phẩm. Loạt tranh Wander của ông khắc họa những dãy núi chìm trong mây bằng sơn dầu và acrylic trên nhựa resin. Với Living Art, mỗi bức tranh trở nên sống động trong thực tế tăng cường (AR), và các tác phẩm VR của ông mời người xem bước vào bên trong tác phẩm.",
+  "p.293.name": "Zhi-Qing Liang (梁至青)",
+  "p.293.role": "Họa sĩ · Artist talk do NOWASIA tổ chức",
+  "p.293.bio": "Họa sĩ có tác phẩm đi giữa hiện thực và trừu tượng, từ những cây cổ thụ trong Millennial Splendor đến sắc màu của Light Transformation. Trong buổi artist talk, ông kể về cuộc đời và hành trình hội họa của mình: từ hiện thực đến siêu thực, hiện thực và trừu tượng đan xen, hình thức trừu tượng khi suy nghĩ ngưng lại, và sự quên mình khi vẽ. Thời gian sẽ được thông báo.",
   "bb.eyebrow": "Dành cho khách đã đăng ký",
   "bb.h": "Hộp bí ẩn",
   "bb.lead": "Hộp niêm phong chứa một CD hoặc đĩa than kỷ niệm của HiEnd Asia. Là CD hay đĩa than thì chỉ biết khi mở hộp. Mỗi ngày bốc thăm ba người trúng thưởng tại triển lãm, chỉ dành cho khách đã đăng ký.",
@@ -319,5 +322,9 @@
   "ld.t4": "Giải thưởng tùy theo số lượng có sẵn.",
   "ld.cta": "Đăng ký đến hết 14/12",
   "art.pb": "Phòng tranh, với gian 5 × 5 m. Vị trí sẽ được thông báo.",
+  "art.nm.h": "Nanman Art",
+  "art.nm": "Phòng tranh. Vị trí sẽ được thông báo.",
+  "art.zq.h": "Zhi-Qing Liang",
+  "art.zq": "Họa sĩ. Artist talk về cuộc đời và hành trình hội họa của ông, do NOWASIA tổ chức. Thời gian sẽ được thông báo.",
   "art.ss": "Xưởng nghệ thuật của họa sĩ Chiayi. Vị trí sẽ được thông báo."
 }
