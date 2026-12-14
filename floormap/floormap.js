@@ -125,7 +125,7 @@
     { room: 'L4-1', type: 'hall', name: 'Link 4 · L4-1', exhibitor: 'Extra•Ordinary People', brands: 'Art gallery, charity', note: 'A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift.' },
     { room: 'F5-1', type: 'display', name: 'Foyer 5 · F5-1', exhibitor: 'Media area', note: 'Planned for display table F5-1.' },
     { room: 'F5', type: 'display', name: 'Foyer 5 · display tables F5-2 to F5-10', exhibitor: 'CDs & vinyl zone', note: 'Display tables along Foyer 5. F5-7 and F5-8 are Simply Music; the media area is at F5-1.' },
-    { room: 'F1', type: 'display', name: 'Foyer 1 · display tables F1-1 to F1-9', exhibitor: 'Display areas', brands: 'Art, CDs & vinyl', note: 'Along Foyer 1, from room 300 up to room 304.' },
+    { room: 'F1', type: 'display', name: 'Foyer 1 · display tables F1-1 to F1-9', exhibitor: 'Display areas', brands: 'Art, CDs & vinyl, East Asia Whisky Company (whisky tasting)', note: 'Along Foyer 1, from room 300 up to room 304.' },
     { room: 'F2', type: 'display', name: 'Foyer 2 · display tables F2-1 to F2-4', exhibitor: 'Display areas', note: 'Along Foyer 2, outside rooms 307, 306 and 305.' },
     { room: 'L4-2', type: 'hall', name: 'Link 4 · L4-2 & L4-3', exhibitor: 'Art booths', note: 'Two booths next to L4-1, in the same row.' },
     { room: 'L3', type: 'hall', name: 'Link 3 · L3-1 to L3-6', exhibitor: 'Art booths', note: 'Six booths along the top of the left escalators.' },
