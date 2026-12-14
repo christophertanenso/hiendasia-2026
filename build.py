@@ -157,6 +157,7 @@ SPONSORS = [
     ('Tuan Yuan Pork Ribs Soup', 'tuanyuan', None), ('Creative District', 'creative-district', None),
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
 ]
+MAIN_ORGS = [('HiEnd Asia + Pte. Ltd', 'hiendasia', None)]  # img/logo.svg (the header logo) on black, 14 Dec
 CO_ORGS = [('Taichung City Electric Business Association', 'taichung-eba', None),  # 臺中市電器商業同業公會; name as on past years' sites
            ('Taiwan Electrical Appliance Association (TEAA)', 'teaa', None)]  # 中華民國電器商業同業公會全國聯合會; both co-organisers per organiser, 14 Dec
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
@@ -402,7 +403,7 @@ def render(lang, base, auto, page_url):
         '{{GUESTS}}': '\n'.join(person_card(i, b) for i, b in GUESTS),
         '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317] + list(range(319, 328)), key=lambda i: logo_name(i).lower())),
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
-        '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{CO_ORGS}}': sponsor_cards(CO_ORGS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
+        '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{CO_ORGS}}': sponsor_cards(CO_ORGS), '{{MAIN_ORGS}}': sponsor_cards(MAIN_ORGS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
         '{{DRAWS}}': '\n'.join(f'<li>{t(d)}<span>{e(tr("ld.hour"))}</span><b>{e(v)}</b></li>' for d, v in DRAWS),
         # The visit section has its own "Get your free tickets" button, so its button row leaves out "Register".
         '{{ACTIONS_VISIT}}': actions.replace(f'''        <a class="btn btn-primary" href="register.html">{ICON_TICKET}{t('reg.cta')}</a>\n''', '', 1),
