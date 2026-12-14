@@ -762,6 +762,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .sp { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sp .tile { margin-bottom: 8px; aspect-ratio: auto; height: 112px; }
 .sp .tile img { max-height: 84px; max-width: 86%; }
+.sp .tile:has(img[src$="/hiendasia.webp"]) { background: #000; } /* white-lettered header logo */
+.sp .tile img[src$="/hiendasia.webp"] { max-width: 92%; }
 .sp-word { font: 700 17px/1.25 var(--font-display); color: #1a1a1a; text-align: center; }
 .sp-name { color: var(--body); font-weight: 700; line-height: 1.4; }
 .sp small { color: var(--muted); font-size: 13px; }
