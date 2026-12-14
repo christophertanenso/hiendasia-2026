@@ -223,7 +223,8 @@ MEDIA = ['AudioNet', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
-         '51audio.com']
+         '51audio.com', 'Medien Soundlab Co., Ltd.', 'Song Electek Corp.', 'Welchen Publishing House Co., Ltd.',
+         'J.K. Corporate Society House', 'AdiLance 草爸']  # last five: organiser, 14 Dec
 
 EVENT = '2026 Singapore Hi-End Asia International Audio Visual Show'
 VENUE = 'Level 3, Suntec Singapore Convention & Exhibition Centre, 1 Raffles Boulevard, Singapore 039593'
