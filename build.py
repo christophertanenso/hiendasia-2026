@@ -156,6 +156,7 @@ SPONSORS = [
     ('Melodious Piano House', None, 'sp.piano'), ('Sharkwire', 'sharkwire', None),
     ('Tuan Yuan Pork Ribs Soup', 'tuanyuan', None), ('Creative District', 'creative-district', None),
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
+    ('East Asia Whisky Company', 'eawc', None),  # organiser, 14 Dec (EAWC Logo NEW.ps)
 ]
 MAIN_ORGS = [('HiEnd Asia + Pte. Ltd', 'hiendasia', None)]  # img/logo.svg (the header logo) on black, 14 Dec
 CO_ORGS = [('Taichung City Electric Business Association', 'taichung-eba', None),  # 臺中市電器商業同業公會; name as on past years' sites
