@@ -553,7 +553,7 @@ open(os.path.join(HERE, 'in.html'), 'w', encoding='utf-8', newline='\n').write(D
 
 # ---------- Privacy notice ----------
 CUR = EN
-PRIVACY_UPDATED = '2 December 2026'
+PRIVACY_UPDATED = '14 December 2026'
 DPO_EMAIL = 'michelle@hiendasia.com'  # data protection contact; replace with a dedicated dpo@ address when one exists
 COOKIES = [
     ('hea-lang', 'This site (browser storage)', 'Necessary', 'Remembers the language you picked.', 'Until you clear it'),
@@ -569,6 +569,7 @@ COOKIES = [
     ('hea-checkin-&lt;date&gt;, hea-onsite', 'This site (browser storage)', 'Necessary',
      'Set only when you open the page from a QR sign at the show, so a visit is counted once per day.', 'One day / this tab'),
     ('_ga, _ga_&lt;id&gt;', 'Google Analytics', 'Analytics', 'Counts visits and tells apart returning browsers.', '2 years'),
+    ('_clck, _clsk', 'Microsoft Clarity', 'Analytics', 'Tells apart returning browsers and groups one visit\'s page views into one recording.', '1 year / 1 day'),
     ('_gcl_au', 'Google Ads', 'Marketing', 'Links ad clicks to visits to measure our Google ads.', '90 days'),
     ('test_cookie, IDE', 'Google (doubleclick.net)', 'Marketing', 'Checks the browser accepts cookies; ad measurement.', '15 minutes / 13 months'),
     ('_fbp', 'Meta', 'Marketing', 'Identifies the browser for Meta ad measurement and audiences.', '90 days'),
@@ -670,7 +671,9 @@ no longer hear from us.</p>
 "Add to calendar", "Get directions", "Share"), the language, device and browser type, approximate location (city level) and how you arrived (for example
 a WhatsApp share or an ad). This site also keeps, in your browser, a short list of your visits: the date and which link, ad or search
 brought you each time. If you register, that list is saved with your registration, so we can see which of our notices bring visitors.
-The list holds at most 20 visits, none older than 90 days, and is deleted when you turn analytics off.</li>
+The list holds at most 20 visits, none older than 90 days, and is deleted when you turn analytics off.
+Microsoft Clarity records how pages are scrolled and clicked, as heatmaps and session recordings, so we can see where the page is hard to use.
+It hides what you type into forms.</li>
 <li><strong>Marketing, only if you allow it.</strong> The Meta Pixel and Google Ads tags record that you visited and the same actions, so we can measure
 our ads on Facebook, Instagram and Google and show HiEnd Asia ads to people who have visited. Meta and Google may link this to your account with them under their own policies.</li>
 <li><strong>QR signs at the show.</strong> If you open the site from a sign at the venue, the page notes which sign, so we can count visits on site.</li>
@@ -691,7 +694,7 @@ cookies this site set in your browser.</p>
 <p>Pages in Chinese and Thai also load fonts from Google Fonts, which receives your IP address to deliver them. No cookies are set by this.</p>
 
 <h2>Who receives it, and where</h2>
-<p>Google LLC (Google Analytics, Google Ads, Google Fonts) and Meta Platforms Ireland Ltd (Meta Pixel) process this data for us, and may store it outside
+<p>Google LLC (Google Analytics, Google Ads, Google Fonts), Microsoft Corporation (Microsoft Clarity) and Meta Platforms Ireland Ltd (Meta Pixel) process this data for us, and may store it outside
 Singapore, including in the United States. We use them under their standard business terms, which include contractual safeguards for transferring personal data
 abroad. We do not sell personal data. The site is hosted on GitHub Pages (GitHub, Inc.), which keeps server logs, including IP addresses, for security.</p>
 <p>Links to Google Calendar, Outlook, WhatsApp, WeChat and Google Maps take you to those services, and their own privacy policies apply there.</p>
