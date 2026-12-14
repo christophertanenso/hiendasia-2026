@@ -158,7 +158,7 @@ SPONSORS = [
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
-MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None)]  # media partner logos shown above the MEDIA names (organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok official logo from the organiser, 13 Dec)
+MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None), ('Lee388', 'lee388', None)]  # media partner logos shown above the MEDIA names (organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok official logo from the organiser, 13 Dec; Lee388's Hi Fi Circle logo from the 2025 Wix site, 14 Dec)
 
 # Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
 # Rooms only: the site does not say which exhibitor is in which room.
@@ -215,7 +215,7 @@ def talk_html(pid):
             f'<p class="talk-n">{count}</p>' + desc + ''.join(days) + '</div>\n')
 
 
-MEDIA = ['AudioNet', 'Lee388', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
+MEDIA = ['AudioNet', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
