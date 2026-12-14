@@ -162,7 +162,7 @@ MAIN_ORGS = [('HiEnd Asia + Pte. Ltd', 'hiendasia', None)]  # img/logo.svg (the 
 CO_ORGS = [('Taichung City Electric Business Association', 'taichung-eba', None),  # 臺中市電器商業同業公會; name as on past years' sites
            ('Taiwan Electrical Appliance Association (TEAA)', 'teaa', None)]  # 中華民國電器商業同業公會全國聯合會; both co-organisers per organiser, 14 Dec
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
-MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None), ('Lee388', 'lee388', None)]  # media partner logos shown above the MEDIA names (organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok official logo from the organiser, 13 Dec; Lee388's Hi Fi Circle logo from the 2025 Wix site, 14 Dec)
+MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None), ('Lee388', 'lee388', None), ('Medien Soundlab Co., Ltd.', 'medien', None), ('Welchen Publishing House Co., Ltd.', 'welchen', None)]  # media partner logos shown above the MEDIA names (Medien and Welchen logos from the brand wall, 14 Dec; organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok official logo from the organiser, 13 Dec; Lee388's Hi Fi Circle logo from the 2025 Wix site, 14 Dec)
 
 # Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
 # Rooms only: the site does not say which exhibitor is in which room.
@@ -223,7 +223,7 @@ MEDIA = ['AudioNet', 'The AudiophileLance', 'AudioArt', 'Mono & Stereo',
          'Part-Time Audiophile', 'The Listening Chair with Howard Kneller', 'AMPED', 'New Audiophile', 'STHIFI.COM',
          'iAVlife.com', 'PSV PerfectSoundVision', 'PrimeAV', 'The Greater Toronto Area Audiophile Club',
          'Audiophile Club Singapore', 'Enso Consult', 'Stardust Pictures', 'El Hefe Reviews', 'Sights N Sounds',
-         '51audio.com', 'Medien Soundlab Co., Ltd.', 'Song Electek Corp.', 'Welchen Publishing House Co., Ltd.',
+         '51audio.com', 'Song Electek Corp.',
          'J.K. Corporate Society House', 'AdiLance 草爸']  # last five: organiser, 14 Dec
 
 EVENT = '2026 Singapore Hi-End Asia International Audio Visual Show'
