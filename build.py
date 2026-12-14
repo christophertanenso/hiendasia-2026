@@ -156,6 +156,8 @@ SPONSORS = [
     ('Melodious Piano House', None, 'sp.piano'), ('Sharkwire', 'sharkwire', None),
     ('Tuan Yuan Pork Ribs Soup', 'tuanyuan', None), ('Creative District', 'creative-district', None),
     ('KenntaRoast', 'kenntaroast', 'sp.kennta'),  # Drive folder "Sponsor Kenn", 7 Dec
+    ('Taichung City Electric Business Association', 'taichung-eba', None),  # 臺中市電器商業同業公會, organiser 14 Dec; same name as past years' co-organiser list
+    ('Taiwan Electrical Appliance Association (TEAA)', 'teaa', None),  # 中華民國電器商業同業公會全國聯合會, organiser 14 Dec
 ]
 HOTELS = [('Pullman Singapore Hill Street', 'pullman', None), ('Mondrian Singapore Duxton', None, None)]
 MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', None), ('Brother Bok', 'brotherbok', None), ('Lee388', 'lee388', None)]  # media partner logos shown above the MEDIA names (organiser, 9-10 Dec; HiFi PiG from the 2025 Wix site, Hi-AV from the organiser, Brother Bok official logo from the organiser, 13 Dec; Lee388's Hi Fi Circle logo from the 2025 Wix site, 14 Dec)
