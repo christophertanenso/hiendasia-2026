@@ -563,6 +563,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Free entry + share */
 .free { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; align-self: flex-start; padding: 10px 18px;
   border: 1px solid var(--accent); border-radius: var(--radius-pill); color: var(--heading); }
+.dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
+.dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
+.dp-day h3 { margin: 0 0 10px; color: var(--accent); font: 700 18px/1.3 var(--font-display); }
+.dp-day ul { list-style: none; margin: 0; padding: 0; }
+.dp-day li { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(198,166,97,.25); font-size: 14px; line-height: 1.35; }
+.dp-t { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.dp-w small { display: block; color: #a9a294; font-size: 12.5px; margin-top: 2px; }
 .hero-draw { align-self: flex-start; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 .free b { font: 700 14px/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
 .free span { color: var(--body); font-size: 14px; }
@@ -978,6 +986,20 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">participants at the 2025 edition</span></div>
     <div class="stat"><b data-i18n="stat.days.n">3 days</b><span data-i18n="stat.days">of listening rooms and live music</span></div>
     <div class="stat"><b data-i18n="stat.free.n">Free</b><span data-i18n="stat.free">entry, with a registered ticket</span></div>
+  </div>
+</section>
+
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="plan.h">Show schedule</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="dp">
+<div class="dp-day"><h3 data-i18n="d.thu">17 Dec Thursday</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>Opening ceremony</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>Live music</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">Room</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>Talk</b>: Daniel Hsu<small><span data-i18n="sched.room">Room</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>Talk</b>: Patrick Bezalel<small><span data-i18n="sched.booth">Booth</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>Lucky draw</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>Meet &amp; greet</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.fri">18 Dec Friday</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>Live music</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">Room</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>Talk</b>: Daniel Hsu<small><span data-i18n="sched.room">Room</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>Talk</b>: Richard H. Mak<small><span data-i18n="sched.room">Room</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>Lucky draw</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>Meet &amp; greet</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.sat">19 Dec Saturday</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>Meet &amp; greet</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>Talk</b>: Patrick Bezalel<small><span data-i18n="sched.booth">Booth</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>Talk</b>: Richard H. Mak<small><span data-i18n="sched.room">Room</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>Talk</b>: Daniel Hsu<small><span data-i18n="sched.room">Room</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>Talk</b>: Richard H. Mak<small><span data-i18n="sched.room">Room</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>Lucky draw</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>Live music</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">Room</span> 312</small></span></li></ul></div>
+    </div>
   </div>
 </section>
 

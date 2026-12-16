@@ -177,6 +177,17 @@ SCHEDULE = [
 TALK_MINUTES = {13: 60, 16: 90, 292: 60}  # session length per speaker
 # Lucky draw: (day key, venue). Every draw is at 5pm (ld.hour).
 DRAWS = [('d.thu', 'VIP Lounge'), ('d.fri', 'VIP Lounge'), ('d.sat', 'VIP Lounge')]  # all in the VIP Lounge (organiser's show schedule, 17 Dec)
+# Day-by-day programme for the three panels near the top: (time, label key, who, place). Organiser's show schedules, 17 Dec.
+BILLY, DAN, BEZ, MAK, LUCINA = 'Billy Ho (EB Duet)', 'Daniel Hsu', 'Patrick Bezalel', 'Richard H. Mak', 'Lucina Yue'
+DAYPLAN = [
+    ('d.thu', [('9:30am', 'plan.open', '', 'place:VIP Lounge'), ('11am–12pm', 'sched.live', BILLY, '312'), ('2–3:30pm', 'kn.talk', DAN, '312'),
+               ('4–5pm', 'kn.talk', BEZ, 'booth:C3'), ('5pm', 'nav.draw', '', 'place:VIP Lounge'), ('5:30–6:30pm', 'badge.meet', LUCINA, 'place:VIP Lounge')]),
+    ('d.fri', [('11am–12pm', 'sched.live', BILLY, '323'), ('2–3:30pm', 'kn.talk', DAN, '312'), ('3:30–4:30pm', 'kn.talk', MAK, '333'),
+               ('5pm', 'nav.draw', '', 'place:VIP Lounge'), ('5:30–6:30pm', 'badge.meet', LUCINA, 'place:VIP Lounge')]),
+    ('d.sat', [('10–11am', 'badge.meet', LUCINA, 'place:VIP Lounge'), ('11am–12pm', 'kn.talk', BEZ, 'booth:C3'), ('1–2pm', 'kn.talk', MAK, '302'),
+               ('2–3:30pm', 'kn.talk', DAN, '312'), ('4–5pm', 'kn.talk', MAK, '334'), ('5pm', 'nav.draw', '', 'place:VIP Lounge'),
+               ('5:30–6:30pm', 'sched.live', BILLY, '312')]),
+]
 # Artists' appearances: pid -> [(day, time, place, kind key)]. Organiser's show schedule, 17 Dec.
 APPEARANCES = {
     17: [('d.thu', '11am–12pm', '312', 'sched.live'), ('d.fri', '11am–12pm', '323', 'sched.live'), ('d.sat', '5:30–6:30pm', '312', 'sched.live')],
@@ -222,6 +233,16 @@ def talk_html(pid):
     desc = t(topic + '.desc', 'p', 'talk-d') if (topic + '.desc') in EN else ''  # optional one-line talk description
     return (f'<div class="talk"><p class="talk-k">{e(tr("kn.talk"))}</p><p class="talk-t">{e(tr(topic))}{tag}</p>'
             f'<p class="talk-n">{count}</p>' + desc + ''.join(days) + '</div>\n')
+
+
+def dayplan_html():
+    out = []
+    for d, rows in DAYPLAN:
+        lis = ''.join(f'<li><span class="dp-t">{time}</span><span class="dp-w"><b>{e(tr(k))}</b>'
+                      + (f': {e(who)}' if who else '') + f'<small>{where(room)}</small></span></li>'
+                      for time, k, who, room in rows)
+        out.append(f'<div class="dp-day">{t(d, "h3")}<ul>{lis}</ul></div>')
+    return '\n'.join(out)
 
 
 def appear_html(pid):
@@ -426,6 +447,7 @@ def render(lang, base, auto, page_url):
         '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317] + list(range(319, 328)), key=lambda i: logo_name(i).lower())),
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
         '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{CO_ORGS}}': sponsor_cards(CO_ORGS), '{{MAIN_ORGS}}': sponsor_cards(MAIN_ORGS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
+        '{{DAYPLAN}}': dayplan_html(),
         '{{DRAWS}}': '\n'.join(f'<li>{t(d)}<span>{e(tr("ld.hour"))}</span><b>{e(v)}</b></li>' for d, v in DRAWS),
         # The visit section has its own "Get your free tickets" button, so its button row leaves out "Register".
         '{{ACTIONS_VISIT}}': actions.replace(f'''        <a class="btn btn-primary" href="register.html">{ICON_TICKET}{t('reg.cta')}</a>\n''', '', 1),

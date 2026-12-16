@@ -290,6 +290,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Free entry + share */
 .free { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; align-self: flex-start; padding: 10px 18px;
   border: 1px solid var(--accent); border-radius: var(--radius-pill); color: var(--heading); }
+.dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
+.dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
+.dp-day h3 { margin: 0 0 10px; color: var(--accent); font: 700 18px/1.3 var(--font-display); }
+.dp-day ul { list-style: none; margin: 0; padding: 0; }
+.dp-day li { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(198,166,97,.25); font-size: 14px; line-height: 1.35; }
+.dp-t { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.dp-w small { display: block; color: #a9a294; font-size: 12.5px; margin-top: 2px; }
 .hero-draw { align-self: flex-start; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 .free b { font: 700 14px/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
 .free span { color: var(--body); font-size: 14px; }
@@ -673,6 +681,18 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">{{stat.visits}}</span></div>
     <div class="stat"><b data-i18n="stat.days.n">{{stat.days.n}}</b><span data-i18n="stat.days">{{stat.days}}</span></div>
     <div class="stat"><b data-i18n="stat.free.n">{{stat.free.n}}</b><span data-i18n="stat.free">{{stat.free}}</span></div>
+  </div>
+</section>
+
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="plan.h">{{plan.h}}</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="dp">
+{{DAYPLAN}}
+    </div>
   </div>
 </section>
 
