@@ -88,7 +88,6 @@ NEW_LOGOS = {300: 'AMR', 301: 'San Yuan', 302: 'Ronnie', 303: 'SME', 304: 'Koets
              331: '432 EVO',  # Analog Playground (7 Dec); logo from 432 EVO's own price list PDF
              332: 'NuPrime', 333: 'POINT',  # organiser, 9 Dec
              334: 'NuPrime X',  # NuPrime sub-brand (organiser, 9 Dec)
-             335: 'Piega',  # logo from piega.ch (9 Dec)
              336: 'QinChao Sound Production', 337: 'Peak', 338: 'Nirvana Audio', 339: 'Falcon Loudspeakers', 340: 'Diesis Audio',  # QinChao logo pack (12 Dec)
              341: 'Magnetar',  # new exhibitor, logo from its brand handbook (13 Dec)
              342: 'StormAudio'}  # new exhibitor, logo from its .ai file (13 Dec)
@@ -99,7 +98,6 @@ BRAND_IDX = [109, 110, 300, 310, 107, 117, 121, 134, 308, 139, 147, 151, 305, 15
              331,  # 432 EVO (Analog Playground, 7 Dec)
              332, 333,  # NuPrime, POINT (organiser, 9 Dec)
              334, 191,  # NuPrime X, Nagra (2025 logo) (organiser, 9 Dec)
-             335,  # Piega (organiser, 9 Dec)
              336, 337, 338, 339, 340,  # QinChao Sound Production and its brands, new logos (12 Dec)
              341,  # Magnetar, new exhibitor (13 Dec)
              342,  # StormAudio, new exhibitor (13 Dec)
