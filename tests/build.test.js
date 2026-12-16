@@ -199,7 +199,7 @@ describe('lucky draw and mystery blind box', () => {
     });
     it(`${l}: lists the three daily draws at the same hour, in their venues`, () => {
       const rows = html.slice(html.indexOf('class="ld-rows"'), html.indexOf('</ul>', html.indexOf('class="ld-rows"')));
-      for (const v of ['The Link 2', 'Foyer 1', 'Foyer 5']) assert.ok(rows.includes(v), v);
+      assert.equal(rows.split('VIP Lounge').length - 1, 3, 'all three draws in the VIP Lounge');
       assert.equal(rows.split(i18n[l]['ld.hour']).length - 1, 3);
     });
   }

@@ -176,7 +176,12 @@ SCHEDULE = [
 ]
 TALK_MINUTES = {13: 60, 16: 90, 292: 60}  # session length per speaker
 # Lucky draw: (day key, venue). Every draw is at 5pm (ld.hour).
-DRAWS = [('d.thu', 'The Link 2'), ('d.fri', 'Foyer 1'), ('d.sat', 'Foyer 5')]
+DRAWS = [('d.thu', 'VIP Lounge'), ('d.fri', 'VIP Lounge'), ('d.sat', 'VIP Lounge')]  # all in the VIP Lounge (organiser's show schedule, 17 Dec)
+# Artists' appearances: pid -> [(day, time, place, kind key)]. Organiser's show schedule, 17 Dec.
+APPEARANCES = {
+    17: [('d.thu', '11am–12pm', '312', 'sched.live'), ('d.fri', '11am–12pm', '323', 'sched.live'), ('d.sat', '5:30–6:30pm', '312', 'sched.live')],
+    18: [('d.thu', '5:30–6:30pm', 'place:VIP Lounge', 'badge.meet'), ('d.fri', '5:30–6:30pm', 'place:VIP Lounge', 'badge.meet'), ('d.sat', '10–11am', 'place:VIP Lounge', 'badge.meet')],
+}
 
 
 def sponsor_cards(rows):
@@ -195,6 +200,8 @@ def where(room):
         return t('prog.tbc')
     if room.startswith('booth:'):
         return t('sched.booth') + ' ' + e(room[6:])
+    if room.startswith('place:'):  # a named place, shown as is: 'place:VIP Lounge'
+        return e(room[6:])
     return t('sched.room') + ' ' + e(room)
 
 
@@ -215,6 +222,21 @@ def talk_html(pid):
     desc = t(topic + '.desc', 'p', 'talk-d') if (topic + '.desc') in EN else ''  # optional one-line talk description
     return (f'<div class="talk"><p class="talk-k">{e(tr("kn.talk"))}</p><p class="talk-t">{e(tr(topic))}{tag}</p>'
             f'<p class="talk-n">{count}</p>' + desc + ''.join(days) + '</div>\n')
+
+
+def appear_html(pid):
+    """An artist's live sets or meet-and-greets, by day (from APPEARANCES)."""
+    mine = APPEARANCES.get(pid)
+    if not mine:
+        return ''
+    days = []
+    for d in ('d.thu', 'd.fri', 'd.sat'):
+        rows = ''.join(f'<li><span class="talk-time">{time}</span><span class="talk-where">{where(room)}</span></li>'
+                       for dd, time, room, _k in mine if dd == d)
+        if rows:
+            days.append(f'<div class="talk-day">{t(d, "h4")}<ul>{rows}</ul></div>')
+    return (f'<div class="talk"><p class="talk-k">{e(tr("kn.atshow"))}</p><p class="talk-t">{e(tr(mine[0][3]))}</p>'
+            + ''.join(days) + '</div>\n')
 
 
 MEDIA = ['AudioNet', 'AudioArt', 'Mono & Stereo',
@@ -400,7 +422,7 @@ def render(lang, base, auto, page_url):
         '{{ACTIONS}}': actions, '{{DATES}}': dates, '{{MBAR}}': mbar, '{{LANG_OPTIONS}}': options,
         '{{GCAL}}': e(GCAL), '{{WA}}': e(wa), '{{WA_MICHELLE}}': e(WA_MICHELLE), '{{ICON_WA}}': ICON_WA,
         '{{KEYNOTES}}': '\n'.join(person_card(i, b, talk_html(i)) for i, b in KEYNOTES),
-        '{{GUESTS}}': '\n'.join(person_card(i, b) for i, b in GUESTS),
+        '{{GUESTS}}': '\n'.join(person_card(i, b, appear_html(i)) for i, b in GUESTS),
         '{{REPS}}': rep_html, '{{BRANDS}}': tiles(sorted(BRAND_IDX + DEALER_IDX + [314, 315, 316, 317] + list(range(319, 328)), key=lambda i: logo_name(i).lower())),
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
         '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{CO_ORGS}}': sponsor_cards(CO_ORGS), '{{MAIN_ORGS}}': sponsor_cards(MAIN_ORGS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
