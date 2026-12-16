@@ -165,7 +165,7 @@ describe('lucky draw and mystery blind box', () => {
   for (const l of LANGS) {
     it(`${l}: sends people to the Summit room counter and names every prize brand, in the draw section and the blind box steps`, () => {
       for (const k of ['bb.s2', 'ld.intro']) assert.ok(i18n[l][k].includes('Summit'), `${k}: ${i18n[l][k]}`);
-      for (const k of ['bb.lead', 'ld.prize']) for (const b of ['iFi', 'NuPrime', 'Montaudio', 'Foundation Audio']) assert.ok(i18n[l][k].includes(b), `${k} ${b}`);
+      for (const k of ['bb.lead', 'ld.prize']) for (const b of ['iFi', 'NuPrime', 'Montaudio', 'Foundation Audio', 'Medien']) assert.ok(i18n[l][k].includes(b), `${k} ${b}`);
       assert.ok(read(dir(l) + 'index.html').includes(i18n[l]['ld.intro']), 'page is rebuilt');
     });
   }
