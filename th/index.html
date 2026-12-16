@@ -716,6 +716,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .t-note { font-size: 14px; color: var(--muted); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-l); }
 .story p { margin: 0 0 14px; }
+.concert { margin: 10px 0 0; }
+.concert-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.concert-pics img { width: 100%; height: auto; border-radius: var(--radius-card); border: 1px solid var(--line); display: block; }
 
 /* Visit */
 .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
@@ -1272,6 +1275,13 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="story.p2">ขณะที่เอเชียตะวันออกเฉียงใต้กำลังก้าวสู่การเป็นครึ่งหนึ่งของเศรษฐกิจโลกภายในปี 2030 ความต้องการเครื่องเสียงไฮเอนด์และไลฟ์สไตล์ก็เติบโตเร็วขึ้น สิงคโปร์ ประตูสู่ประชากรกว่า 4 พันล้านคนในระยะบิน 7 ชั่วโมง มอบการเข้าถึงทั่วโลก โครงสร้างพื้นฐานที่เอื้อต่อธุรกิจ และความสง่างามแบบเอเชีย</p>
       <p data-i18n="story.p3">นอกจากงานแสดงแล้ว เรายังเป็นผู้จัดคอนเสิร์ตของ Chen Lei ในปี 2025</p>
     </div>
+    <figure class="concert">
+      <div class="concert-pics">
+        <img src="../img/concert/chenlei-hall-760.webp" srcset="../img/concert/chenlei-hall-760.webp 760w, ../img/concert/chenlei-hall-1456.webp 1456w" sizes="(max-width: 700px) calc(100vw - 32px), 50vw" alt="ผู้ชมเต็มฮอลล์ในคอนเสิร์ตของ Chen Lei" data-i18n-attr="alt:story.hall.alt" width="1456" height="815" loading="lazy">
+        <img src="../img/concert/chenlei-closeup-760.webp" srcset="../img/concert/chenlei-closeup-760.webp 760w, ../img/concert/chenlei-closeup-1456.webp 1456w" sizes="(max-width: 700px) calc(100vw - 32px), 50vw" alt="Chen Lei บนเวที" data-i18n-attr="alt:story.close.alt" width="1456" height="815" loading="lazy">
+      </div>
+      <figcaption class="figcap" data-i18n="story.cap">คอนเสิร์ตของ Chen Lei วันที่ 21 พฤศจิกายน 2025</figcaption>
+    </figure>
   </div>
 </section>
 
