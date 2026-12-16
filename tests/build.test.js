@@ -154,19 +154,18 @@ describe('register pages', () => {
 describe('lucky draw and mystery blind box', () => {
   const BB = ['bb.eyebrow', 'bb.h', 'bb.lead', 'bb.s1', 'bb.s2', 'bb.s3', 'bb.terms', 'bb.alt'];
   const CDS = ['img/cd-2023.webp', 'img/cd-2024.webp', 'img/cd-2025.webp'];
-  it('English gives the deadline, the daily draw time and what to bring', () => {
+  it('English gives the check-in counter, the daily draw time, the prizes and what to bring', () => {
     const all = BB.map(k => i18n.en[k]).join(' ');
-    for (const s of ['14 December 2026', '11:59pm', 'Singapore time', '5pm', 'ticket email', 'valid ID']) assert.ok(all.includes(s), s);
+    for (const s of ['lucky draw counter', 'Summit room', 'Level 3', '5pm', 'One entry per person', 'valid ID', 'iFi', 'NuPrime', 'Montaudio', 'Foundation Audio']) assert.ok(all.includes(s), s);
   });
-  it('no language still gives the old 5 December deadline', () => {
-    const OLD = { en: '5 December', fil: '5 Disyembre', id: '5 Desember', ms: '5 Disember', th: '5 ธันวาคม', vi: '5/12', 'zh-Hans': '12月5日', 'zh-Hant': '12月5日' };
-    for (const l of LANGS) for (const k of ['bb.s1', 'ld.intro', 'ld.cta']) assert.ok(!i18n[l][k].includes(OLD[l]), `${l} ${k}: ${i18n[l][k]}`);
+  it('no language still gives a registration deadline for the draw', () => {
+    const OLD = { en: ['5 December', '14 December'], fil: ['5 Disyembre', '14 Disyembre'], id: ['5 Desember', '14 Desember'], ms: ['5 Disember', '14 Disember'], th: ['5 ธันวาคม', '14 ธันวาคม'], vi: ['5/12', '14/12'], 'zh-Hans': ['12月5日', '12月14日'], 'zh-Hant': ['12月5日', '12月14日'] };
+    for (const l of LANGS) for (const k of ['bb.s1', 'ld.intro', 'ld.cta', 'ld.t1']) for (const d of OLD[l]) assert.ok(!i18n[l][k].includes(d), `${l} ${k}: ${i18n[l][k]}`);
   });
   for (const l of LANGS) {
-    it(`${l}: gives 14 December as the deadline, with the time, in the draw section and the blind box steps`, () => {
-      const DAY = { en: '14 December', fil: '14 Disyembre', id: '14 Desember', ms: '14 Disember', th: '14 ธันวาคม', vi: '14/12', 'zh-Hans': '12月14日', 'zh-Hant': '12月14日' };
-      for (const k of ['bb.s1', 'ld.intro', 'ld.cta']) assert.ok(i18n[l][k].includes(DAY[l]), `${k}: ${i18n[l][k]}`);
-      for (const k of ['bb.s1', 'ld.intro']) assert.match(i18n[l][k], /11[:.]59|23[:.]59|11时59分|11時59分/, k);
+    it(`${l}: sends people to the Summit room counter and names every prize brand, in the draw section and the blind box steps`, () => {
+      for (const k of ['bb.s2', 'ld.intro']) assert.ok(i18n[l][k].includes('Summit'), `${k}: ${i18n[l][k]}`);
+      for (const k of ['bb.lead', 'ld.prize']) for (const b of ['iFi', 'NuPrime', 'Montaudio', 'Foundation Audio']) assert.ok(i18n[l][k].includes(b), `${k} ${b}`);
       assert.ok(read(dir(l) + 'index.html').includes(i18n[l]['ld.intro']), 'page is rebuilt');
     });
   }
