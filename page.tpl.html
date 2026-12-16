@@ -441,6 +441,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .t-note { font-size: 14px; color: var(--muted); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-l); }
 .story p { margin: 0 0 14px; }
+.concert { margin: 10px 0 0; }
+.concert-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.concert-pics img { width: 100%; height: auto; border-radius: var(--radius-card); border: 1px solid var(--line); display: block; }
 
 /* Visit */
 .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
@@ -834,6 +837,13 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="story.p2">{{story.p2}}</p>
       <p data-i18n="story.p3">{{story.p3}}</p>
     </div>
+    <figure class="concert">
+      <div class="concert-pics">
+        <img src="img/concert/chenlei-hall-760.webp" srcset="img/concert/chenlei-hall-760.webp 760w, img/concert/chenlei-hall-1456.webp 1456w" sizes="(max-width: 700px) calc(100vw - 32px), 50vw" alt="{{story.hall.alt}}" data-i18n-attr="alt:story.hall.alt" width="1456" height="815" loading="lazy">
+        <img src="img/concert/chenlei-closeup-760.webp" srcset="img/concert/chenlei-closeup-760.webp 760w, img/concert/chenlei-closeup-1456.webp 1456w" sizes="(max-width: 700px) calc(100vw - 32px), 50vw" alt="{{story.close.alt}}" data-i18n-attr="alt:story.close.alt" width="1456" height="815" loading="lazy">
+      </div>
+      <figcaption class="figcap" data-i18n="story.cap">{{story.cap}}</figcaption>
+    </figure>
   </div>
 </section>
 
