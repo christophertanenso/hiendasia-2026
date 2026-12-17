@@ -290,6 +290,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 /* Free entry + share */
 .free { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; align-self: flex-start; padding: 10px 18px;
   border: 1px solid var(--accent); border-radius: var(--radius-pill); color: var(--heading); }
+.d1 { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .d1 { grid-template-columns: repeat(3, 1fr); } }
+.d1 img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
 .dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
 .dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
@@ -692,6 +695,23 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     </div>
     <div class="dp">
 {{DAYPLAN}}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="day1">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="day1.h">{{day1.h}}</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="d1">
+      <img src="img/day1/pro_0547_1400.jpg" alt="The lucky draw crowd on Day 1" loading="lazy" width="1400" height="934">
+      <img src="img/day1/pro_0107_1400.jpg" alt="A full talk on Day 1" loading="lazy" width="1400" height="934">
+      <img src="img/day1/pro_0440_1400.jpg" alt="Visitors digging through vinyl and CDs" loading="lazy" width="1400" height="934">
+      <img src="img/day1/pro_0164_1400.jpg" alt="Billy Ho with fans holding his LP" loading="lazy" width="1400" height="934">
+      <img src="img/day1/pro_0499_1400.jpg" alt="Visitors at the art fair" loading="lazy" width="1400" height="934">
+      <img src="img/day1/pro_0263_1400.jpg" alt="Coffee tasting at the show" loading="lazy" width="1400" height="934">
     </div>
   </div>
 </section>
