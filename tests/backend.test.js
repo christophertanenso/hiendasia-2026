@@ -655,3 +655,104 @@ describe('door check-in', () => {
   });
   it('does not add a registration', () => { checkin(ticket); assert.equal(b.count(), 1); });
 });
+
+describe('door check-in speed (a busy door, thousands of sign-ups)', () => {
+  const PIN = '482916';
+  const checkin = (ticket, pin = PIN) => b.post({ action: 'checkin', ticket, pin });
+  const log = () => b.gs.SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Check-in log');
+  const T0 = Date.parse('2026-12-18T03:00:00Z');
+  const N = 3400;
+  let tickets;
+  // Fills the Sheet the way the live one is: thousands of rows with real-format tickets, added directly for speed.
+  const fill = () => {
+    const abc = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', seen = new Set(), out = [];
+    while (out.length < N) {
+      let id = 'HEA26-'; for (let i = 0; i < 6; i++) id += abc[Math.floor(Math.random() * abc.length)];
+      if (seen.has(id)) continue; seen.add(id); out.push(id);
+      const r = Array(27).fill(''); r[0] = new Date(T0 - 86400000); r[1] = id; r[2] = 'Visitor ' + out.length; r[3] = 'v' + out.length + '@example.com';
+      r[5] = 'Visitor'; b.reg.rows.push(r);
+    }
+    return out;
+  };
+  const callsFor = fn => { b.state.calls.length = 0; const r = fn(); return { r, calls: b.state.calls.slice() }; };
+  beforeEach(() => { mock.timers.enable({ apis: ['Date'], now: T0 }); b.state.props.DOOR_PIN = PIN; tickets = fill(); });
+  afterEach(() => { mock.timers.reset(); });
+
+  it('checks in a visitor from the middle of a full Sheet', () => {
+    const r = checkin(tickets[1700]);
+    assert.equal(r.ok, true); assert.equal(r.name, 'Visitor 1701'); assert.equal(b.row(1701)['Check-ins'], 1);
+  });
+  it('once the index is built, a scan makes at most 5 Sheet calls and never searches the Sheet', () => {
+    checkin(tickets[0]);
+    mock.timers.setTime(T0 + 5 * 60000);
+    const { r, calls } = callsFor(() => checkin(tickets[2500]));
+    assert.equal(r.ok, true);
+    assert.ok(calls.length <= 5, 'calls: ' + calls.join(', '));
+    assert.ok(!calls.includes('createTextFinder'), 'searched the Sheet: ' + calls.join(', '));
+  });
+  it('writes the three check-in cells in one call', () => {
+    checkin(tickets[0]);
+    const { calls } = callsFor(() => checkin(tickets[10]));
+    assert.equal(calls.filter(c => c === 'setValues').length, 1);
+    assert.equal(calls.filter(c => c === 'setValue').length, 0);
+  });
+  it('does not queue behind new sign-ups for the script lock', () => {
+    let took = 0; const orig = b.gs.LockService.getScriptLock;
+    b.gs.LockService.getScriptLock = () => { took++; return orig(); };
+    checkin(tickets[42]); checkin('HEA26-ZZZZZZ');
+    b.gs.LockService.getScriptLock = orig;
+    assert.equal(took, 0);
+  });
+  it('finds a visitor who signed up after the index was built', () => {
+    checkin(tickets[0]);
+    const { ticket } = b.post({ ...VISITOR, email: 'late@example.com', phone: '81234567' });
+    const r = checkin(ticket);
+    assert.equal(r.ok, true); assert.equal(r.name, 'Tan Wei Ming'); assert.equal(b.row(N + 1)['Check-ins'], 1);
+  });
+  it('checks in the right person after the Sheet has been sorted', () => {
+    checkin(tickets[0]);                                         // index built in the original order
+    const body = b.reg.rows.splice(1); body.reverse(); b.reg.rows.push(...body);   // someone sorts the tab
+    const target = tickets[100];
+    const r = checkin(target);
+    assert.equal(r.ok, true); assert.equal(r.name, 'Visitor 101');
+    const rowNow = b.reg.rows.findIndex(x => x[1] === target);
+    assert.equal(b.reg.rows[rowNow][21], 1);
+    assert.equal(b.reg.rows.filter(x => x[21] === 1 && x[1] !== target && x[1] !== tickets[0]).length, 0, 'another row was changed');
+  });
+  it('checks in the right person after a row above was deleted', () => {
+    checkin(tickets[0]);
+    b.reg.rows.splice(5, 1);
+    const r = checkin(tickets[50]);
+    assert.equal(r.name, 'Visitor 51');
+    assert.equal(b.reg.rows.find(x => x[1] === tickets[50])[21], 1);
+  });
+  it('does not match a code that only appears across two tickets in the index', () => {
+    b.reg.rows.splice(1);
+    const mk = (id, name) => { const r = Array(27).fill(''); r[1] = id; r[2] = name; r[5] = 'Visitor'; b.reg.rows.push(r); };
+    mk('HEA26-ABCDEF', 'One'); mk('HEA26-GHJKLM', 'Two');
+    checkin('HEA26-ABCDEF');
+    assert.deepEqual(checkin('HEA26-CDEFGH'), { ok: false, error: 'ticket' });   // "CDEFGH" spans both codes
+  });
+  it('still works when the cache refuses the index (too big)', () => {
+    const big = Array(20000).fill('HEA26-ZZZZZZ');
+    big.forEach((id, i) => { const r = Array(27).fill(''); r[1] = 'HEA26-' + String(i).padStart(6, '2').replace(/[01]/g, '9'); b.reg.rows.push(r); });
+    const r = checkin(tickets[300]);
+    assert.equal(r.ok, true); assert.equal(r.name, 'Visitor 301');
+  });
+  it('finds a ticket written in an older or hand-typed format', () => {
+    const r0 = Array(27).fill(''); r0[1] = 'VIP-000123'; r0[2] = 'Guest'; r0[5] = 'VIP'; b.reg.rows.push(r0);
+    const r = checkin('vip-000123');
+    assert.equal(r.ok, true); assert.equal(r.name, 'Guest');
+  });
+  it('counts each phone\'s scan on its own row when two visitors come in one after the other', () => {
+    checkin(tickets[1]); checkin(tickets[2]);
+    assert.equal(b.row(2)['Check-ins'], 1); assert.equal(b.row(3)['Check-ins'], 1);
+    assert.equal(log().rows.length, 3);
+  });
+  it('keeps the first check-in time on a later visit', () => {
+    checkin(tickets[7]); mock.timers.setTime(T0 + 3 * 3600000);
+    checkin(tickets[7]);
+    assert.equal(b.row(8)['First check-in'].getTime(), T0); assert.equal(b.row(8)['Last check-in'].getTime(), T0 + 3 * 3600000);
+    assert.equal(b.row(8)['Check-ins'], 2);
+  });
+});

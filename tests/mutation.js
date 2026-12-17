@@ -11,6 +11,10 @@ const ROOT = path.join(__dirname, '..');
 const CONSENT = 'consent.js', GS = 'apps-script/Code.gs', PAGE = 'register.tpl.html', SHOW = 'page.tpl.html', BUILD = 'build.py';
 const MUTATIONS = [
   ['door accepts any PIN', GS, "if (String(d.pin == null ? '' : d.pin).trim() !== String(pin).trim()) {", 'if (false) {'],
+  ['door trusts a stale ticket index', GS, "return String(v[C['Ticket'] - 1]).toUpperCase() === ticket ? { row: row, values: v } : null;", 'return { row: row, values: v };'],
+  ['door writes the three cells one by one', GS, "sheet.getRange(row, C['Check-ins'], 1, 3).setValues([[visits, v[C['First check-in'] - 1] || now, now]]);", "sheet.getRange(row, C['Check-ins']).setValue(visits); if (!v[C['First check-in'] - 1]) sheet.getRange(row, C['First check-in']).setValue(now); sheet.getRange(row, C['Last check-in']).setValue(now);"],
+  ['door searches the whole Sheet every scan', GS, "  var code = ticketCode_(ticket), hit;", "  return read(findRow_(sheet, C['Ticket'], ticket));\n  var code = ticketCode_(ticket), hit;"],
+  ['door waits for the script lock', GS, "  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_REG) || regSheet_();\n  var found", "  LockService.getScriptLock().waitLock(25000);\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_REG) || regSheet_();\n  var found"],
   ['door counts a double scan', GS, 'if (visits && last && now - new Date(last) < DOOR_REPEAT_MS) { out.repeat = true; return out; }', ''],
   ['door never locks after wrong PINs', GS, "if (fails >= DOOR_MAX_FAILS) return { ok: false, error: 'locked' };", ''],
   ['door QR holds only the ticket number', GS, "return site + 'in.html?t=' + encodeURIComponent(ticket);", 'return ticket;'],

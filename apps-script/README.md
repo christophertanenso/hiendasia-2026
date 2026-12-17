@@ -74,3 +74,16 @@ removes the PIN from that phone.
   `CONSENT_VERSION` to it, so each row records what that person agreed to.
 - The QR code block between `// <qr>` and `// </qr>` is shared with the web page (`build.py` copies it in). Keep
   the two in step by editing it here and rebuilding.
+
+## Updating the live script (for example, the faster door check-in)
+
+1. Open the registration Sheet → **Extensions → Apps Script**.
+2. Select all of the code in `Code.gs` there, delete it, paste in all of `apps-script/Code.gs` from this repo, and save.
+3. **Deploy → Manage deployments**, pick the web app, press the **pencil (Edit)**, set **Version: New version**, then **Deploy**.
+   The web app URL stays the same, so the website needs no change.
+4. Check it: `DOOR_PIN=… TICKET=<your own test ticket> npm run test:door-speed` times a few live scans.
+5. To undo: **Deploy → Manage deployments → Edit → Version**, choose the previous version, **Deploy**.
+
+The faster check-in keeps an index of the Ticket column in the script cache, so a scan does not search the whole Sheet,
+and it no longer waits behind new sign-ups for the script lock. Sorting or editing the tab is safe: every scan reads the
+row back and compares the ticket before writing.

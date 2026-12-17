@@ -201,25 +201,71 @@ function checkIn_(d) {
   var ticket = String(d.ticket == null ? '' : d.ticket).replace(/\s+/g, '').toUpperCase();
   if (!/^[A-Z0-9-]{6,20}$/.test(ticket)) return { ok: false, error: 'ticket' };
 
-  var sheet = regSheet_(), lock = LockService.getScriptLock();
-  lock.waitLock(25000);
-  try {
-    var row = findRow_(sheet, C['Ticket'], ticket);
-    if (!row) return { ok: false, error: 'ticket' };
-    var v = sheet.getRange(row, 1, 1, COLS.length).getValues()[0];
-    var now = new Date(), visits = Number(v[C['Check-ins'] - 1]) || 0, last = v[C['Last check-in'] - 1];
-    var out = { ok: true, ticket: ticket, name: String(v[C['Name'] - 1]), interest: String(v[C['Attending as'] - 1]),
-      visits: visits, repeat: false };
-    if (visits && last && now - new Date(last) < DOOR_REPEAT_MS) { out.repeat = true; return out; }
-    out.visits = ++visits;
-    sheet.getRange(row, C['Check-ins']).setValue(visits);
-    if (!v[C['First check-in'] - 1]) sheet.getRange(row, C['First check-in']).setValue(now);
-    sheet.getRange(row, C['Last check-in']).setValue(now);
-    logSheet_().appendRow([now, ticket, out.name, out.interest, visits]);
-    return out;
-  } finally {
-    lock.releaseLock();
+  // Speed matters at the door. A check-in does not wait for the script lock: that lock is shared with new sign-ups,
+  // and queueing behind them is what made scans take up to 10 seconds. Each scan only writes its own row, so phones
+  // and sign-ups do not need to take turns. The row is found from a cached index (no search of the whole Sheet),
+  // read once, and the three check-in cells are written in one call.
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_REG) || regSheet_();
+  var found = ticketRow_(sheet, ticket);
+  if (!found) return { ok: false, error: 'ticket' };
+  var v = found.values, row = found.row;
+  var now = new Date(), visits = Number(v[C['Check-ins'] - 1]) || 0, last = v[C['Last check-in'] - 1];
+  var out = { ok: true, ticket: ticket, name: String(v[C['Name'] - 1]), interest: String(v[C['Attending as'] - 1]),
+    visits: visits, repeat: false };
+  if (visits && last && now - new Date(last) < DOOR_REPEAT_MS) { out.repeat = true; return out; }
+  out.visits = ++visits;
+  // Check-ins, First check-in and Last check-in sit side by side: one write instead of three.
+  sheet.getRange(row, C['Check-ins'], 1, 3).setValues([[visits, v[C['First check-in'] - 1] || now, now]]);
+  logSheet_().appendRow([now, ticket, out.name, out.interest, out.visits]);
+  return out;
+}
+
+// ---------- Ticket index (door speed) ----------
+// The Ticket column, cached as one string of 6-character codes in row order ("ABC123DEF456…": row 2, row 3, …), so a
+// scan finds its row without searching the Sheet. 6 characters a row keeps 16,000 rows under the cache's 100 KB limit.
+// The row found is always read back and its ticket compared, so a sorted or edited Sheet can never check in the wrong
+// person: on a mismatch the index is rebuilt once, and if that fails the Sheet is searched as before.
+var TICKET_INDEX_KEY = 'ticket-index-v1';
+var TICKET_INDEX_SECONDS = 6 * 60 * 60;
+
+function ticketCode_(t) {
+  var s = String(t == null ? '' : t);
+  return s.indexOf(CONFIG.TICKET_PREFIX) === 0 && s.length === CONFIG.TICKET_PREFIX.length + 6 ? s.slice(-6) : '------';
+}
+
+function buildTicketIndex_(sheet) {
+  var last = sheet.getLastRow(), idx = '';
+  if (last >= 2) idx = sheet.getRange(2, C['Ticket'], last - 1, 1).getValues().map(function (r) { return ticketCode_(r[0]); }).join('');
+  try { CacheService.getScriptCache().put(TICKET_INDEX_KEY, idx, TICKET_INDEX_SECONDS); } catch (err) { /* too big or cache down: still works, just slower */ }
+  return idx;
+}
+
+function rowInIndex_(idx, code) {
+  for (var at = idx.indexOf(code); at >= 0; at = idx.indexOf(code, at + 1)) if (at % 6 === 0) return at / 6 + 2;
+  return 0;
+}
+
+// Returns { row, values } for the ticket, or null. Values are the whole row, read once.
+function ticketRow_(sheet, ticket) {
+  var read = function (row) {
+    if (!row) return null;
+    // Up to Last check-in only: an older, narrower tab may not have the later columns yet.
+    var v = sheet.getRange(row, 1, 1, C['Last check-in']).getValues()[0];
+    return String(v[C['Ticket'] - 1]).toUpperCase() === ticket ? { row: row, values: v } : null;
+  };
+  var code = ticketCode_(ticket), hit;
+  if (code !== '------') {
+    var idx = null, fresh = false;
+    try { idx = CacheService.getScriptCache().get(TICKET_INDEX_KEY); } catch (err) { /* cache down: rebuilt below */ }
+    if (idx == null) { idx = buildTicketIndex_(sheet); fresh = true; }
+    hit = read(rowInIndex_(idx, code));
+    if (hit) return hit;
+    if (!fresh) {                       // new sign-up since the index was made, or the Sheet was sorted
+      hit = read(rowInIndex_(buildTicketIndex_(sheet), code));
+      if (hit) return hit;
+    }
   }
+  return read(findRow_(sheet, C['Ticket'], ticket));   // last resort: search the Sheet
 }
 
 function logSheet_() {
