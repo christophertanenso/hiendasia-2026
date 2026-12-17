@@ -14,30 +14,33 @@ const sheetValue = v => (v === undefined ? '' : typeof v !== 'string' ? v : v.st
 
 // Like Google Sheets: a new tab is 26 columns wide (A to Z), and a range that reaches past the last column is an error.
 // appendRow widens the tab by itself; nothing else does.
-function makeSheet() {
+function makeSheet(state = { calls: [] }, name = '') {
   const rows = [];
+  const call = what => state.calls.push(what);   // each Sheets API call, so tests can check how many a request makes
   let maxCols = 26;
   const cell = (r, c) => { const v = (rows[r - 1] || [])[c - 1]; return v === undefined ? '' : v; };
   const sheet = {
     rows,
-    getLastRow: () => rows.length,
+    getLastRow: () => (call('getLastRow'), rows.length),
     getMaxRows: () => 1000,
-    getMaxColumns: () => maxCols,
+    getMaxColumns: () => (call('getMaxColumns'), maxCols),
     insertColumnsAfter(after, n) { if (after !== maxCols) throw new Error('gas-mock: columns are only added at the end'); maxCols += n; },
-    appendRow(r) { rows.push(Array.from(r, sheetValue)); maxCols = Math.max(maxCols, r.length); },
+    appendRow(r) { call('appendRow'); (state.appends || (state.appends = [])).push({ sheet: name, locked: !!state.locked }); rows.push(Array.from(r, sheetValue)); maxCols = Math.max(maxCols, r.length); },
     getRange(r, c, nr = 1, nc = 1) {
       if (c + nc - 1 > maxCols) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
       const range = {
-        getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => cell(r + i, c + j))),
-        getValue: () => cell(r, c),
-        setValue(v) { while (rows.length < r) rows.push([]); rows[r - 1][c - 1] = sheetValue(v); return range; },
+        getValues: () => (call('getValues'), 0) || Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => cell(r + i, c + j))),
+        getValue: () => (call('getValue'), cell(r, c)),
+        setValue(v) { call('setValue'); while (rows.length < r) rows.push([]); rows[r - 1][c - 1] = sheetValue(v); return range; },
         setValues(vs) {
+          call('setValues');
           vs.forEach((row, i) => { while (rows.length < r + i) rows.push([]); row.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = sheetValue(v); }); });
           return range;
         },
         setFontWeight: () => range,
         setNumberFormat: () => range,
         createTextFinder(text) {
+          call('createTextFinder');
           return {
             matchEntireCell() { return this; },
             findNext() {
@@ -57,10 +60,10 @@ function makeSheet() {
 function loadBackend(opts = {}) {
   const sheets = {};
   const state = { sheets, mails: [], quota: opts.quota === undefined ? 1500 : opts.quota, triggers: [], errors: [], failMail: false,
-    props: {}, cache: {} };
+    props: {}, cache: {}, calls: [], locked: false, cacheDown: false };
   const spreadsheet = {
-    getSheetByName: n => sheets[n] || null,
-    insertSheet: n => (sheets[n] = makeSheet()),
+    getSheetByName: n => (state.calls.push('getSheetByName'), sheets[n] || null),
+    insertSheet: n => (sheets[n] = makeSheet(state, n)),
     setSpreadsheetTimeZone() {},
     getUrl: () => 'https://docs.example/registrations',
   };
@@ -77,7 +80,7 @@ function loadBackend(opts = {}) {
     get Date() { return globalThis.Date; },   // read each time, so a test can freeze the clock
     JSON, Math, console: { error: (...a) => state.errors.push(a.join(' ')), log() {} },
     SpreadsheetApp: { getActiveSpreadsheet: () => spreadsheet },
-    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock() { state.locked = true; }, releaseLock() { state.locked = false; } }) },
     MailApp: {
       getRemainingDailyQuota: () => state.quota,
       sendEmail(m) { if (state.failMail) throw new Error('mail service down'); state.mails.push(m); state.quota--; },
@@ -95,7 +98,11 @@ function loadBackend(opts = {}) {
       },
     },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in state.props ? state.props[k] : null) }) },
-    CacheService: { getScriptCache: () => ({ get: k => (k in state.cache ? state.cache[k] : null), put(k, v) { state.cache[k] = String(v); } }) },
+    // Like Google's script cache: a value over 100 KB is refused with an error. cacheDown makes every call fail.
+    CacheService: { getScriptCache: () => ({
+      get: k => { if (state.cacheDown) throw new Error('cache unavailable'); return k in state.cache ? state.cache[k] : null; },
+      put(k, v) { if (state.cacheDown) throw new Error('cache unavailable'); if (String(v).length > 100 * 1024) throw new Error('Argument too large: value'); state.cache[k] = String(v); },
+      remove(k) { delete state.cache[k]; } }) },
     Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.com' }) },
     ContentService: { MimeType: { JSON: 'application/json' }, createTextOutput: text => ({ text, setMimeType(m) { this.mime = m; return this; } }) },
     HtmlService: { createHtmlOutput: html => ({ html, setTitle(t) { this.title = t; return this; } }) },
