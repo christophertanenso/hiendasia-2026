@@ -600,6 +600,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .video-frame { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: #000; }
 .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 832 / 464; background: #000; }
 .video-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.live-frame { max-width: 360px; margin: 0 auto; }
+.live-frame video { aspect-ratio: 576 / 1024; }
+.live-cap { max-width: 360px; margin: 8px auto 0; }
 
 /* Programme */
 .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-m); }
@@ -1004,6 +1007,22 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">pengunjung pada edisi 2025</span></div>
     <div class="stat"><b data-i18n="stat.days.n">3 hari</b><span data-i18n="stat.days">bilik dengar dan muzik langsung</span></div>
     <div class="stat"><b data-i18n="stat.free.n">Percuma</b><span data-i18n="stat.free">kemasukan, dengan tiket berdaftar</span></div>
+  </div>
+</section>
+
+<section class="block" id="live">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="live.h">Terus dari pameran</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="live.intro">Seminit di Suntec: bilik dengar, ceramah, seni dan peti piring hitam.</p>
+    </div>
+    <figure class="video-frame live-frame">
+      <video controls playsinline preload="none" poster="../video/live-2026-poster.webp" width="576" height="1024" aria-label="Video sorotan HiEnd Asia 2026" data-i18n-attr="aria-label:live.aria">
+        <source src="../video/live-2026.mp4" type="../video/mp4">
+      </video>
+    </figure>
+    <div class="video-cap live-cap"><span data-i18n="live.cap">HiEnd Asia 2026 · 1:03</span><span>Suntec Singapore</span></div>
   </div>
 </section>
 

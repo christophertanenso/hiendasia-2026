@@ -602,6 +602,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .video-frame { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: #000; }
 .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 832 / 464; background: #000; }
 .video-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.live-frame { max-width: 360px; margin: 0 auto; }
+.live-frame video { aspect-ratio: 576 / 1024; }
+.live-cap { max-width: 360px; margin: 8px auto 0; }
 
 /* Programme */
 .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-m); }
@@ -1006,6 +1009,22 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">参观人次（2025 年展会）</span></div>
     <div class="stat"><b data-i18n="stat.days.n">3 天</b><span data-i18n="stat.days">试听室与现场音乐</span></div>
     <div class="stat"><b data-i18n="stat.free.n">免费</b><span data-i18n="stat.free">入场，须登记领票</span></div>
+  </div>
+</section>
+
+<section class="block" id="live">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="live.h">展会现场直击</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="live.intro">一分钟带你走进新达城展厅：试听室、讲座、艺术与唱片。</p>
+    </div>
+    <figure class="video-frame live-frame">
+      <video controls playsinline preload="none" poster="../video/live-2026-poster.webp" width="576" height="1024" aria-label="HiEnd Asia 2026 精彩视频" data-i18n-attr="aria-label:live.aria">
+        <source src="../video/live-2026.mp4" type="../video/mp4">
+      </video>
+    </figure>
+    <div class="video-cap live-cap"><span data-i18n="live.cap">HiEnd Asia 2026 · 1:03</span><span>Suntec Singapore</span></div>
   </div>
 </section>
 
