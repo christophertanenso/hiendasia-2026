@@ -568,6 +568,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .d1 { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .d1 { grid-template-columns: repeat(3, 1fr); } }
 .d1 img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+#schedule > .wrap { padding-top: var(--space-l); }
 .dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
 .dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
@@ -941,6 +942,20 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 </header>
 
 <main id="main" tabindex="-1">
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="plan.h">ตารางงาน</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="dp">
+<div class="dp-day"><h3 data-i18n="d.thu">วันพฤหัสบดีที่ 17 ธันวาคม</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>พิธีเปิด</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.fri">วันศุกร์ที่ 18 ธันวาคม</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.sat">วันเสาร์ที่ 19 ธันวาคม</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
@@ -991,20 +1006,6 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">ผู้เข้าชมในงานปี 2025</span></div>
     <div class="stat"><b data-i18n="stat.days.n">3 วัน</b><span data-i18n="stat.days">แห่งห้องฟังเสียงและดนตรีสด</span></div>
     <div class="stat"><b data-i18n="stat.free.n">ฟรี</b><span data-i18n="stat.free">เข้าชมด้วยบัตรที่ลงทะเบียน</span></div>
-  </div>
-</section>
-
-<section class="block" id="schedule">
-  <div class="wrap">
-    <div class="bh">
-      <h2 class="bh-en" data-i18n="plan.h">ตารางงาน</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dp">
-<div class="dp-day"><h3 data-i18n="d.thu">วันพฤหัสบดีที่ 17 ธันวาคม</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>พิธีเปิด</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.fri">วันศุกร์ที่ 18 ธันวาคม</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.sat">วันเสาร์ที่ 19 ธันวาคม</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li></ul></div>
-    </div>
   </div>
 </section>
 

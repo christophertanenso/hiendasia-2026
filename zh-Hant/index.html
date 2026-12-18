@@ -568,6 +568,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .d1 { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .d1 { grid-template-columns: repeat(3, 1fr); } }
 .d1 img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+#schedule > .wrap { padding-top: var(--space-l); }
 .dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
 .dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
@@ -941,6 +942,20 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 </header>
 
 <main id="main" tabindex="-1">
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="plan.h">展會日程</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="dp">
+<div class="dp-day"><h3 data-i18n="d.thu">12月17日 星期四</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>開幕儀式</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>講題</b>: Patrick Bezalel<small><span data-i18n="sched.booth">展位</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.fri">12月18日 星期五</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
+<div class="dp-day"><h3 data-i18n="d.sat">12月19日 星期六</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>講題</b>: Patrick Bezalel<small><span data-i18n="sched.booth">展位</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 312</small></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
@@ -991,20 +1006,6 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">2025 年展會參觀人次</span></div>
     <div class="stat"><b data-i18n="stat.days.n">3 天</b><span data-i18n="stat.days">沉浸聆聽與現場音樂</span></div>
     <div class="stat"><b data-i18n="stat.free.n">免費</b><span data-i18n="stat.free">入場，須登記領票</span></div>
-  </div>
-</section>
-
-<section class="block" id="schedule">
-  <div class="wrap">
-    <div class="bh">
-      <h2 class="bh-en" data-i18n="plan.h">展會日程</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dp">
-<div class="dp-day"><h3 data-i18n="d.thu">12月17日 星期四</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>開幕儀式</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>講題</b>: Patrick Bezalel<small><span data-i18n="sched.booth">展位</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.fri">12月18日 星期五</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.sat">12月19日 星期六</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>見面會</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>講題</b>: Patrick Bezalel<small><span data-i18n="sched.booth">展位</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>講題</b>: Daniel Hsu<small><span data-i18n="sched.room">房間</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>講題</b>: Richard H. Mak<small><span data-i18n="sched.room">房間</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>幸運抽獎</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>現場演奏</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">房間</span> 312</small></span></li></ul></div>
-    </div>
   </div>
 </section>
 
