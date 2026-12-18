@@ -293,6 +293,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .d1 { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .d1 { grid-template-columns: repeat(3, 1fr); } }
 .d1 img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+#schedule > .wrap { padding-top: var(--space-l); }
 .dp { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .dp { grid-template-columns: repeat(3, 1fr); } }
 .dp-day { background: #000; border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
@@ -658,6 +659,18 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 </header>
 
 <main id="main" tabindex="-1">
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="plan.h">{{plan.h}}</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="dp">
+{{DAYPLAN}}
+    </div>
+  </div>
+</section>
+
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
@@ -684,18 +697,6 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">{{stat.visits}}</span></div>
     <div class="stat"><b data-i18n="stat.days.n">{{stat.days.n}}</b><span data-i18n="stat.days">{{stat.days}}</span></div>
     <div class="stat"><b data-i18n="stat.free.n">{{stat.free.n}}</b><span data-i18n="stat.free">{{stat.free}}</span></div>
-  </div>
-</section>
-
-<section class="block" id="schedule">
-  <div class="wrap">
-    <div class="bh">
-      <h2 class="bh-en" data-i18n="plan.h">{{plan.h}}</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dp">
-{{DAYPLAN}}
-    </div>
   </div>
 </section>
 
