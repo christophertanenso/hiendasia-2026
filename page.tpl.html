@@ -632,6 +632,12 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .site-head .logo, .site-head .lang, .site-head .btn { flex: none; }
 @media not all and (min-width: 1600px) { .head-extra { display: none; } }
 @media (min-width: 1600px) { .nav { gap: 20px; } .nav a.dup { display: none; } .site-head .lang select { max-width: 9.5em; } }
+.ty-lede { font-size: 1.08rem; line-height: 1.6; max-width: 34em; margin: 18px 0 8px; }
+.ty-2027 { font-size: 1.5rem; font-weight: 700; color: var(--accent, #c6a661); margin: 10px 0 22px; }
+.ty-photo img { width: 100%; height: auto; border-radius: var(--radius-card, 10px); display: block; }
+.ty-win { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 900px; margin: 0 auto; }
+.ty-win img { width: 100%; height: auto; border-radius: var(--radius-card, 10px); display: block; }
+.d1 img { aspect-ratio: 3/2; object-fit: cover; }
 </style>
 
 <a class="skip" href="#main">{{skip}}</a>
@@ -657,49 +663,29 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     </label>
     <a class="btn btn-outline btn-sm head-extra" href="hotel.html" data-i18n="cta.hotel">{{cta.hotel}}</a>
     <a class="btn btn-outline btn-sm head-extra" href="exhibitor-login.html" data-i18n="cta.login">{{cta.login}}</a>
-    <a class="btn btn-primary btn-sm head-cta" href="register.html" data-i18n="reg.cta.short">{{reg.cta.short}}</a>
+    <a class="btn btn-primary btn-sm head-cta" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener" data-i18n="ty.head">{{ty.head}}</a>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<section class="block" id="schedule">
-  <div class="wrap">
-    <div class="bh">
-      <h2 class="bh-en" data-i18n="plan.h">{{plan.h}}</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dp">
-{{DAYPLAN}}
-    </div>
-  </div>
-</section>
-
-<section class="hero" id="top">
+<section class="hero ty-hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">{{hero.eyebrow}}</p>
-      <h1><small data-i18n="hero.kicker">{{hero.kicker}}</small><span data-i18n="hero.title">{{hero.title}}</span></h1>
+      <p class="eyebrow" data-i18n="ty.eyebrow">{{ty.eyebrow}}</p>
+      <h1><small>HiEnd Asia 2026</small><span data-i18n="ty.title">{{ty.title}}</span></h1>
       <p class="hero-tag" data-i18n="hero.tag">{{hero.tag}}</p>
       <div class="cobrand" role="img" aria-label="{{cobrand.aria}}" data-i18n-attr="aria-label:cobrand.aria"><img src="img/logo.svg" alt="" width="170" height="44"><span class="cobrand-bar"></span><img src="img/nowasia-logo.webp" alt="" width="435" height="160"></div>
       <div class="rule"></div>
-{{DATES}}
-      <p class="venue" data-i18n="venue">{{venue}}</p>
-      <p class="free"><b data-i18n="free.label">{{free.label}}</b><span data-i18n="free.hero">{{free.hero}}</span></p>
-      <a class="hero-draw" href="#luckydraw" data-i18n="hero.draw">{{hero.draw}}</a>
-{{ACTIONS}}
+      <p class="ty-lede" data-i18n="ty.lede">{{ty.lede}}</p>
+      <p class="ty-2027" data-i18n="ty.2027">{{ty.2027}}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener" data-i18n="ty.follow">{{ty.follow}}</a>
+        <a class="btn btn-outline" href="#day1" data-i18n="ty.photos">{{ty.photos}}</a>
+      </div>
     </div>
-    <div class="hero-poster">
-      <button class="poster-btn" type="button" data-zoom aria-label="{{poster.zoom}}" data-i18n-attr="aria-label:poster.zoom"><img src="{{POSTER}}" srcset="{{POSTER_SRCSET}}" sizes="{{POSTER_SIZES}}" alt="{{poster.alt}}" data-i18n-attr="alt:poster.alt" width="1242" height="1660" fetchpriority="high"></button>
-      <button class="poster-hint" type="button" data-zoom data-i18n="poster.hint">{{poster.hint}}</button>
+    <div class="hero-poster ty-photo">
+      <img src="img/thanks/hero-2223.jpg" alt="{{ty.photo.alt}}" data-i18n-attr="alt:ty.photo.alt" width="1400" height="934" fetchpriority="high">
     </div>
-  </div>
-</section>
-
-<section class="band stats" aria-label="{{stats.aria}}" data-i18n-attr="aria-label:stats.aria">
-  <div class="wrap">
-    <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">{{stat.visits}}</span></div>
-    <div class="stat"><b data-i18n="stat.days.n">{{stat.days.n}}</b><span data-i18n="stat.days">{{stat.days}}</span></div>
-    <div class="stat"><b data-i18n="stat.free.n">{{stat.free.n}}</b><span data-i18n="stat.free">{{stat.free}}</span></div>
   </div>
 </section>
 
@@ -722,16 +708,19 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block" id="day1">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="day1.h">{{day1.h}}</h2>
+      <h2 class="bh-en" data-i18n="ty.gal.h">{{ty.gal.h}}</h2>
       <div class="rule"></div>
     </div>
     <div class="d1">
-      <img src="img/day1/pro_0547_1400.jpg" alt="The lucky draw crowd on Day 1" loading="lazy" width="1400" height="934">
-      <img src="img/day1/pro_0107_1400.jpg" alt="A full talk on Day 1" loading="lazy" width="1400" height="934">
-      <img src="img/day1/pro_0440_1400.jpg" alt="Visitors digging through vinyl and CDs" loading="lazy" width="1400" height="934">
-      <img src="img/day1/pro_0164_1400.jpg" alt="Billy Ho with fans holding his LP" loading="lazy" width="1400" height="934">
-      <img src="img/day1/pro_0499_1400.jpg" alt="Visitors at the art fair" loading="lazy" width="1400" height="934">
-      <img src="img/day1/pro_0263_1400.jpg" alt="Coffee tasting at the show" loading="lazy" width="1400" height="934">
+      <img src="img/thanks/g9958.jpg" alt="A full listening room" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g9950.jpg" alt="Listeners in a demo room" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g1813.jpg" alt="A live demo" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g9556.jpg" alt="Artists with their work" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g9613.jpg" alt="Happy visitors" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g9770.jpg" alt="A talk in the lounge" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g1965.jpg" alt="Hands-on with new gear" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g1985.jpg" alt="Friends at the art gallery" loading="lazy" width="1400" height="933">
+      <img src="img/thanks/g9534.jpg" alt="The HiEnd Asia team" loading="lazy" width="1400" height="933">
     </div>
   </div>
 </section>
@@ -739,28 +728,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block band" id="luckydraw">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="ld.h">{{ld.h}}</h2>
+      <h2 class="bh-en" data-i18n="ty.win.h">{{ty.win.h}}</h2>
       <div class="rule"></div>
-      <p class="intro" data-i18n="ld.intro">{{ld.intro}}</p>
+      <p class="intro" data-i18n="ty.win.intro">{{ty.win.intro}}</p>
     </div>
-    <div class="ld">
-      <div class="ld-box">
-        <p class="ld-big" data-i18n="ld.winners">{{ld.winners}}</p>
-        <div class="ld-head" aria-hidden="true"><span data-i18n="ld.date">{{ld.date}}</span><span data-i18n="ld.time">{{ld.time}}</span><span data-i18n="ld.venue">{{ld.venue}}</span></div>
-        <ul class="ld-rows">
-{{DRAWS}}
-        </ul>
-      </div>
-      <div class="ld-terms">
-        <h3 data-i18n="ld.terms.h">{{ld.terms.h}}</h3>
-        <ul>
-          <li data-i18n="ld.t1">{{ld.t1}}</li>
-          <li data-i18n="ld.t2">{{ld.t2}}</li>
-          <li data-i18n="ld.t3">{{ld.t3}}</li>
-          <li data-i18n="ld.t4">{{ld.t4}}</li>
-        </ul>
-        <div class="btns"><a class="btn btn-primary" href="register.html">{{ICON_TICKET}}<span data-i18n="ld.cta">{{ld.cta}}</span></a></div>
-      </div>
+    <div class="ty-win">
+      <img src="img/thanks/w0641.jpg" alt="{{ty.win.alt}}" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
+      <img src="img/thanks/w0603.jpg" alt="{{ty.win.alt}}" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
+      <img src="img/thanks/w0611.jpg" alt="{{ty.win.alt}}" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
     </div>
   </div>
 </section>
@@ -937,7 +912,6 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b>Promenade</b><span data-i18n="mrt.promenade">{{mrt.promenade}}</span></li>
           <li><b>City Hall</b><span data-i18n="mrt.cityhall">{{mrt.cityhall}}</span></li>
         </ul>
-        <div class="btns"><a class="btn btn-primary" href="register.html">{{ICON_TICKET}}<span data-i18n="visit.tickets">{{visit.tickets}}</span></a></div>
         <div class="btns"><a class="btn btn-outline" href="https://maps.google.com/?q=Suntec+Singapore+Convention+%26+Exhibition+Centre" target="_blank" rel="noopener" data-i18n="visit.directions">{{visit.directions}}</a> <a class="btn btn-outline" href="{{WA_MICHELLE}}" target="_blank" rel="noopener" data-wa-contact>{{ICON_WA}}<span data-i18n="cta.wa">{{cta.wa}}</span></a></div>
 {{ACTIONS_VISIT}}
       </div>
