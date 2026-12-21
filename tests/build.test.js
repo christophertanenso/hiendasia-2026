@@ -69,12 +69,20 @@ describe('the old walk-in promise is gone', () => {
 describe('show pages', () => {
   for (const l of LANGS) {
     const html = read(dir(l) + 'index.html');
-    it(`${l}: header, hero and mobile bar link to the register page`, () => {
-      assert.match(html, /class="[^"]*head-cta[^"]*" href="register\.html"/, 'header');
-      assert.match(html, /<p class="free">[\s\S]*?<div class="btns">\s*<a class="btn btn-primary" href="register\.html"/, 'hero');
-      assert.match(html, /<div class="mbar" id="mbar">\s*<a [^>]*href="register\.html"/, 'mobile bar');
+    // After the show (from 20 Dec 2026) the home page is a thank-you page: no tickets, 2027 news goes to Instagram.
+    const IG = 'https://www.instagram.com/hiendasia.sg/';
+    it(`${l}: header, hero and mobile bar send people to Instagram for 2027 news, not to tickets`, () => {
+      assert.ok(html.includes(`class="btn btn-primary btn-sm head-cta" href="${IG}"`), 'header');
+      assert.match(html, /<p class="ty-2027"[\s\S]*?<div class="btns">\s*<a class="btn btn-primary" href="https:\/\/www\.instagram\.com\/hiendasia\.sg\/"/, 'hero');
+      assert.match(html, /<div class="mbar" id="mbar">\s*<a [^>]*href="https:\/\/www\.instagram\.com\/hiendasia\.sg\/"/, 'mobile bar');
+      assert.ok(!/href="register\.html"/.test(html), 'a link to the ticket form is left on the home page');
     });
-    it(`${l}: says a ticket is required`, () => { assert.ok(text(html).includes(i18n[l]['free.hero'])); });
+    it(`${l}: says thank you and see you in 2027, with no schedule, stats or ticket prompt`, () => {
+      const t = text(html);
+      for (const k of ['ty.title', 'ty.lede', 'ty.2027', 'ty.gal.h', 'ty.win.h', 'ty.win.intro']) assert.ok(t.includes(i18n[l][k]), k);
+      assert.ok(!html.includes('id="schedule"') && !html.includes('class="band stats"'), 'schedule or stats still on the page');
+      assert.ok(!t.includes(i18n[l]['free.hero']), 'still says a ticket is required');
+    });
     it(`${l}: its register link resolves to a page that exists`, () => { assert.ok(fs.existsSync(path.join(ROOT, dir(l), 'register.html'))); });
   }
 });
@@ -166,7 +174,7 @@ describe('lucky draw and mystery blind box', () => {
     it(`${l}: sends people to the Summit room counter and names every prize brand, in the draw section and the blind box steps`, () => {
       for (const k of ['bb.s2', 'ld.intro']) assert.ok(i18n[l][k].includes('Summit'), `${k}: ${i18n[l][k]}`);
       for (const k of ['bb.lead', 'ld.prize']) for (const b of ['iFi', 'NuPrime', 'Montaudio', 'Foundation Audio', 'Medien']) assert.ok(i18n[l][k].includes(b), `${k} ${b}`);
-      assert.ok(read(dir(l) + 'index.html').includes(i18n[l]['ld.intro']), 'page is rebuilt');
+      assert.ok(read(dir(l) + 'register.html').includes(i18n[l]['ld.intro']), 'page is rebuilt');
     });
   }
   it('the CD images exist and are small enough for phones', () => {

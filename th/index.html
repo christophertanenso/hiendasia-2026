@@ -907,6 +907,12 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .site-head .logo, .site-head .lang, .site-head .btn { flex: none; }
 @media not all and (min-width: 1600px) { .head-extra { display: none; } }
 @media (min-width: 1600px) { .nav { gap: 20px; } .nav a.dup { display: none; } .site-head .lang select { max-width: 9.5em; } }
+.ty-lede { font-size: 1.08rem; line-height: 1.6; max-width: 34em; margin: 18px 0 8px; }
+.ty-2027 { font-size: 1.5rem; font-weight: 700; color: var(--accent, #c6a661); margin: 10px 0 22px; }
+.ty-photo img { width: 100%; height: auto; border-radius: var(--radius-card, 10px); display: block; }
+.ty-win { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 900px; margin: 0 auto; }
+.ty-win img { width: 100%; height: auto; border-radius: var(--radius-card, 10px); display: block; }
+.d1 img { aspect-ratio: 3/2; object-fit: cover; }
 </style>
 </head>
 <body>
@@ -940,75 +946,29 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
     </label>
     <a class="btn btn-outline btn-sm head-extra" href="../hotel.html" data-i18n="cta.hotel">Hotel booking</a>
     <a class="btn btn-outline btn-sm head-extra" href="../exhibitor-login.html" data-i18n="cta.login">Exhibitor login</a>
-    <a class="btn btn-primary btn-sm head-cta" href="register.html" data-i18n="reg.cta.short">ลงทะเบียน</a>
+    <a class="btn btn-primary btn-sm head-cta" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener" data-i18n="ty.head">ข่าวปี 2027</a>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<section class="block" id="schedule">
-  <div class="wrap">
-    <div class="bh">
-      <h2 class="bh-en" data-i18n="plan.h">ตารางงาน</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dp">
-<div class="dp-day"><h3 data-i18n="d.thu">วันพฤหัสบดีที่ 17 ธันวาคม</h3><ul><li><span class="dp-t">9:30am</span><span class="dp-w"><b>พิธีเปิด</b><small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.fri">วันศุกร์ที่ 18 ธันวาคม</h3><ul><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 323</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">3:30–4:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 333</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li></ul></div>
-<div class="dp-day"><h3 data-i18n="d.sat">วันเสาร์ที่ 19 ธันวาคม</h3><ul><li><span class="dp-t">10–11am</span><span class="dp-w"><b>พบปะศิลปิน</b>: Lucina Yue<small>VIP Lounge</small></span></li><li><span class="dp-t">11am–12pm</span><span class="dp-w"><b>หัวข้อ</b>: Patrick Bezalel<small><span data-i18n="sched.booth">บูธ</span> C3</small></span></li><li><span class="dp-t">1–2pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 302</small></span></li><li><span class="dp-t">2–3:30pm</span><span class="dp-w"><b>หัวข้อ</b>: Daniel Hsu<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li><li><span class="dp-t">4–5pm</span><span class="dp-w"><b>หัวข้อ</b>: Richard H. Mak<small><span data-i18n="sched.room">ห้อง</span> 334</small></span></li><li><span class="dp-t">5pm</span><span class="dp-w"><b>จับรางวัล</b><small>VIP Lounge</small></span></li><li><span class="dp-t">5:30–6:30pm</span><span class="dp-w"><b>ดนตรีสด</b>: Billy Ho (EB Duet)<small><span data-i18n="sched.room">ห้อง</span> 312</small></span></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="hero" id="top">
+<section class="hero ty-hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">17 – 19 ธ.ค. 2026 · Suntec Singapore · เข้าชมฟรี</p>
-      <h1><small data-i18n="hero.kicker">2026 สิงคโปร์</small><span data-i18n="hero.title">งานแสดงเครื่องเสียงและภาพนานาชาติ Hi-End Asia</span></h1>
+      <p class="eyebrow" data-i18n="ty.eyebrow">17 – 19 ธ.ค. 2026 · Suntec Singapore</p>
+      <h1><small>HiEnd Asia 2026</small><span data-i18n="ty.title">ขอบคุณที่มาร่วมงาน</span></h1>
       <p class="hero-tag" data-i18n="hero.tag">Audio × Art</p>
       <div class="cobrand" role="img" aria-label="HiEnd Asia in partnership with NOWASIA" data-i18n-attr="aria-label:cobrand.aria"><img src="../img/logo.svg" alt="" width="170" height="44"><span class="cobrand-bar"></span><img src="../img/nowasia-logo.webp" alt="" width="435" height="160"></div>
       <div class="rule"></div>
-      <div class="dates" aria-label="เวลาเปิดงาน">
-        <span data-i18n="d.thu">วันพฤหัสบดีที่ 17 ธันวาคม</span><span data-i18n="time">10.00 – 19.00 น.</span>
-        <span data-i18n="d.fri">วันศุกร์ที่ 18 ธันวาคม</span><span data-i18n="time">10.00 – 19.00 น.</span>
-        <span data-i18n="d.sat">วันเสาร์ที่ 19 ธันวาคม</span><span data-i18n="time">10.00 – 19.00 น.</span>
-      </div>
-      <p class="venue" data-i18n="venue">Suntec Singapore · ชั้น 3 ศูนย์ประชุมและนิทรรศการซันเทค สิงคโปร์</p>
-      <p class="free"><b data-i18n="free.label">เข้าชมฟรี</b><span data-i18n="free.hero">ต้องใช้บัตรเข้างาน ลงทะเบียนครั้งเดียว เข้าได้ทุกวัน</span></p>
-      <a class="hero-draw" href="#luckydraw" data-i18n="hero.draw">ลุ้นรางวัลทุกวัน: จับรางวัลและกล่องสุ่มปริศนา</a>
+      <p class="ty-lede" data-i18n="ty.lede">ขอบคุณผู้เข้าชมทุกท่านที่มาฟัง ผู้จัดแสดงทุกรายที่จัดห้องฟัง รวมถึงศิลปิน วิทยากร และพันธมิตรทุกท่านที่มาร่วมงานกับเราที่ซันเทค เป็นความยินดีอย่างยิ่งที่ได้แบ่งปันเสียงดนตรีกับทุกท่าน</p>
+      <p class="ty-2027" data-i18n="ty.2027">พบกันใหม่ในปี 2027</p>
       <div class="btns">
-        <a class="btn btn-primary" href="register.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg><span data-i18n="reg.cta">ลงทะเบียนรับบัตรฟรี</span></a>
-        <details class="cal">
-          <summary class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="cal.add">เพิ่มในปฏิทิน</span><span class="chev" aria-hidden="true">▾</span></summary>
-          <div class="cal-menu">
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=HiEnd+Asia+2026&amp;dates=20261217T100000%2F20261217T190000&amp;ctz=Asia%2FSingapore&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D3&amp;location=Level+3%2C+Suntec+Singapore+Convention+%26+Exhibition+Centre%2C+1+Raffles+Boulevard%2C+Singapore+039593&amp;details=2026+Singapore+Hi-End+Asia+International+Audio+Visual+Show%0A%0AFree+entry.+A+ticket+is+required%3A+register+at+https%3A%2F%2Fwww.hiendasia.com%2Fregister.html.+High-end+audio+brands%2C+listening+rooms%2C+keynote+talks+and+a+live+guest+performance.+Open+10am+-+7pm+daily.+https%3A%2F%2Fwww.hiendasia.com%2F%3Futm_source%3Dcalendar%26utm_medium%3Dreferral%26utm_campaign%3Dsave_the_date" target="_blank" rel="noopener"><span data-i18n="cal.google">Google Calendar</span><small data-i18n="cal.google.note">ทุกวัน 10.00 – 19.00 น. ระหว่าง 17 – 19 ธ.ค.</small></a>
-            <a href="https://outlook.live.com/calendar/0/action/compose?subject=HiEnd+Asia+2026&amp;startdt=2026-12-17T10%3A00%3A00%2B08%3A00&amp;enddt=2026-12-19T19%3A00%3A00%2B08%3A00&amp;location=Level+3%2C+Suntec+Singapore+Convention+%26+Exhibition+Centre%2C+1+Raffles+Boulevard%2C+Singapore+039593&amp;body=2026+Singapore+Hi-End+Asia+International+Audio+Visual+Show%0A%0AFree+entry.+A+ticket+is+required%3A+register+at+https%3A%2F%2Fwww.hiendasia.com%2Fregister.html.+High-end+audio+brands%2C+listening+rooms%2C+keynote+talks+and+a+live+guest+performance.+Open+10am+-+7pm+daily.+https%3A%2F%2Fwww.hiendasia.com%2F%3Futm_source%3Dcalendar%26utm_medium%3Dreferral%26utm_campaign%3Dsave_the_date" target="_blank" rel="noopener"><span data-i18n="cal.outlook">Outlook.com</span><small data-i18n="cal.outlook.note">Outlook และ Hotmail ส่วนตัว</small></a>
-            <a href="https://outlook.office.com/calendar/0/action/compose?subject=HiEnd+Asia+2026&amp;startdt=2026-12-17T10%3A00%3A00%2B08%3A00&amp;enddt=2026-12-19T19%3A00%3A00%2B08%3A00&amp;location=Level+3%2C+Suntec+Singapore+Convention+%26+Exhibition+Centre%2C+1+Raffles+Boulevard%2C+Singapore+039593&amp;body=2026+Singapore+Hi-End+Asia+International+Audio+Visual+Show%0A%0AFree+entry.+A+ticket+is+required%3A+register+at+https%3A%2F%2Fwww.hiendasia.com%2Fregister.html.+High-end+audio+brands%2C+listening+rooms%2C+keynote+talks+and+a+live+guest+performance.+Open+10am+-+7pm+daily.+https%3A%2F%2Fwww.hiendasia.com%2F%3Futm_source%3Dcalendar%26utm_medium%3Dreferral%26utm_campaign%3Dsave_the_date" target="_blank" rel="noopener"><span data-i18n="cal.work">Outlook (ที่ทำงานหรือสถานศึกษา)</span><small data-i18n="cal.work.note">Microsoft 365</small></a>
-            <a href="../hiendasia-2026.ics"><span data-i18n="cal.ics">Apple Calendar และอื่น ๆ</span><small data-i18n="cal.ics.note">iPhone, Mac หรือแอปปฏิทินใดก็ได้ (.ics)</small></a>
-          </div>
-        </details>
-        <a class="btn btn-outline" href="https://wa.me/?text=HiEnd%20Asia%202026%20%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%94%E0%B8%87%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%20Hi-End%20Asia%20%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%84%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%8C%0A17%20%E2%80%93%2019%20%E0%B8%98.%E0%B8%84.%202026%20%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%A7%E0%B8%B1%E0%B8%99%2010.00%20%E2%80%93%2019.00%20%E0%B8%99.%0ASuntec%20Singapore%20%C2%B7%20%E0%B8%8A%E0%B8%B1%E0%B9%89%E0%B8%99%203%20%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B8%97%E0%B8%A3%E0%B8%A3%E0%B8%A8%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8B%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%84%20%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%84%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%8C%0A%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%8A%E0%B8%A1%E0%B8%9F%E0%B8%A3%E0%B8%B5%20%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%A3%0Ahttps%3A//www.hiendasia.com/th/%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Dshare" target="_blank" rel="noopener" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i18n="share.wa">แชร์ทาง WhatsApp</span></a>
-        <details class="cal wx">
-          <summary class="btn btn-outline"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4C5.1 4 2 6.6 2 9.8c0 1.8 1 3.4 2.6 4.5L4 16.5l2.5-1.3c.8.2 1.6.4 2.5.4h.4a5 5 0 0 1-.2-1.4C9.2 11 12.2 8.6 16 8.6h.3C15.6 5.9 12.6 4 9 4Zm-2.4 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.8 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/><path d="M22 14.2c0-2.7-2.7-4.8-6-4.8s-6 2.1-6 4.8 2.7 4.8 6 4.8c.7 0 1.4-.1 2-.3l2 1.1-.5-1.8c1.5-.9 2.5-2.3 2.5-3.8Zm-8-.9a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg><span data-i18n="share.wx">Share on WeChat</span></summary>
-          <div class="cal-menu wx-menu">
-            <img src="../img/wechat-qr.svg" width="168" height="168" alt="QR code for this page">
-            <p data-i18n="share.wx.scan">Scan with WeChat to share this page with friends.</p>
-            <button class="btn btn-outline btn-sm" type="button" data-copy data-copied="Link copied"><span data-i18n="share.wx.copy">Copy link</span></button>
-          </div>
-        </details>
+        <a class="btn btn-primary" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener" data-i18n="ty.follow">ติดตามเราเพื่อรับข่าวปี 2027</a>
+        <a class="btn btn-outline" href="#day1" data-i18n="ty.photos">ดูภาพ</a>
       </div>
     </div>
-    <div class="hero-poster">
-      <button class="poster-btn" type="button" data-zoom aria-label="ดูโปสเตอร์ขนาดเต็ม" data-i18n-attr="aria-label:poster.zoom"><img src="../img/000-1242.webp" srcset="../img/000-640.webp 640w, ../img/000-760.webp 760w, ../img/000-960.webp 960w, ../img/000-1242.webp 1242w" sizes="(max-width: 960px) calc(100vw - 32px), min(920px, 60vw)" alt="โปสเตอร์อย่างเป็นทางการ: งานแสดงเครื่องเสียงและภาพนานาชาติ Hi-End Asia 2026 สิงคโปร์ วันที่ 17 ถึง 19 ธันวาคม ที่ Suntec Singapore ชั้น 3" data-i18n-attr="alt:poster.alt" width="1242" height="1660" fetchpriority="high"></button>
-      <button class="poster-hint" type="button" data-zoom data-i18n="poster.hint">ดูโปสเตอร์ขนาดเต็ม</button>
+    <div class="hero-poster ty-photo">
+      <img src="../img/thanks/hero-2223.jpg" alt="ห้องฟังที่แน่นขนัดในงาน HiEnd Asia 2026" data-i18n-attr="alt:ty.photo.alt" width="1400" height="934" fetchpriority="high">
     </div>
-  </div>
-</section>
-
-<section class="band stats" aria-label="ตัวเลขของงาน" data-i18n-attr="aria-label:stats.aria">
-  <div class="wrap">
-    <div class="stat"><b>5,000+</b><span data-i18n="stat.visits">ผู้เข้าชมในงานปี 2025</span></div>
-    <div class="stat"><b data-i18n="stat.days.n">3 วัน</b><span data-i18n="stat.days">แห่งห้องฟังเสียงและดนตรีสด</span></div>
-    <div class="stat"><b data-i18n="stat.free.n">ฟรี</b><span data-i18n="stat.free">เข้าชมด้วยบัตรที่ลงทะเบียน</span></div>
   </div>
 </section>
 
@@ -1031,16 +991,19 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block" id="day1">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="day1.h">ภาพบรรยากาศวันแรก</h2>
+      <h2 class="bh-en" data-i18n="ty.gal.h">ภาพบรรยากาศ HiEnd Asia 2026</h2>
       <div class="rule"></div>
     </div>
     <div class="d1">
-      <img src="../img/day1/pro_0547_1400.jpg" alt="The lucky draw crowd on Day 1" loading="lazy" width="1400" height="934">
-      <img src="../img/day1/pro_0107_1400.jpg" alt="A full talk on Day 1" loading="lazy" width="1400" height="934">
-      <img src="../img/day1/pro_0440_1400.jpg" alt="Visitors digging through vinyl and CDs" loading="lazy" width="1400" height="934">
-      <img src="../img/day1/pro_0164_1400.jpg" alt="Billy Ho with fans holding his LP" loading="lazy" width="1400" height="934">
-      <img src="../img/day1/pro_0499_1400.jpg" alt="Visitors at the art fair" loading="lazy" width="1400" height="934">
-      <img src="../img/day1/pro_0263_1400.jpg" alt="Coffee tasting at the show" loading="lazy" width="1400" height="934">
+      <img src="../img/thanks/g9958.jpg" alt="A full listening room" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g9950.jpg" alt="Listeners in a demo room" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g1813.jpg" alt="A live demo" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g9556.jpg" alt="Artists with their work" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g9613.jpg" alt="Happy visitors" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g9770.jpg" alt="A talk in the lounge" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g1965.jpg" alt="Hands-on with new gear" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g1985.jpg" alt="Friends at the art gallery" loading="lazy" width="1400" height="933">
+      <img src="../img/thanks/g9534.jpg" alt="The HiEnd Asia team" loading="lazy" width="1400" height="933">
     </div>
   </div>
 </section>
@@ -1048,30 +1011,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 <section class="block band" id="luckydraw">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="ld.h">จับรางวัลและกล่องสุ่มปริศนา</h2>
+      <h2 class="bh-en" data-i18n="ty.win.h">ขอแสดงความยินดีกับผู้โชคดีจากการจับรางวัล</h2>
       <div class="rule"></div>
-      <p class="intro" data-i18n="ld.intro">เช็กอินที่เคาน์เตอร์จับรางวัล ชั้น 3 หน้าห้อง Summit เพื่อร่วมสนุก หนึ่งสิทธิ์ต่อคนต่อวัน</p>
+      <p class="intro" data-i18n="ty.win.intro">ผู้โชคดีวันละสามท่าน ตลอดสามวัน ขอบคุณทุกท่านที่ร่วมสนุก และขอบคุณผู้สนับสนุนที่มอบของรางวัล</p>
     </div>
-    <div class="ld">
-      <div class="ld-box">
-        <p class="ld-big" data-i18n="ld.winners">ผู้โชคดีสามรางวัลทุกวัน</p>
-        <div class="ld-head" aria-hidden="true"><span data-i18n="ld.date">วันจับรางวัล</span><span data-i18n="ld.time">เวลาจับรางวัล</span><span data-i18n="ld.venue">สถานที่</span></div>
-        <ul class="ld-rows">
-<li><span data-i18n="d.thu">วันพฤหัสบดีที่ 17 ธันวาคม</span><span>17.00 น.</span><b>VIP Lounge</b></li>
-<li><span data-i18n="d.fri">วันศุกร์ที่ 18 ธันวาคม</span><span>17.00 น.</span><b>VIP Lounge</b></li>
-<li><span data-i18n="d.sat">วันเสาร์ที่ 19 ธันวาคม</span><span>17.00 น.</span><b>VIP Lounge</b></li>
-        </ul>
-      </div>
-      <div class="ld-terms">
-        <h3 data-i18n="ld.terms.h">ข้อกำหนดและเงื่อนไข</h3>
-        <ul>
-          <li data-i18n="ld.t1">ต้องเช็กอินที่เคาน์เตอร์จับรางวัล</li>
-          <li data-i18n="ld.t2">ผู้ร่วมกิจกรรมต้องเป็นผู้เข้าชมที่ลงทะเบียนแล้ว</li>
-          <li data-i18n="ld.t3">ผู้ได้รับรางวัลต้องมาด้วยตนเองพร้อมบัตรประจำตัวที่ยังไม่หมดอายุเพื่อยืนยันตัวตน</li>
-          <li data-i18n="ld.t4">ของรางวัลมีจำนวนจำกัด</li>
-        </ul>
-        <div class="btns"><a class="btn btn-primary" href="register.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg><span data-i18n="ld.cta">รับบัตรเข้างานฟรี</span></a></div>
-      </div>
+    <div class="ty-win">
+      <img src="../img/thanks/w0641.jpg" alt="ผู้โชคดีที่มีความสุข" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
+      <img src="../img/thanks/w0603.jpg" alt="ผู้โชคดีที่มีความสุข" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
+      <img src="../img/thanks/w0611.jpg" alt="ผู้โชคดีที่มีความสุข" data-i18n-attr="alt:ty.win.alt" loading="lazy" width="800" height="1000">
     </div>
   </div>
 </section>
@@ -1383,7 +1330,6 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b>Promenade</b><span data-i18n="mrt.promenade">Circle Line หรือ Downtown Line</span></li>
           <li><b>City Hall</b><span data-i18n="mrt.cityhall">North-South Line หรือ East-West Line</span></li>
         </ul>
-        <div class="btns"><a class="btn btn-primary" href="register.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg><span data-i18n="visit.tickets">รับบัตรเข้างานฟรี</span></a></div>
         <div class="btns"><a class="btn btn-outline" href="https://maps.google.com/?q=Suntec+Singapore+Convention+%26+Exhibition+Centre" target="_blank" rel="noopener" data-i18n="visit.directions">ดูเส้นทาง</a> <a class="btn btn-outline" href="https://wa.me/6586681927?text=Hi%20Michelle%2C%20I%20have%20a%20question%20about%20HiEnd%20Asia%202026." target="_blank" rel="noopener" data-wa-contact><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i18n="cta.wa">WhatsApp Michelle</span></a></div>
       <div class="btns">
         <details class="cal">
@@ -1495,7 +1441,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 </main>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-primary btn-sm" href="register.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg><span data-i18n="reg.cta.short">ลงทะเบียน</span></a>
+  <a class="btn btn-primary btn-sm" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener"><span data-i18n="ty.head">ข่าวปี 2027</span></a>
   <a class="btn btn-outline btn-sm" href="https://maps.google.com/?q=Suntec+Singapore+Convention+%26+Exhibition+Centre" target="_blank" rel="noopener"><span data-i18n="visit.directions">ดูเส้นทาง</span></a>
 </div>
 

@@ -419,7 +419,7 @@ def render(lang, base, auto, page_url):
         </details>
       </div>'''
     mbar = f'''<div class="mbar" id="mbar">
-  <a class="btn btn-primary btn-sm" href="register.html">{ICON_TICKET}{t('reg.cta.short')}</a>
+  <a class="btn btn-primary btn-sm" href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener">{t('ty.head')}</a>
   <a class="btn btn-outline btn-sm" href="{MAPS}" target="_blank" rel="noopener">{t('visit.directions')}</a>
 </div>'''
     dates = '''      <div class="dates" aria-label="%s">
