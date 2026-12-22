@@ -642,6 +642,11 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
+.press-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 8px; }
+.press-strip img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card, 10px); display: block; }
+@media (max-width: 640px) { .press-strip { grid-template-columns: 1fr 1fr; } .press-strip img:nth-child(3) { display: none; } }
+.press-btns { justify-content: center; }
+.press-note { text-align: center; font-size: 14px; color: var(--muted); margin: 0; }
 </style>
 
 <a class="skip" href="#main">{{skip}}</a>
@@ -707,6 +712,23 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="note.p4">{{note.p4}}</p>
       <p class="ty-note-sign" data-i18n="note.sign">{{note.sign}}</p>
     </div>
+  </div>
+</section>
+
+<section class="block" id="press">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="press.h">{{press.h}}</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="press.intro">{{press.intro}}</p>
+    </div>
+    <a class="press-strip" href="recap-2026.html" aria-hidden="true" tabindex="-1">
+      <img src="img/hiav/r07.webp" alt="" width="960" height="640" loading="lazy">
+      <img src="img/hiav/r17.webp" alt="" width="960" height="640" loading="lazy">
+      <img src="img/hiav/r18.webp" alt="" width="960" height="640" loading="lazy">
+    </a>
+    <div class="btns press-btns"><a class="btn btn-primary" href="recap-2026.html" data-i18n="press.cta">{{press.cta}}</a></div>
+    <p class="press-note" data-i18n="press.note">{{press.note}}</p>
   </div>
 </section>
 

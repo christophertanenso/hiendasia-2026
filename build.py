@@ -3,6 +3,7 @@
 #   <lang>/index.html     zh-Hans, zh-Hant, id, ms, fil, th, vi, each with its text baked into the HTML
 #   register.html         free-ticket registration form (and <lang>/register.html for each language)
 #   privacy.html          privacy notice and cookie table (English)
+#   recap-2026.html       Hi-AV's 18 reports, room by room (English, zh-Hans/, zh-Hant/; copy in press/hiav-2026.json)
 #   artifact.html         the English page as a fragment for the Claude artifact preview
 # Copy lives in i18n/<lang>.json (English is the source and the fallback for any missing key).
 # Run: python build.py   (expects img/, imgs.json, i18n/ and consent.js beside it)
@@ -593,6 +594,96 @@ for lang in LANGS:
     path = os.path.join(HERE, lang_path(lang), 'register.html')
     open(path, 'w', encoding='utf-8', newline='\n').write(register_page(lang))
     written.append(os.path.relpath(path, HERE))
+
+# ---------- 2026 recap: Hi-AV's room-by-room reports ----------
+# recap-2026.html in English, Simplified and Traditional Chinese (press/hiav-2026.json). Hi-AV attended as our invited
+# media guest; each card links back to its report on hi-av.net, and the photos (img/hiav/) are used with their permission.
+RECAP = json.load(open(os.path.join(HERE, 'press', 'hiav-2026.json'), encoding='utf-8'))
+RECAP_LANGS = RECAP['langs']
+RECAP_FILE = 'recap-2026.html'
+RECAP_TPL = open(os.path.join(HERE, 'recap.tpl.html'), encoding='utf-8').read()
+
+
+def recap_page(lang):
+    global CUR
+    CUR = I18N[lang]
+    base = '' if lang == 'en' else '../'
+    url = PAGES + lang_path(lang) + RECAP_FILE
+    s = lambda k: RECAP['t'][k][lang]
+    groups = []
+    for g in ('show', 'rooms', 'art'):
+        cards = []
+        for r in (x for x in RECAP['reports'] if x['group'] == g):
+            link = RECAP['post'].replace('{id}', str(r['id']))
+            label = s('room').replace('{r}', r['room']) if r.get('room') else ''
+            cards.append(f'''      <li class="card">
+        <a href="{e(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-report="{r['n']}"><img src="img/hiav/{r['img']}.webp" alt="" width="960" height="640" loading="lazy"></a>
+        <div class="card-body">
+          {f'<span class="room">{e(label)}</span>' if label else ''}
+          <h3>{e(r['who'][lang])}</h3>
+          <p>{e(r['line'][lang])}</p>
+          <a class="read" href="{e(link)}" target="_blank" rel="noopener" data-report="{r['n']}">{e(s('read').replace('{n}', str(r['n'])))}<span class="sr"> ({e(s('newtab'))})</span></a>
+        </div>
+      </li>''')
+        groups.append(f'''    <section class="group">
+      <h2>{e(s(g))}</h2>
+      <ul class="cards">
+{chr(10).join(cards)}
+      </ul>
+    </section>''')
+    options = '\n'.join('        <option value="%s" lang="%s"%s>%s</option>' % (l, l, ' selected' if l == lang else '', LANG_NAMES[l])
+                        for l in RECAP_LANGS)
+    rep = {
+        '{{PAGE_LANG}}': lang, '{{BASE}}': base, '{{LANG_FONT}}': lang_font(lang), '{{LANG_OPTIONS}}': options,
+        '{{CONSENT_CFG}}': consent_cfg(base), '{{CONSENT_JS}}': CONSENT_JS, '{{FONT_FACES}}': FONT_FACES,
+        '{{TITLE}}': e(s('title')), '{{EYEBROW}}': e(s('eyebrow')), '{{LEAD}}': e(s('lead')), '{{DISCLOSE}}': e(s('disclose')),
+        '{{ALL}}': e(s('all')), '{{TOPIC}}': e(RECAP['topic']), '{{END}}': e(s('end')), '{{GROUPS}}': '\n'.join(groups),
+    }
+    body = RECAP_TPL
+    for key, v in rep.items():
+        body = body.replace(key, v)
+    body = re.sub(r'\{\{([a-z][\w.]*)\}\}', lambda m: e(tr(m.group(1))), body)
+    assert '{{' not in body, re.findall(r'\{\{[^}]*\}\}', body)[:5]
+    body = rebase(body, base)
+    alternates = '\n'.join('<link rel="alternate" hreflang="%s" href="%s%s%s">' % (l, PAGES, lang_path(l), RECAP_FILE) for l in RECAP_LANGS)
+    head, rest = body.split('<a class="skip"', 1)
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{e(s('meta'))}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{e(s('title'))} · HiEnd Asia">
+<meta property="og:description" content="{e(s('meta'))}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{PAGES}img/hiav/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{PAGES}{RECAP_FILE}">
+{head.strip()}
+</head>
+<body>
+<a class="skip"{rest}
+</body>
+</html>
+'''
+
+
+for lang in RECAP_LANGS:
+    path = os.path.join(HERE, lang_path(lang), RECAP_FILE)
+    open(path, 'w', encoding='utf-8', newline='\n').write(recap_page(lang))
+    written.append(os.path.relpath(path, HERE))
+# The home page's press section links to the recap; languages without one go to the English page.
+for lang in LANGS:
+    if lang not in RECAP_LANGS:
+        path = os.path.join(HERE, lang_path(lang), 'index.html')
+        doc = open(path, encoding='utf-8').read()
+        open(path, 'w', encoding='utf-8', newline='\n').write(doc.replace('href="%s"' % RECAP_FILE, 'href="../%s"' % RECAP_FILE))
 
 # ---------- Door page ----------
 # in.html is what a phone opens when its camera scans the QR code on a ticket. Visitors see their ticket number; a
