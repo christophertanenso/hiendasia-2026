@@ -166,6 +166,45 @@ MEDIA_LOGOS = [('HiFi PiG Magazine', 'hifipig', None), ('Hi-AV.net', 'hiav', Non
 
 # Keynote talk schedule (organiser, 30 Nov-1 Dec 2026): (day key, time, speaker photo id, room or None, topic key).
 # Rooms only: the site does not say which exhibitor is in which room.
+# Hi-AV.net's 18-part report on the show (Liao Fei-Sen, 16-21 Dec 2026), listed in room order on the home page.
+# (label, exhibitor, i18n key of our one-line summary, post id on hi-av.net). A label that is a number is a room;
+# any other label is an i18n key. Summaries are our own translations of his reports, used with credit and a link.
+HIAV_POST = 'https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=%d#forumpost%d'
+HIAV_THREAD = 'https://www.hi-av.net/modules/newbb/viewtopic.php?topic_id=9871'
+REPORTS = [
+    ('press.preview', 'HiEnd Asia 2026', 'press.s.preview', 10622),
+    ('plan.open', 'HiEnd Asia × NOWASIA', 'press.s.open', 10623),
+    ('300', 'Welchen Music · Jiu Kai Enterprise', 'press.s.300', 10624),
+    ('301', 'AudioLine · Cornerstone Audio', 'press.s.301', 10626),
+    ('302', 'AudioLine', 'press.s.302', 10627),
+    ('303', 'High End Research', 'press.s.303', 10628),
+    ('304', 'Medien · JYC Audio', 'press.s.304', 10629),
+    ('305', 'Optivox', 'press.s.305', 10630),
+    ('306', 'O-Bit Audio', 'press.s.306', 10631),
+    ('307', 'POINT', 'press.s.307', 10632),
+    ('312', 'MU6', 'press.s.312', 10625),
+    ('323', 'Euronics', 'press.s.323', 10633),
+    ('332', 'Kenny Audio', 'press.s.332', 10634),
+    ('333', 'Analog Playground · Nirvana Audio', 'press.s.333', 10635),
+    ('334', 'Analog Playground', 'press.s.334', 10636),
+    ('335', 'San Yuan · Ronnie', 'press.s.335', 10637),
+    ('336', 'Analog Playground', 'press.s.336', 10638),
+    ('press.art', 'NOWASIA', 'press.s.art', 10639),
+]
+
+
+def reports_html():
+    out = []
+    for label, who, what, post in REPORTS:
+        k = (t('sched.room') + ' ' + e(label)) if label.isdigit() else t(label)
+        out.append(f'''<li><a class="pr" href="{e(HIAV_POST % (post, post))}" target="_blank" rel="noopener">
+  <span class="pr-k">{k}</span>
+  <span class="pr-n">{e(who)}</span>
+  {t(what, cls='pr-b')}
+</a></li>''')
+    return '\n'.join(out)
+
+
 SCHEDULE = [
     ('d.thu', '2–3:30pm', 16, '312', 'sched.dan'),
     ('d.thu', '4–5pm', 292, 'booth:C3', 'sched.bez'),  # Patrick Bezalel talks at his own booth (organiser, 11 Dec)
@@ -450,6 +489,7 @@ def render(lang, base, auto, page_url):
         '{{MEDIA}}': '\n'.join('<li>%s</li>' % e(m) for m in MEDIA),
         '{{SPONSORS}}': sponsor_cards(SPONSORS), '{{CO_ORGS}}': sponsor_cards(CO_ORGS), '{{MAIN_ORGS}}': sponsor_cards(MAIN_ORGS), '{{HOTELS}}': sponsor_cards(HOTELS), '{{MEDIA_LOGOS}}': sponsor_cards(MEDIA_LOGOS),
         '{{DAYPLAN}}': dayplan_html(),
+        '{{REPORTS}}': reports_html(), '{{HIAV_THREAD}}': e(HIAV_THREAD),
         '{{DRAWS}}': '\n'.join(f'<li>{t(d)}<span>{e(tr("ld.hour"))}</span><b>{e(v)}</b></li>' for d, v in DRAWS),
         # The visit section has its own "Get your free tickets" button, so its button row leaves out "Register".
         '{{ACTIONS_VISIT}}': actions.replace(f'''        <a class="btn btn-primary" href="register.html">{ICON_TICKET}{t('reg.cta')}</a>\n''', '', 1),

@@ -877,7 +877,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -917,6 +917,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 </style>
 </head>
 <body>
@@ -989,6 +997,112 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="note.p3">感谢所有参展商、艺术家、画廊、国际合作伙伴、赞助商、媒体伙伴和讲者，更要感谢每一位到场的朋友。这不是我们的终点，而是迈向下一步的基石。</p>
       <p data-i18n="note.p4">祝大家圣诞快乐，新年快乐。最好的还在后头。</p>
       <p class="ty-note-sign" data-i18n="note.sign">HiEnd Asia 团队</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reports">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="press.h">展会报道</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="press.intro">台湾 Hi-AV 音响影音网的廖斐森走访了每一间试听室和艺术展区，写下共 18 篇的展会报道。点选房间即可阅读该篇报道。</p>
+    </div>
+    <ul class="press">
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10622#forumpost10622" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.preview">展前预报</span></span>
+  <span class="pr-n">HiEnd Asia 2026</span>
+  <span class="pr-b" data-i18n="press.s.preview">第四届 HiEnd Asia 展前预报：首次全面免费入场、携手 NOWASIA 艺术博览会，以及参展品牌、专题讲座与现场演奏。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10623#forumpost10623" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="plan.open">开幕仪式</span></span>
+  <span class="pr-n">HiEnd Asia × NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.open">开幕仪式不设舞台，在大厅沙发区轻松举行，主办方、箜篌演奏家 Lucina Yue（月亮）以及各画廊与艺术家依次上台分享。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10624#forumpost10624" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 300</span>
+  <span class="pr-n">Welchen Music · Jiu Kai Enterprise</span>
+  <span class="pr-b" data-i18n="press.s.300">玮秦出版社的台湾发烧 CD 与黑胶，搭配秦朝音响全新“骏8”落地音箱开声。取下一侧音箱上的魔豆音响“声音驱动器”，声音立刻松散许多。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10626#forumpost10626" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 301</span>
+  <span class="pr-n">AudioLine · Cornerstone Audio</span>
+  <span class="pr-b" data-i18n="press.s.301">大型展厅化身 TAD 旗舰展示空间：最新 TAD-R1TX 现场开声，另有三对 TAD 音箱静态展出，以及铁三角 AT-MCD1 唱头。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10627#forumpost10627" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 302</span>
+  <span class="pr-n">AudioLine</span>
+  <span class="pr-b" data-i18n="press.s.302">瑞士 Piega 四件式旗舰线声源音箱搭配全套 Nagra HD 系统。即使走到这间超大展房的最后一排，声压与高频细节也几乎没有衰减。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10628#forumpost10628" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 303</span>
+  <span class="pr-n">High End Research</span>
+  <span class="pr-b" data-i18n="press.s.303">Wilson Audio 最新旗舰 Autobiography 首次在新加坡正式开声，由 Ubiq Audio Lab 前后级驱动，动态精准迅捷，声场庞大。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10629#forumpost10629" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 304</span>
+  <span class="pr-n">Medien · JYC Audio</span>
+  <span class="pr-b" data-i18n="press.s.304">米迪安“猫头鹰”实心松木书架音箱与 JYC Audio PH-ONE 唱头放大器。第二天两间展房合二为一，小巧的 NuPrime 功放依然推得满室饱满。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10630#forumpost10630" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 305</span>
+  <span class="pr-n">Optivox</span>
+  <span class="pr-b" data-i18n="press.s.305">Optivox 以光纤在前级与后级之间传输模拟信号，搭配 TAD-GE1 音箱，背景宁静，高频通透干净。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10631#forumpost10631" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 306</span>
+  <span class="pr-n">O-Bit Audio</span>
+  <span class="pr-b" data-i18n="press.s.306">O-Bit Audio 避震脚垫用在全套 TAD Evolution 系统上，并抢先亮相两款开发中的新品：厚地毯专用铝合金底座与可调式音箱线避震架。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10632#forumpost10632" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 307</span>
+  <span class="pr-n">POINT</span>
+  <span class="pr-b" data-i18n="press.s.307">POINT 波稳特 Power Master 电源处理器直接用 YouTube 音乐示范。他形容切换后的差别，就像近视的人突然戴上眼镜。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10625#forumpost10625" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 312</span>
+  <span class="pr-n">MU6</span>
+  <span class="pr-b" data-i18n="press.s.312">全场唯一的多声道家庭影院：秦朝 7.2.4 声道系统搭配 StormAudio 与 Magnetar、170 英寸银幕，全系统采用共同数字时钟。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10633#forumpost10633" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 323</span>
+  <span class="pr-n">Euronics</span>
+  <span class="pr-b" data-i18n="press.s.323">小巧的 NuPrime Omnia 只把机内电源线换成 Sharkwire，就轻松推动不易驱动的 TAD CR1TX。现场还有 Lingke Starry M3 蓝牙音箱。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10634#forumpost10634" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 332</span>
+  <span class="pr-n">Kenny Audio</span>
+  <span class="pr-b" data-i18n="press.s.332">来自 The Adelphi 的 Kenny Audio 带来明码标价的二手名机：Kondo 电子管功放、Sonus faber Concertino G4 与 Falcon LS3/5a。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10635#forumpost10635" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 333</span>
+  <span class="pr-n">Analog Playground · Nirvana Audio</span>
+  <span class="pr-b" data-i18n="press.s.333">超凡之声 Chronos 现场实测：这款只需摆放在空间中的被动式优化器，在 Aries Cerat 与 Diesis Audio 系统上摆放两颗、再到四颗，每次都能听出明显提升。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10636#forumpost10636" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 334</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.334">来自巴厘岛的 Alexandria Audio 五角形号角音箱 Praetoria，搭配慕尼黑 Westend Audio 电子管器材，声音宽松、温暖又迅速。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10637#forumpost10637" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 335</span>
+  <span class="pr-n">San Yuan · Ronnie</span>
+  <span class="pr-b" data-i18n="press.s.335">三圆新技以四十年汽车设计经验打造 Ronnie 音箱：钻石切割造型的 Black Diamond 模块化系统，以及花卉彩绘的定制落地音箱。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10638#forumpost10638" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">房间</span> 336</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.336">AMR 全球限量 148 套的旗舰 Luna 系列，搭配 Peak Consult Dragon Legacy 音箱，这是该系列在亚洲的第二次公开演示。</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10639#forumpost10639" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.art">艺术展区</span></span>
+  <span class="pr-n">NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.art">压轴篇走访报到柜台旁的 NOWASIA 艺术展区：日光阶梯、梁至青、Patrick Bezalel，以及展出林子平与华庆作品的南蛮艺苑。</span>
+</a></li>
+    </ul>
+    <div class="press-foot">
+      <a class="btn btn-outline" href="https://www.hi-av.net/modules/newbb/viewtopic.php?topic_id=9871" target="_blank" rel="noopener" data-i18n="press.all">在 Hi-AV.net 阅读完整报道</a>
+      <p class="figcap" data-i18n="press.note">以上摘要由本站整理。完整报道以繁体中文撰写，可使用浏览器的翻译功能阅读。</p>
     </div>
   </div>
 </section>
@@ -1095,7 +1209,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">Nanman Art</b><img class="art-logo" src="../img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">艺术画廊，位置待公布。</span></li>
           <li><b data-i18n="art.zq.h">梁至青</b><img class="art-logo" src="../img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">画家。NOWASIA 艺术创作讲座：有关梁至青之绘画生命脉络陈述。时间待公布。</span></li>
           <li><b data-i18n="art.kc.h">Kenny Chua</b><img class="art-img art-sketch" src="../img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">艺术家，位置待公布。</span></li>
-          <li><b data-i18n="art.ss.h">Sunlit Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">艺术家 Chiayi 的艺术工作室，位置待公布。</span></li>
+          <li><b data-i18n="art.ss.h">Sunlight Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">艺术家 Chiayi 的艺术工作室，位置待公布。</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="../img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">Find the art on the floor plan</a></div>

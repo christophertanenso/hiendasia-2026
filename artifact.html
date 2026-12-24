@@ -848,7 +848,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -888,6 +888,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -959,6 +967,112 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="note.p3">Thank you to our exhibitors, artists, galleries, international partners, sponsors, media partners and speakers, and most of all to everyone who came. This is not our finish line. It is the foundation for what comes next.</p>
       <p data-i18n="note.p4">Merry Christmas and a happy New Year. The best is yet to come.</p>
       <p class="ty-note-sign" data-i18n="note.sign">The HiEnd Asia team</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reports">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="press.h">Show reports</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="press.intro">Liao Fei-Sen of Hi-AV.net, Taiwan, visited every listening room and the art zone, and wrote an 18-part report on the show. Pick a room to read his report.</p>
+    </div>
+    <ul class="press">
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10622#forumpost10622" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.preview">Show preview</span></span>
+  <span class="pr-n">HiEnd Asia 2026</span>
+  <span class="pr-b" data-i18n="press.s.preview">What to expect at the fourth HiEnd Asia: free entry for the first time, the tie-up with NOWASIA, the brands, the talks and the live music.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10623#forumpost10623" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="plan.open">Opening ceremony</span></span>
+  <span class="pr-n">HiEnd Asia × NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.open">A relaxed opening on sofas in the hall instead of a stage, with the organisers, konghou player Lucina Yue, and the galleries and artists.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10624#forumpost10624" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 300</span>
+  <span class="pr-n">Welchen Music · Jiu Kai Enterprise</span>
+  <span class="pr-b" data-i18n="press.s.300">Taiwanese CDs and vinyl from Welchen Music beside Qin Audio&#x27;s new Steed 8 floorstanders. Lifting a Modou Audio Sound Booster off one speaker made the sound noticeably looser.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10626#forumpost10626" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 301</span>
+  <span class="pr-n">AudioLine · Cornerstone Audio</span>
+  <span class="pr-b" data-i18n="press.s.301">A large hall turned into a TAD flagship room: the new TAD-R1TX playing, three more TAD pairs on show, and Audio-Technica&#x27;s AT-MCD1 cartridge.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10627#forumpost10627" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 302</span>
+  <span class="pr-n">AudioLine</span>
+  <span class="pr-b" data-i18n="press.s.302">Piega&#x27;s four-piece flagship line-source speakers with a full Nagra HD system. Even in the back row of this very large room, level and treble detail barely dropped.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10628#forumpost10628" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 303</span>
+  <span class="pr-n">High End Research</span>
+  <span class="pr-b" data-i18n="press.s.303">Wilson Audio&#x27;s new flagship, the Autobiography, in its first full demo in Singapore, driven by Ubiq Audio Lab: precise, very fast dynamics and a huge soundstage.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10629#forumpost10629" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 304</span>
+  <span class="pr-n">Medien · JYC Audio</span>
+  <span class="pr-b" data-i18n="press.s.304">Medien&#x27;s solid-pine bookshelf speakers and JYC Audio&#x27;s PH-ONE phono stage. On day two the two half-rooms became one, and a small NuPrime amp still filled it.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10630#forumpost10630" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 305</span>
+  <span class="pr-n">Optivox</span>
+  <span class="pr-b" data-i18n="press.s.305">Optivox carries the analogue signal from preamp to power amps over optical fibre, here with TAD-GE1 speakers: a very quiet background and clean, open treble.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10631#forumpost10631" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 306</span>
+  <span class="pr-n">O-Bit Audio</span>
+  <span class="pr-b" data-i18n="press.s.306">O-Bit Audio&#x27;s isolation feet under a full TAD Evolution system, plus two prototypes: an aluminium base for thick carpet and a tunable speaker-cable support.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10632#forumpost10632" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 307</span>
+  <span class="pr-n">POINT</span>
+  <span class="pr-b" data-i18n="press.s.307">POINT&#x27;s Power Master power conditioner, demonstrated with YouTube music. Switching it in was like putting on glasses, he writes.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10625#forumpost10625" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 312</span>
+  <span class="pr-n">MU6</span>
+  <span class="pr-b" data-i18n="press.s.312">The show&#x27;s only multichannel home theatre: a Qin Audio 7.2.4 system with StormAudio and Magnetar, a 170-inch screen, and one common master clock for the whole system.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10633#forumpost10633" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 323</span>
+  <span class="pr-n">Euronics</span>
+  <span class="pr-b" data-i18n="press.s.323">A small NuPrime Omnia, with only its internal power cable changed to Sharkwire, drives TAD&#x27;s demanding CR1TX with ease. Also here: the Lingke Starry M3 Bluetooth speaker.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10634#forumpost10634" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 332</span>
+  <span class="pr-n">Kenny Audio</span>
+  <span class="pr-b" data-i18n="press.s.332">Kenny Audio of The Adelphi brings pre-owned classics with handwritten price tags: a Kondo tube amplifier, Sonus faber Concertino G4 and Falcon LS3/5a.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10635#forumpost10635" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 333</span>
+  <span class="pr-n">Analog Playground · Nirvana Audio</span>
+  <span class="pr-b" data-i18n="press.s.333">A live test of Nirvana Audio&#x27;s Chronos, a passive device you simply place in the room, on an Aries Cerat and Diesis Audio system: a clear step up with two, then four.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10636#forumpost10636" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 334</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.334">Alexandria Audio&#x27;s five-sided Praetoria horn speakers from Bali with Westend Audio tube electronics from Munich: relaxed, warm and quick.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10637#forumpost10637" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 335</span>
+  <span class="pr-n">San Yuan · Ronnie</span>
+  <span class="pr-b" data-i18n="press.s.335">San Yuan brings forty years of car design to its Ronnie speakers: the diamond-cut Black Diamond modular system and flower-painted custom floorstanders.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10638#forumpost10638" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Room</span> 336</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.336">AMR&#x27;s limited flagship Luna series, 148 sets worldwide, with Peak Consult Dragon Legacy speakers, in its second public demo in Asia.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10639#forumpost10639" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.art">Art zone</span></span>
+  <span class="pr-n">NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.art">The last part walks the NOWASIA art zone beside registration: Sunlight Stair Art Studio, Zhi-Qing Liang, Patrick Bezalel, and Nanman Art with Lim Tze Peng and Hua Qing.</span>
+</a></li>
+    </ul>
+    <div class="press-foot">
+      <a class="btn btn-outline" href="https://www.hi-av.net/modules/newbb/viewtopic.php?topic_id=9871" target="_blank" rel="noopener" data-i18n="press.all">Read the full report on Hi-AV.net</a>
+      <p class="figcap" data-i18n="press.note">Summaries are our own translations. The full reports are in Traditional Chinese, and your browser can translate them.</p>
     </div>
   </div>
 </section>
@@ -1065,7 +1179,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">Nanman Art</b><img class="art-logo" src="img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">Art gallery. Location to be announced.</span></li>
           <li><b data-i18n="art.zq.h">Zhi-Qing Liang</b><img class="art-logo" src="img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">Painter. Artist talk on his life and journey in painting, presented by NOWASIA. Times to be announced.</span></li>
           <li><b data-i18n="art.kc.h">Kenny Chua</b><img class="art-img art-sketch" src="img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">Artist. Location to be announced.</span></li>
-          <li><b data-i18n="art.ss.h">Sunlit Stair Art Studio</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Art studio of the artist Chiayi. Location to be announced.</span></li>
+          <li><b data-i18n="art.ss.h">Sunlight Stair Art Studio</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Art studio of the artist Chiayi. Location to be announced.</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">Find the art on the floor plan</a></div>
