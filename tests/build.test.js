@@ -301,3 +301,29 @@ describe('entrance sign', () => {
     assert.ok(fs.existsSync(path.join(ROOT, 'signage/register.html')) && fs.existsSync(path.join(ROOT, 'signage/qr/register.svg')));
   });
 });
+
+describe('past-show pages (/2023/ and /2024/)', () => {
+  for (const y of ['2023', '2024']) {
+    const page = read(`${y}/index.html`);
+    const css = read(`${y}/style.css`);
+    it(`${y}: every local file it uses exists`, () => {
+      const refs = [...page.matchAll(/(?:src|href)="(a\/[^"#]+)"/g), ...(page + css).matchAll(/url\((a\/[^)]+)\)/g)].map(m => m[1]);
+      assert.ok(refs.length > 50);
+      for (const r of refs) assert.ok(fs.existsSync(path.join(ROOT, y, r)), `${y}/${r} is missing`);
+    });
+    it(`${y}: every same-page link has a target`, () => {
+      for (const [, id] of page.matchAll(/<a [^>]*href="#([^"]+)"/g)) assert.ok(page.includes(`id="${id}"`), `#${id}`);
+    });
+    it(`${y}: no redirect, tracker or old host`, () => {
+      assert.doesNotMatch(page + css, /http-equiv="refresh"|location\.(href|replace)|googletagmanager|clarity\.ms|parastorage|wixstatic|2023\.hiendasia\.com/);
+    });
+    it(`${y}: canonical, sitemap, home timeline and footer point at it`, () => {
+      assert.ok(page.includes(`<link rel="canonical" href="https://www.hiendasia.com/${y}/">`));
+      assert.ok(read('sitemap.xml').includes(`https://www.hiendasia.com/${y}/`));
+      for (const l of LANGS) assert.equal(read(dir(l) + 'index.html').split(`href="${l === 'en' ? '' : '../'}${y}/"`).length - 1, 2, l);
+    });
+    it(`${y}: structured data parses`, () => {
+      for (const [, j] of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j);
+    });
+  }
+});

@@ -453,6 +453,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .timeline li.now::before { box-shadow: 0 0 0 5px rgba(198,166,97,.25); }
 .t-year { font: 700 40px/1 var(--font-display); color: var(--heading); font-variant-numeric: tabular-nums; }
 .t-place { font-weight: 700; color: var(--body); }
+.t-link { margin: 6px 0 18px; font-size: 14px; font-weight: 700; color: var(--heading); text-underline-offset: 3px; }
 .t-note { font-size: 14px; color: var(--muted); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-l); }
 .story p { margin: 0 0 14px; }
@@ -572,6 +573,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .foot-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 160px; text-decoration: none; color: var(--muted); font-size: 13px; line-height: 1.4; text-align: center; }
 .foot-qr img { width: 160px; height: 160px; border-radius: 12px; background: #fff; }
 .foot-qr:hover { color: var(--heading); }
+.foot-past { padding-top: 8px; }
+.foot-past a { color: inherit; text-underline-offset: 3px; }
+.foot-past a:hover, .foot-past a:focus-visible { color: var(--heading); }
 .foot-contact .social { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 8px; }
 .copy { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .copy .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -602,7 +606,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -642,11 +646,15 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
-.press-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 8px; }
-.press-strip img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card, 10px); display: block; }
-@media (max-width: 640px) { .press-strip { grid-template-columns: 1fr 1fr; } .press-strip img:nth-child(3) { display: none; } }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 .press-btns { justify-content: center; }
-.press-note { text-align: center; font-size: 14px; color: var(--muted); margin: 0; }
 </style>
 
 <a class="skip" href="#main">{{skip}}</a>
@@ -715,20 +723,24 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
   </div>
 </section>
 
-<section class="block" id="press">
+<section class="block" id="reports">
   <div class="wrap">
     <div class="bh">
       <h2 class="bh-en" data-i18n="press.h">{{press.h}}</h2>
       <div class="rule"></div>
       <p class="intro" data-i18n="press.intro">{{press.intro}}</p>
     </div>
-    <a class="press-strip" href="recap-2026.html" aria-hidden="true" tabindex="-1">
-      <img src="img/hiav/r07.webp" alt="" width="960" height="640" loading="lazy">
-      <img src="img/hiav/r17.webp" alt="" width="960" height="640" loading="lazy">
-      <img src="img/hiav/r18.webp" alt="" width="960" height="640" loading="lazy">
-    </a>
-    <div class="btns press-btns"><a class="btn btn-primary" href="recap-2026.html" data-i18n="press.cta">{{press.cta}}</a></div>
-    <p class="press-note" data-i18n="press.note">{{press.note}}</p>
+    <ul class="press">
+{{REPORTS}}
+    </ul>
+    <div class="press-foot">
+      <div class="btns press-btns">
+        <a class="btn btn-primary" href="recap-2026.html" data-i18n="press.recap">{{press.recap}}</a>
+        <a class="btn btn-outline" href="{{HIAV_THREAD}}" target="_blank" rel="noopener" data-i18n="press.all">{{press.all}}</a>
+      </div>
+      <p class="figcap" data-i18n="press.guest">{{press.guest}}</p>
+      <p class="figcap" data-i18n="press.note">{{press.note}}</p>
+    </div>
   </div>
 </section>
 
@@ -834,7 +846,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">{{art.nm.h}}</b><img class="art-logo" src="img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">{{art.nm}}</span></li>
           <li><b data-i18n="art.zq.h">{{art.zq.h}}</b><img class="art-logo" src="img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">{{art.zq}}</span></li>
           <li><b data-i18n="art.kc.h">{{art.kc.h}}</b><img class="art-img art-sketch" src="img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">{{art.kc}}</span></li>
-          <li><b data-i18n="art.ss.h">{{art.ss.h}}</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">{{art.ss}}</span></li>
+          <li><b data-i18n="art.ss.h">{{art.ss.h}}</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">{{art.ss}}</span></li>
           <li><b data-i18n="art.p3.h">{{art.p3.h}}</b><img class="art-img" src="img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">{{art.p3.collab}}</small><span data-i18n="art.p3">{{art.p3}}</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">{{art.p3.link}}</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">{{art.cta}}</a></div>
@@ -905,8 +917,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <div class="rule"></div>
     </div>
     <ol class="timeline">
-      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">{{tl.2023}}</span></li>
-      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">{{tl.2024}}</span></li>
+      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">{{tl.2023}}</span><a class="t-link" href="2023/" data-i18n="tl.see.2023">{{tl.see.2023}}</a></li>
+      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">{{tl.2024}}</span><a class="t-link" href="2024/" data-i18n="tl.see.2024">{{tl.see.2024}}</a></li>
       <li><span class="t-year">2025</span><span class="t-place">Suntec Singapore</span><span class="t-note" data-i18n="tl.2025">{{tl.2025}}</span></li>
       <li class="now"><span class="t-year">2026</span><span class="t-place" data-i18n="tl.2026.place">{{tl.2026.place}}</span><span class="t-note" data-i18n="tl.2026">{{tl.2026}}</span></li>
     </ol>
@@ -1030,6 +1042,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <span>1093 Lower Delta Road #02-09, Singapore 169204</span>
       <a href="{{WA_MICHELLE}}" target="_blank" rel="noopener">+65 8668 1927</a>
       <a href="mailto:michelle@hiendasia.com">michelle@hiendasia.com</a>
+      <div class="foot-past"><span data-i18n="foot.past">{{foot.past}}</span>: <a href="2023/">2023</a> · <a href="2024/">2024</a></div>
       <div class="social">
         <a href="https://www.facebook.com/hiendasia.sg/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener">Instagram</a>

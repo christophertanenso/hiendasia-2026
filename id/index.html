@@ -726,6 +726,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .timeline li.now::before { box-shadow: 0 0 0 5px rgba(198,166,97,.25); }
 .t-year { font: 700 40px/1 var(--font-display); color: var(--heading); font-variant-numeric: tabular-nums; }
 .t-place { font-weight: 700; color: var(--body); }
+.t-link { margin: 6px 0 18px; font-size: 14px; font-weight: 700; color: var(--heading); text-underline-offset: 3px; }
 .t-note { font-size: 14px; color: var(--muted); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-l); }
 .story p { margin: 0 0 14px; }
@@ -845,6 +846,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .foot-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 160px; text-decoration: none; color: var(--muted); font-size: 13px; line-height: 1.4; text-align: center; }
 .foot-qr img { width: 160px; height: 160px; border-radius: 12px; background: #fff; }
 .foot-qr:hover { color: var(--heading); }
+.foot-past { padding-top: 8px; }
+.foot-past a { color: inherit; text-underline-offset: 3px; }
+.foot-past a:hover, .foot-past a:focus-visible { color: var(--heading); }
 .foot-contact .social { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 8px; }
 .copy { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .copy .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -875,7 +879,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -915,11 +919,15 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
-.press-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 8px; }
-.press-strip img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card, 10px); display: block; }
-@media (max-width: 640px) { .press-strip { grid-template-columns: 1fr 1fr; } .press-strip img:nth-child(3) { display: none; } }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 .press-btns { justify-content: center; }
-.press-note { text-align: center; font-size: 14px; color: var(--muted); margin: 0; }
 </style>
 </head>
 <body>
@@ -996,20 +1004,113 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
   </div>
 </section>
 
-<section class="block" id="press">
+<section class="block" id="reports">
   <div class="wrap">
     <div class="bh">
-      <h2 class="bh-en" data-i18n="press.h">Liputan media</h2>
+      <h2 class="bh-en" data-i18n="press.h">Liputan pameran</h2>
       <div class="rule"></div>
-      <p class="intro" data-i18n="press.intro">Hi-AV.net, majalah audio dari Taiwan, meliput pembukaan, ke-15 ruang dengar, dan zona seni. 18 laporan dalam satu halaman (bahasa Inggris).</p>
+      <p class="intro" data-i18n="press.intro">Liao Fei-Sen dari Hi-AV.net, Taiwan, mengunjungi setiap ruang dengar dan zona seni, lalu menulis laporan pameran dalam 18 bagian. Pilih ruang untuk membaca laporannya.</p>
     </div>
-    <a class="press-strip" href="../recap-2026.html" aria-hidden="true" tabindex="-1">
-      <img src="../img/hiav/r07.webp" alt="" width="960" height="640" loading="lazy">
-      <img src="../img/hiav/r17.webp" alt="" width="960" height="640" loading="lazy">
-      <img src="../img/hiav/r18.webp" alt="" width="960" height="640" loading="lazy">
-    </a>
-    <div class="btns press-btns"><a class="btn btn-primary" href="../recap-2026.html" data-i18n="press.cta">2026, ruang demi ruang</a></div>
-    <p class="press-note" data-i18n="press.note">Hi-AV hadir sebagai tamu media undangan kami.</p>
+    <ul class="press">
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10622#forumpost10622" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.preview">Pratinjau pameran</span></span>
+  <span class="pr-n">HiEnd Asia 2026</span>
+  <span class="pr-b" data-i18n="press.s.preview">Yang bisa diharapkan dari HiEnd Asia keempat: masuk gratis untuk pertama kalinya, kerja sama dengan NOWASIA, deretan merek, sesi bincang, dan musik live.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10623#forumpost10623" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="plan.open">Upacara pembukaan</span></span>
+  <span class="pr-n">HiEnd Asia × NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.open">Pembukaan santai di sofa di aula, bukan di panggung, bersama penyelenggara, pemain konghou Lucina Yue, serta para galeri dan seniman.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10624#forumpost10624" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 300</span>
+  <span class="pr-n">Welchen Music · Jiu Kai Enterprise</span>
+  <span class="pr-b" data-i18n="press.s.300">CD dan piringan hitam Taiwan dari Welchen Music, di samping speaker lantai baru Qin Audio, Steed 8. Saat Sound Booster Modou Audio diangkat dari satu speaker, suaranya langsung terasa lebih longgar.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10626#forumpost10626" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 301</span>
+  <span class="pr-n">AudioLine · Cornerstone Audio</span>
+  <span class="pr-b" data-i18n="press.s.301">Aula besar yang menjadi ruang unggulan TAD: TAD-R1TX terbaru diputar, tiga pasang speaker TAD lain dipajang, juga cartridge AT-MCD1 dari Audio-Technica.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10627#forumpost10627" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 302</span>
+  <span class="pr-n">AudioLine</span>
+  <span class="pr-b" data-i18n="press.s.302">Speaker line-source unggulan empat bagian dari Piega dengan sistem Nagra HD lengkap. Bahkan di baris paling belakang ruang yang sangat besar ini, tingkat suara dan detail nada tinggi nyaris tidak berkurang.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10628#forumpost10628" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 303</span>
+  <span class="pr-n">High End Research</span>
+  <span class="pr-b" data-i18n="press.s.303">Speaker unggulan baru Wilson Audio, Autobiography, dalam demo penuh pertamanya di Singapura, digerakkan Ubiq Audio Lab: dinamika presisi dan sangat cepat, dengan panggung suara yang luas.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10629#forumpost10629" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 304</span>
+  <span class="pr-n">Medien · JYC Audio</span>
+  <span class="pr-b" data-i18n="press.s.304">Speaker rak dari kayu pinus solid buatan Medien dan phono stage PH-ONE dari JYC Audio. Pada hari kedua dua ruang digabung, dan amplifier NuPrime yang mungil tetap mampu mengisinya.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10630#forumpost10630" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 305</span>
+  <span class="pr-n">Optivox</span>
+  <span class="pr-b" data-i18n="press.s.305">Optivox mengirim sinyal analog dari preamp ke power amp lewat serat optik, di sini dengan speaker TAD-GE1: latar yang sangat hening dan nada tinggi yang bersih dan terbuka.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10631#forumpost10631" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 306</span>
+  <span class="pr-n">O-Bit Audio</span>
+  <span class="pr-b" data-i18n="press.s.306">Kaki peredam getaran O-Bit Audio di bawah sistem TAD Evolution lengkap, plus dua purwarupa: alas aluminium untuk karpet tebal dan penyangga kabel speaker yang bisa disetel.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10632#forumpost10632" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 307</span>
+  <span class="pr-n">POINT</span>
+  <span class="pr-b" data-i18n="press.s.307">Power Master, pengondisi daya dari POINT, didemokan dengan musik dari YouTube. Menurutnya, perbedaannya seperti baru memakai kacamata.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10625#forumpost10625" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 312</span>
+  <span class="pr-n">MU6</span>
+  <span class="pr-b" data-i18n="press.s.312">Satu-satunya home theater multikanal di pameran: sistem Qin Audio 7.2.4 dengan StormAudio dan Magnetar, layar 170 inci, dan satu master clock bersama untuk seluruh sistem.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10633#forumpost10633" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 323</span>
+  <span class="pr-n">Euronics</span>
+  <span class="pr-b" data-i18n="press.s.323">NuPrime Omnia yang mungil, hanya dengan kabel daya internal diganti Sharkwire, menggerakkan TAD CR1TX yang sulit digerakkan dengan mudah. Ada juga speaker Bluetooth Lingke Starry M3.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10634#forumpost10634" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 332</span>
+  <span class="pr-n">Kenny Audio</span>
+  <span class="pr-b" data-i18n="press.s.332">Kenny Audio dari The Adelphi membawa perangkat klasik bekas dengan label harga tulisan tangan: amplifier tabung Kondo, Sonus faber Concertino G4, dan Falcon LS3/5a.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10635#forumpost10635" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 333</span>
+  <span class="pr-n">Analog Playground · Nirvana Audio</span>
+  <span class="pr-b" data-i18n="press.s.333">Uji langsung Chronos dari Nirvana Audio, perangkat pasif yang cukup diletakkan di ruangan, pada sistem Aries Cerat dan Diesis Audio: peningkatan jelas dengan dua unit, lalu empat.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10636#forumpost10636" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 334</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.334">Speaker horn bersegi lima Praetoria dari Alexandria Audio, Bali, dengan elektronik tabung Westend Audio dari München: suaranya lega, hangat, dan cepat.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10637#forumpost10637" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 335</span>
+  <span class="pr-n">San Yuan · Ronnie</span>
+  <span class="pr-b" data-i18n="press.s.335">San Yuan membawa empat puluh tahun pengalaman desain mobil ke speaker Ronnie: sistem modular Black Diamond berpotongan berlian dan speaker lantai kustom berlukis bunga.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10638#forumpost10638" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Ruang</span> 336</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.336">Seri Luna, unggulan edisi terbatas AMR dengan 148 set di seluruh dunia, bersama speaker Peak Consult Dragon Legacy, dalam demo publik keduanya di Asia.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10639#forumpost10639" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.art">Zona seni</span></span>
+  <span class="pr-n">NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.art">Bagian terakhir menyusuri zona seni NOWASIA di samping meja registrasi: Sunlight Stair Art Studio, Zhi-Qing Liang, Patrick Bezalel, serta Nanman Art dengan karya Lim Tze Peng dan Hua Qing.</span>
+</a></li>
+    </ul>
+    <div class="press-foot">
+      <div class="btns press-btns">
+        <a class="btn btn-primary" href="../recap-2026.html" data-i18n="press.recap">2026, ruang demi ruang</a>
+        <a class="btn btn-outline" href="https://www.hi-av.net/modules/newbb/viewtopic.php?topic_id=9871" target="_blank" rel="noopener" data-i18n="press.all">Baca laporan lengkap di Hi-AV.net</a>
+      </div>
+      <p class="figcap" data-i18n="press.guest">Hi-AV hadir sebagai tamu media undangan kami.</p>
+      <p class="figcap" data-i18n="press.note">Ringkasan ini terjemahan kami sendiri. Laporan lengkapnya ditulis dalam bahasa Mandarin Tradisional, dan browser Anda dapat menerjemahkannya.</p>
+    </div>
   </div>
 </section>
 
@@ -1115,7 +1216,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">Nanman Art</b><img class="art-logo" src="../img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">Galeri seni. Lokasi akan diumumkan.</span></li>
           <li><b data-i18n="art.zq.h">Zhi-Qing Liang</b><img class="art-logo" src="../img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">Pelukis. Artist talk tentang perjalanan hidupnya dalam melukis, oleh NOWASIA. Jadwal akan diumumkan.</span></li>
           <li><b data-i18n="art.kc.h">Kenny Chua</b><img class="art-img art-sketch" src="../img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">Seniman. Lokasi akan diumumkan.</span></li>
-          <li><b data-i18n="art.ss.h">Sunlit Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Studio seni milik seniman Chiayi. Lokasi akan diumumkan.</span></li>
+          <li><b data-i18n="art.ss.h">Sunlight Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Studio seni milik seniman Chiayi. Lokasi akan diumumkan.</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="../img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">Find the art on the floor plan</a></div>
@@ -1317,8 +1418,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <div class="rule"></div>
     </div>
     <ol class="timeline">
-      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">Edisi perdana · 6.000 kunjungan</span></li>
-      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">Pameran lebih luas · 8.000+ pengunjung</span></li>
+      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">Edisi perdana · 6.000 kunjungan</span><a class="t-link" href="../2023/" data-i18n="tl.see.2023">Lihat pameran 2023</a></li>
+      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">Pameran lebih luas · 8.000+ pengunjung</span><a class="t-link" href="../2024/" data-i18n="tl.see.2024">Lihat pameran 2024</a></li>
       <li><span class="t-year">2025</span><span class="t-place">Suntec Singapore</span><span class="t-note" data-i18n="tl.2025">Edisi pertama di gedung konvensi kelas dunia</span></li>
       <li class="now"><span class="t-year">2026</span><span class="t-place" data-i18n="tl.2026.place">Suntec Singapore, Lantai 3</span><span class="t-note" data-i18n="tl.2026">17 – 19 Desember</span></li>
     </ol>
@@ -1503,6 +1604,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <span>1093 Lower Delta Road #02-09, Singapore 169204</span>
       <a href="https://wa.me/6586681927?text=Hi%20Michelle%2C%20I%20have%20a%20question%20about%20HiEnd%20Asia%202026." target="_blank" rel="noopener">+65 8668 1927</a>
       <a href="mailto:michelle@hiendasia.com">michelle@hiendasia.com</a>
+      <div class="foot-past"><span data-i18n="foot.past">Pameran sebelumnya</span>: <a href="../2023/">2023</a> · <a href="../2024/">2024</a></div>
       <div class="social">
         <a href="https://www.facebook.com/hiendasia.sg/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener">Instagram</a>
