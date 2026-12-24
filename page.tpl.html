@@ -602,7 +602,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -642,6 +642,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 </style>
 
 <a class="skip" href="#main">{{skip}}</a>
@@ -706,6 +714,23 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="note.p3">{{note.p3}}</p>
       <p data-i18n="note.p4">{{note.p4}}</p>
       <p class="ty-note-sign" data-i18n="note.sign">{{note.sign}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reports">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="press.h">{{press.h}}</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="press.intro">{{press.intro}}</p>
+    </div>
+    <ul class="press">
+{{REPORTS}}
+    </ul>
+    <div class="press-foot">
+      <a class="btn btn-outline" href="{{HIAV_THREAD}}" target="_blank" rel="noopener" data-i18n="press.all">{{press.all}}</a>
+      <p class="figcap" data-i18n="press.note">{{press.note}}</p>
     </div>
   </div>
 </section>
@@ -812,7 +837,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">{{art.nm.h}}</b><img class="art-logo" src="img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">{{art.nm}}</span></li>
           <li><b data-i18n="art.zq.h">{{art.zq.h}}</b><img class="art-logo" src="img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">{{art.zq}}</span></li>
           <li><b data-i18n="art.kc.h">{{art.kc.h}}</b><img class="art-img art-sketch" src="img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">{{art.kc}}</span></li>
-          <li><b data-i18n="art.ss.h">{{art.ss.h}}</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">{{art.ss}}</span></li>
+          <li><b data-i18n="art.ss.h">{{art.ss.h}}</b><img class="art-logo" src="img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">{{art.ss}}</span></li>
           <li><b data-i18n="art.p3.h">{{art.p3.h}}</b><img class="art-img" src="img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">{{art.p3.collab}}</small><span data-i18n="art.p3">{{art.p3}}</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">{{art.p3.link}}</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">{{art.cta}}</a></div>

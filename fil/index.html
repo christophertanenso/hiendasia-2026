@@ -875,7 +875,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 :root[lang="zh-Hans"] { --font-display: Arimo, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-body: "Open Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root[lang="zh-Hant"] { --font-display: Arimo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-body: "Open Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
 :root[lang="th"] { --font-display: Arimo, "Noto Sans Thai", Tahoma, sans-serif; --font-body: "Open Sans", "Noto Sans Thai", Tahoma, sans-serif; }
-:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand) { letter-spacing: .02em; }
+:root:is([lang^="zh"], [lang="th"]) :is(.nav, .btn, .badge, .eyebrow, .sub-h, .tbc, .free b, .partners h3, .legend b, .bh-en, .rep-brand, .pr-k) { letter-spacing: .02em; }
 :root[lang="th"] body { line-height: 1.8; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line);
@@ -915,6 +915,14 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .ty-note p { margin: 0 0 16px; }
 .ty-note-lead { font-size: 1.3rem; font-weight: 700; color: var(--accent, #c6a661); }
 .ty-note-sign { font-style: italic; margin-top: 22px; }
+.press { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.pr { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; background: #000; border: 1px solid var(--line); border-radius: 12px; color: var(--body); text-decoration: none; }
+.pr:hover { border-color: var(--accent); color: var(--body); }
+.pr-k { font: 700 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pr-n { font: 700 18px/1.3 var(--font-display); color: var(--heading); }
+.pr-b { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.press-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.press-foot .figcap { margin: 0; }
 </style>
 </head>
 <body>
@@ -987,6 +995,112 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <p data-i18n="note.p3">Salamat sa aming mga exhibitor, artist, gallery, international partner, sponsor, media partner at speaker, at higit sa lahat, sa lahat ng dumalo. Hindi ito ang aming finish line. Ito ang pundasyon ng susunod.</p>
       <p data-i18n="note.p4">Maligayang Pasko at Manigong Bagong Taon. Mas maganda pa ang darating.</p>
       <p class="ty-note-sign" data-i18n="note.sign">Ang HiEnd Asia team</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reports">
+  <div class="wrap">
+    <div class="bh">
+      <h2 class="bh-en" data-i18n="press.h">Mga ulat mula sa show</h2>
+      <div class="rule"></div>
+      <p class="intro" data-i18n="press.intro">Binisita ni Liao Fei-Sen ng Hi-AV.net, Taiwan, ang bawat listening room at ang art zone, at sumulat siya ng 18-bahaging ulat tungkol sa show. Pumili ng kuwarto para basahin ang ulat niya.</p>
+    </div>
+    <ul class="press">
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10622#forumpost10622" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.preview">Preview ng show</span></span>
+  <span class="pr-n">HiEnd Asia 2026</span>
+  <span class="pr-b" data-i18n="press.s.preview">Ano ang aasahan sa ikaapat na HiEnd Asia: libreng pasok sa unang pagkakataon, ang tambalan sa NOWASIA, ang mga brand, mga talk at live na musika.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10623#forumpost10623" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="plan.open">Seremonya ng pagbubukas</span></span>
+  <span class="pr-n">HiEnd Asia × NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.open">Relaks na pagbubukas sa mga sofa sa hall, hindi sa entablado, kasama ang mga organiser, ang konghou player na si Lucina Yue, at ang mga gallery at artist.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10624#forumpost10624" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 300</span>
+  <span class="pr-n">Welchen Music · Jiu Kai Enterprise</span>
+  <span class="pr-b" data-i18n="press.s.300">Mga CD at vinyl mula Taiwan ng Welchen Music, katabi ng bagong Steed 8 floorstander ng Qin Audio. Nang alisin ang Modou Audio Sound Booster sa isang speaker, kapansin-pansing lumuwag ang tunog.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10626#forumpost10626" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 301</span>
+  <span class="pr-n">AudioLine · Cornerstone Audio</span>
+  <span class="pr-b" data-i18n="press.s.301">Isang malaking hall na ginawang flagship room ng TAD: tumutugtog ang bagong TAD-R1TX, may tatlo pang pares ng TAD na naka-display, at ang AT-MCD1 cartridge ng Audio-Technica.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10627#forumpost10627" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 302</span>
+  <span class="pr-n">AudioLine</span>
+  <span class="pr-b" data-i18n="press.s.302">Ang four-piece flagship line-source speaker ng Piega na may buong Nagra HD system. Kahit sa pinakahuling hanay ng napakalaking kuwartong ito, halos hindi bumaba ang lakas at ang detalye ng treble.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10628#forumpost10628" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 303</span>
+  <span class="pr-n">High End Research</span>
+  <span class="pr-b" data-i18n="press.s.303">Ang bagong flagship ng Wilson Audio, ang Autobiography, sa una nitong buong demo sa Singapore, pinapatakbo ng Ubiq Audio Lab: eksakto at napakabilis na dynamics, at napakalawak na soundstage.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10629#forumpost10629" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 304</span>
+  <span class="pr-n">Medien · JYC Audio</span>
+  <span class="pr-b" data-i18n="press.s.304">Ang bookshelf speaker ng Medien na gawa sa solidong pine at ang PH-ONE phono stage ng JYC Audio. Sa ikalawang araw, pinag-isa ang dalawang kuwarto, at napuno pa rin ito ng maliit na NuPrime amp.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10630#forumpost10630" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 305</span>
+  <span class="pr-n">Optivox</span>
+  <span class="pr-b" data-i18n="press.s.305">Ipinapadala ng Optivox ang analogue signal mula preamp papunta sa mga power amp gamit ang optical fibre, dito kasama ang TAD-GE1 speaker: napakatahimik na background at malinis, bukas na treble.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10631#forumpost10631" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 306</span>
+  <span class="pr-n">O-Bit Audio</span>
+  <span class="pr-b" data-i18n="press.s.306">Ang mga isolation feet ng O-Bit Audio sa ilalim ng buong TAD Evolution system, at dalawang prototype: aluminium base para sa makapal na carpet at naa-adjust na suporta para sa speaker cable.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10632#forumpost10632" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 307</span>
+  <span class="pr-n">POINT</span>
+  <span class="pr-b" data-i18n="press.s.307">Ang Power Master power conditioner ng POINT, ipinakita gamit ang musika sa YouTube. Ayon sa kanya, parang nagsuot ka ng salamin sa mata ang pagkakaiba.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10625#forumpost10625" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 312</span>
+  <span class="pr-n">MU6</span>
+  <span class="pr-b" data-i18n="press.s.312">Ang nag-iisang multichannel home theatre sa show: Qin Audio 7.2.4 system na may StormAudio at Magnetar, 170-inch na screen, at iisang common master clock para sa buong system.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10633#forumpost10633" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 323</span>
+  <span class="pr-n">Euronics</span>
+  <span class="pr-b" data-i18n="press.s.323">Ang maliit na NuPrime Omnia, na Sharkwire lang ang ipinalit sa internal power cable, ay madaling nagpatakbo sa mahirap i-drive na TAD CR1TX. Narito rin ang Lingke Starry M3 Bluetooth speaker.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10634#forumpost10634" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 332</span>
+  <span class="pr-n">Kenny Audio</span>
+  <span class="pr-b" data-i18n="press.s.332">Dala ng Kenny Audio ng The Adelphi ang mga pre-owned na classic na may sulat-kamay na presyo: Kondo tube amplifier, Sonus faber Concertino G4 at Falcon LS3/5a.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10635#forumpost10635" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 333</span>
+  <span class="pr-n">Analog Playground · Nirvana Audio</span>
+  <span class="pr-b" data-i18n="press.s.333">Live na pagsubok sa Chronos ng Nirvana Audio, isang passive device na ilalagay lang sa kuwarto, sa Aries Cerat at Diesis Audio system: malinaw ang pag-angat sa dalawang piraso, at lalo pa sa apat.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10636#forumpost10636" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 334</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.334">Ang five-sided na Praetoria horn speaker ng Alexandria Audio mula Bali, kasama ang tube electronics ng Westend Audio mula Munich: maluwag, mainit at mabilis ang tunog.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10637#forumpost10637" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 335</span>
+  <span class="pr-n">San Yuan · Ronnie</span>
+  <span class="pr-b" data-i18n="press.s.335">Dinala ng San Yuan ang apatnapung taon ng car design sa mga Ronnie speaker nito: ang diamond-cut na Black Diamond modular system at mga custom floorstander na may pintang bulaklak.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10638#forumpost10638" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="sched.room">Kuwarto</span> 336</span>
+  <span class="pr-n">Analog Playground</span>
+  <span class="pr-b" data-i18n="press.s.336">Ang limited flagship na Luna series ng AMR, 148 set lang sa buong mundo, kasama ang Peak Consult Dragon Legacy speaker, sa ikalawa nitong pampublikong demo sa Asia.</span>
+</a></li>
+<li><a class="pr" href="https://www.hi-av.net/modules/newbb/viewtopic.php?post_id=10639#forumpost10639" target="_blank" rel="noopener">
+  <span class="pr-k"><span data-i18n="press.art">Art zone</span></span>
+  <span class="pr-n">NOWASIA</span>
+  <span class="pr-b" data-i18n="press.s.art">Nilibot ng huling bahagi ang NOWASIA art zone sa tabi ng registration: Sunlight Stair Art Studio, Zhi-Qing Liang, Patrick Bezalel, at Nanman Art na may mga likha nina Lim Tze Peng at Hua Qing.</span>
+</a></li>
+    </ul>
+    <div class="press-foot">
+      <a class="btn btn-outline" href="https://www.hi-av.net/modules/newbb/viewtopic.php?topic_id=9871" target="_blank" rel="noopener" data-i18n="press.all">Basahin ang buong ulat sa Hi-AV.net</a>
+      <p class="figcap" data-i18n="press.note">Sarili naming salin ang mga buod. Nakasulat sa Traditional Chinese ang buong mga ulat, at kaya itong isalin ng browser mo.</p>
     </div>
   </div>
 </section>
@@ -1093,7 +1207,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
           <li><b data-i18n="art.nm.h">Nanman Art</b><img class="art-logo" src="../img/art/nanman-art.webp" alt="Nanman Art" width="618" height="120" loading="lazy"><span data-i18n="art.nm">Art gallery. Iaanunsyo ang lokasyon.</span></li>
           <li><b data-i18n="art.zq.h">Zhi-Qing Liang</b><img class="art-logo" src="../img/art/zhi-qing-liang.webp" alt="Zhi-Qing Liang" width="291" height="120" loading="lazy"><span data-i18n="art.zq">Pintor. Artist talk tungkol sa kanyang buhay at paglalakbay sa pagpipinta, ng NOWASIA. Iaanunsyo ang oras.</span></li>
           <li><b data-i18n="art.kc.h">Kenny Chua</b><img class="art-img art-sketch" src="../img/art/kenny-chua.webp" alt="Charcoal portrait sketch by Kenny Chua" width="960" height="859" loading="lazy"><span data-i18n="art.kc">Artist. Iaanunsyo ang lokasyon.</span></li>
-          <li><b data-i18n="art.ss.h">Sunlit Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlit Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Art studio ng artist na si Chiayi. Iaanunsyo ang lokasyon.</span></li>
+          <li><b data-i18n="art.ss.h">Sunlight Stair Art Studio</b><img class="art-logo" src="../img/art/sunlight-staircase.webp" alt="Sunlight Stair Art Studio (日光階梯)" width="386" height="120" loading="lazy"><span data-i18n="art.ss">Art studio ng artist na si Chiayi. Iaanunsyo ang lokasyon.</span></li>
           <li><b data-i18n="art.p3.h">Extra•Ordinary People, L4-1</b><img class="art-img" src="../img/bears-for-good.webp" alt="Bears For Good 2026: five teddy bears" width="960" height="540" loading="lazy"><small class="art-collab" data-i18n="art.p3.collab">HiEnd Asia × Extra•Ordinary People</small><span data-i18n="art.p3">A Singapore charity for persons with diverse abilities: artists with autism sell their work here. Bears For Good: donate S$50 to adopt a bear, for yourself or as a gift. Their goal this year is 15,000 bears.</span><a class="art-link" href="https://shorturl.at/7veEO" target="_blank" rel="noopener" data-i18n="art.p3.link">Adopt a bear</a></li>
         </ul>
         <div class="btns"><a class="btn btn-primary" href="#floorplan" data-i18n="art.cta">Find the art on the floor plan</a></div>
