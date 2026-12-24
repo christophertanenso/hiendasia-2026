@@ -405,6 +405,7 @@ def rebase(doc, base):
     if not base:
         return doc
     doc = re.sub(r'(?<=["\'(,\s])((?:img|video|fonts|floormap)/)', base + r'\1', doc)
+    doc = doc.replace('href="2023/"', 'href="%s2023/"' % base).replace('href="2024/"', 'href="%s2024/"' % base)
     doc = doc.replace('href="hotel.html"', 'href="%shotel.html"' % base).replace('href="exhibitor-login.html"', 'href="%sexhibitor-login.html"' % base)
     return doc.replace('href="%s"' % ICS_FILE, 'href="%s%s"' % (base, ICS_FILE)).replace('href="privacy.html', 'href="%sprivacy.html' % base)
 

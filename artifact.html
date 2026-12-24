@@ -699,6 +699,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .timeline li.now::before { box-shadow: 0 0 0 5px rgba(198,166,97,.25); }
 .t-year { font: 700 40px/1 var(--font-display); color: var(--heading); font-variant-numeric: tabular-nums; }
 .t-place { font-weight: 700; color: var(--body); }
+.t-link { margin: 6px 0 18px; font-size: 14px; font-weight: 700; color: var(--heading); text-underline-offset: 3px; }
 .t-note { font-size: 14px; color: var(--muted); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-l); }
 .story p { margin: 0 0 14px; }
@@ -818,6 +819,9 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
 .foot-qr { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 160px; text-decoration: none; color: var(--muted); font-size: 13px; line-height: 1.4; text-align: center; }
 .foot-qr img { width: 160px; height: 160px; border-radius: 12px; background: #fff; }
 .foot-qr:hover { color: var(--heading); }
+.foot-past { padding-top: 8px; }
+.foot-past a { color: inherit; text-underline-offset: 3px; }
+.foot-past a:hover, .foot-past a:focus-visible { color: var(--heading); }
 .foot-contact .social { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 8px; }
 .copy { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .copy .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -1381,8 +1385,8 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <div class="rule"></div>
     </div>
     <ol class="timeline">
-      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">Debut edition · 6,000 visits</span></li>
-      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">Expanded showcase · 8,000+ patrons</span></li>
+      <li><span class="t-year">2023</span><span class="t-place">Sofitel Singapore</span><span class="t-note" data-i18n="tl.2023">Debut edition · 6,000 visits</span><a class="t-link" href="2023/" data-i18n="tl.see.2023">See the 2023 show</a></li>
+      <li><span class="t-year">2024</span><span class="t-place">Pan Pacific Singapore</span><span class="t-note" data-i18n="tl.2024">Expanded showcase · 8,000+ patrons</span><a class="t-link" href="2024/" data-i18n="tl.see.2024">See the 2024 show</a></li>
       <li><span class="t-year">2025</span><span class="t-place">Suntec Singapore</span><span class="t-note" data-i18n="tl.2025">First edition at a world-class convention venue</span></li>
       <li class="now"><span class="t-year">2026</span><span class="t-place" data-i18n="tl.2026.place">Suntec Singapore, Level 3</span><span class="t-note" data-i18n="tl.2026">17 – 19 December</span></li>
     </ol>
@@ -1567,6 +1571,7 @@ section.block > .wrap { padding-block: var(--space-xl); display: flex; flex-dire
       <span>1093 Lower Delta Road #02-09, Singapore 169204</span>
       <a href="https://wa.me/6586681927?text=Hi%20Michelle%2C%20I%20have%20a%20question%20about%20HiEnd%20Asia%202026." target="_blank" rel="noopener">+65 8668 1927</a>
       <a href="mailto:michelle@hiendasia.com">michelle@hiendasia.com</a>
+      <div class="foot-past"><span data-i18n="foot.past">Past shows</span>: <a href="2023/">2023</a> · <a href="2024/">2024</a></div>
       <div class="social">
         <a href="https://www.facebook.com/hiendasia.sg/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/hiendasia.sg/" target="_blank" rel="noopener">Instagram</a>
